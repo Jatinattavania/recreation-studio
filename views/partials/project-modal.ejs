@@ -1,0 +1,33 @@
+<!-- WORKS -->
+
+<!-- PROJECT MODAL -->
+<div id="project-modal">
+  <div class="modal-backdrop" onclick="closeModal()"></div>
+  <div class="modal-box">
+    <div class="modal-visual">
+      <div class="modal-visual-bg" id="modal-visual-bg"></div>
+      <div class="modal-visual-overlay"></div>
+      <button class="modal-close" onclick="closeModal()" data-cursor="click">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-cat" id="modal-cat"></div>
+      <div class="modal-title" id="modal-title"></div>
+      <div class="modal-tags" id="modal-tags"></div>
+      <div class="modal-cols">
+        <div>
+          <div class="modal-section-label">The Challenge</div>
+          <div class="modal-text" id="modal-challenge"></div>
+        </div>
+        <div>
+          <div class="modal-section-label">Our Solution</div>
+          <div class="modal-text" id="modal-solution"></div>
+        </div>
+      </div>
+      <div class="modal-results" id="modal-results"></div>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+      <a href="/contact" class="modal-cta" onclick="closeModal()" data-cursor="click" id="modal-cta"></a>
+    </div>
+    </div>
+  </div>
+</div>
+
