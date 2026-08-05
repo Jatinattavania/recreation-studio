@@ -1,0 +1,42 @@
+---
+description: ReCreation Studio architecture and conventions
+globs: src/**/*
+alwaysApply: true
+---
+
+# ReCreation Studio
+
+Vite + React + TypeScript SPA (`src/`) served in production by a thin Express static server (`server.js`) — no backend API, no database. The AI chat feature that used to live here was deliberately removed; don't add API routes to `server.js` without confirming with the user first.
+
+## Layout
+
+- `src/layout/` — chrome on every page: `Layout`, `CustomCursor`, `Loader`, `Nav`, `Footer`.
+- `src/components/` — shared primitives: `Container`, `SectionHeading`, `Button`, `Reveal`.
+- `src/pages/` — one component per route (`Home`, `Services`, `Works`, `Process`, `About`, `Contact`).
+- `src/sections/` — one component per page section (`Hero`, `ServicesGrid`, `ProcessSteps`, `ContactForm`, ...).
+- `src/works/` — `WorksGrid`, `WorkCard`, `ProjectModal`, and `thumbnails.tsx` (the 9 inline-SVG work thumbnails).
+- `src/case-study/` — the full-case-study sub-system, see below.
+- `src/hooks/` — `useScrollReveal`, `useNavScroll`, `useHeroCanvas`, etc.
+- `src/data/` — typed content arrays: `nav.ts`, `services.ts`, `process.ts`, `testimonials.ts`, `tech.ts`, `industries.ts`, `about.ts`, `projects/*`.
+- `src/types/` — `Project` / `CaseStudySection` discriminated unions.
+- `src/styles/tokens.css` — the **only** global stylesheet (CSS custom properties + resets). Everything else is a co-located `Component.module.css`.
+
+## Content is data, not markup
+
+Testimonials, services, process steps, industries, tech chips, and portfolio projects live in `src/data/`, typed and mapped over by components in `src/sections/` and `src/works/`. Adding or editing one of these is a data-file edit, never a component edit. Don't hardcode content that looks like real site copy inside a component — move it to `data/`.
+
+## Case-study sub-system (`src/case-study/`)
+
+Each of the 5 full case studies (Unicorn Medi Spa, ASAS Capital, Krypton Global RE, Not Gone Yet, NiHTEK) is a `CaseStudyProject` with a `sections: CaseStudySection[]` array — a discriminated union of exactly nine kinds (`divider`, `about`, `role`, `research`, `deliverables`, `darkScreens`, `bento`, `results`, `thankYou`; see `src/types/project.ts`). `CaseStudyPage.tsx` switches on `section.kind` and dispatches to the matching component.
+
+To add a 6th case study: write a new data file in `src/data/projects/` using the existing nine section kinds. Only add a tenth kind if the content genuinely can't fit any existing one.
+
+**No `dangerouslySetInnerHTML`, ever, anywhere in this codebase.** The pre-migration site rendered these case studies via `innerHTML`-injected HTML/CSS strings (~400KB of it); replacing that with typed components + data was the entire point of the React migration. If a task seems to need an HTML string, the content belongs in the typed section system instead.
+
+**No duplicated static assets.** The old logo was a 237KB base64 JPEG pasted into 5 separate templates; it's now one file (`src/assets/logo.jpg`) imported wherever needed. Any new shared image/SVG follows that pattern — one file, imported, not copy-pasted.
+
+## Styling
+
+CSS Modules only (`Component.module.css`), using the tokens in `src/styles/tokens.css` (`var(--orange)`, `var(--bg2)`, `var(--font-head)`, ...) — never a hardcoded hex that already has a token. Read `docs/styling.md` before styling a new component; it documents the real color/type/spacing/motion system, including the case-study sub-system's separate light theme, and stays accurate to the codebase.
+
+Every clickable element needs `data-cursor="click" | "explore" | "view"` — the site sets `cursor: none` globally and relies on `CustomCursor.tsx` reading that attribute for all pointer feedback. Wrap new sections/cards in `Reveal` (`src/components/Reveal.tsx`) instead of writing a new scroll animation, and stagger siblings with `cycleDelay(index, period)` from `src/lib/cycleDelay.ts` rather than hand-written delay indices.

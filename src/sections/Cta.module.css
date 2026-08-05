@@ -1,0 +1,43 @@
+.section {
+  padding: 100px 60px;
+  background: radial-gradient(ellipse 80% 80% at 50% 50%, rgba(255, 138, 0, 0.07) 0%, transparent 70%),
+    var(--bg);
+  text-align: center;
+}
+
+.title {
+  font-family: var(--font-head);
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  margin-bottom: 20px;
+}
+
+.title em {
+  font-style: normal;
+  color: var(--orange);
+}
+
+.sub {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.4);
+  max-width: 500px;
+  margin: 0 auto 36px;
+  line-height: 1.75;
+}
+
+.actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 1024px) {
+  .section {
+    padding: 70px 28px;
+  }
+}

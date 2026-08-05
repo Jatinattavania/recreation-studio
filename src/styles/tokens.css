@@ -1,0 +1,54 @@
+:root {
+  --black: #0d0d0d;
+  --bg: #0d0d0d;
+  --bg2: #141414;
+  --bg3: #1e1e1e;
+  --bg4: #2a2a2a;
+  --mid: #5e5e5e;
+  --light: #e5e5e5;
+  --white: #ffffff;
+  --pink: #ff26b8;
+  --purple: #7a3cff;
+  --blue: #2e7bff;
+  --orange: #ff8a00;
+  --yellow: #ffc107;
+  --font-head: 'Poppins', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --radius: 12px;
+  --radius-lg: 20px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+section {
+  padding: 100px 60px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+@media (max-width: 1024px) {
+  section {
+    padding: 70px 28px;
+  }
+}

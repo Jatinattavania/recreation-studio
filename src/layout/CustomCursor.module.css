@@ -1,0 +1,53 @@
+.cursorOuter {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.25s, height 0.25s, border-color 0.25s, background 0.25s;
+}
+
+.cursorDot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background: var(--orange);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate(-50%, -50%);
+}
+
+.cursorLabel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 10001;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  opacity: 0;
+  transform: translate(16px, 16px);
+  transition: opacity 0.2s;
+}
+
+.labelVisible {
+  opacity: 1;
+}
+
+:global(body.cursor-hover) .cursorOuter {
+  width: 60px;
+  height: 60px;
+  border-color: var(--orange);
+  background: rgba(255, 138, 0, 0.07);
+}

@@ -1,0 +1,36 @@
+.section {
+  background: var(--bg2);
+  padding: 80px 60px;
+}
+
+.logos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 40px;
+}
+
+.chip {
+  background: var(--bg3);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 100px;
+  padding: 9px 18px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.5);
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+  cursor: none;
+}
+
+.chip:hover {
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.2);
+  background: var(--bg4);
+}
+
+@media (max-width: 1024px) {
+  .section {
+    padding: 60px 28px;
+  }
+}

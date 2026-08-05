@@ -1,0 +1,45 @@
+.section {
+  background: var(--bg);
+  padding: 80px 60px;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 40px;
+}
+
+.item {
+  background: var(--bg2);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.55);
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+  cursor: none;
+}
+
+.item:hover {
+  border-color: rgba(255, 255, 255, 0.14);
+  color: var(--white);
+  background: var(--bg3);
+}
+
+.icon {
+  font-size: 22px;
+}
+
+@media (max-width: 1024px) {
+  .section {
+    padding: 60px 28px;
+  }
+  .list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
