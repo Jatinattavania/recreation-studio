@@ -14,6 +14,8 @@ export function App() {
         <Route path="/" element={<Home />} />
         <Route path="/services" element={<Services />} />
         <Route path="/works" element={<Works />} />
+        {/* A case study is a window over the grid, so it renders the Works page too. */}
+        <Route path="/works/:slug" element={<Works />} />
         <Route path="/process" element={<Process />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />

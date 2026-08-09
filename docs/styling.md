@@ -44,7 +44,7 @@ All color, font, and radius values are CSS custom properties defined once in `sr
 - Grid patterns, reused across the site:
   - **3-up** — services grid, testimonials grid.
   - **4-up** — process steps.
-  - **12-column bento** — the works grid (`WorksGrid.module.css`), where simple projects take 6 columns (half) and full case studies take all 12 (wide).
+  - **12-column bento** — the works grid (`WorksGrid.module.css`), where simple projects take 6 columns (half) and client case studies take all 12 (wide).
   - Grid gaps of `2px` (services/process — deliberately looks like a hairline-divided panel via the shared border) vs `16px` (works, testimonials — a normal card gap). Pick based on whether the section should read as one bordered panel or a set of distinct cards.
 
 ## Components
@@ -60,18 +60,53 @@ All color, font, and radius values are CSS custom properties defined once in `sr
 - **Hover transforms** are always fast — `.15s`–`.2s` — while the reveal-in animation is deliberately slower (`.7s`) so the two never get confused.
 - **Cursor** (`CustomCursor.tsx`) — every interactive element carries a `data-cursor="click" | "explore" | "view"` attribute. This is what drives the custom cursor's hover label and enlarge state; it's not decorative, `cursor: none` is set globally on `body` in `tokens.css`, so without a `data-cursor`, an element gets no visible pointer feedback at all. Any new clickable element needs one.
 
-## Case-study sub-system
-
-The 5 full portfolio case studies (`src/case-study/`) are a self-contained light-theme sub-system, deliberately distinct from the rest of the (dark) site — they're meant to read as an inserted external document, matching how they behave in the product (a full-screen overlay over the dark Works page). Rules:
-
-- Background `#fff`, text `#111`, `font-family: 'Inter'` — no dark-theme tokens leak in here.
-- Every case study gets one **accent color** (`CaseStudyProject.accent`, e.g. `#7C5CF5` purple, `#D4AF37` gold) applied via a single CSS custom property (`--accent`) on the root wrapper in `CaseStudyPage.tsx`. Every accent-colored element in `CaseStudy.module.css` (eyebrows, dots, bullets, chips, result numbers) reads from `var(--accent)` — never hardcode a project's color a second time.
-- Section types are fixed and reusable: `divider`, `about`, `role`, `research`, `deliverables`, `darkScreens`, `bento`, `results`, `thankYou` (see `src/types/project.ts`'s `CaseStudySection` union). Adding a 6th case study means writing a new `CaseStudyProject` data file using these existing section types — not inventing a new section component, unless the content genuinely doesn't fit any of the nine.
-
 ## Responsive breakpoints
 
-Three breakpoints, used consistently across every module — don't introduce a fourth without a real layout reason:
+Two breakpoints, used consistently across every module — don't introduce a third without a real layout reason:
 
 - **1024px** — grids drop from 3/4-up to 2-up, hero/about/contact grids stack to a single column, section padding tightens.
 - **768px** — nav links hide behind the mobile toggle, remaining 2-up grids collapse to 1-up.
-- **900px** (case-study sub-system only) — the case study's own grids (hero, about, role, bento, results) collapse, since it has a slightly different layout scale than the main site.
+
+## The case-study sub-system (`src/case-study/`)
+
+Everything above describes the dark marketing site. Case studies — the window that opens over the Works grid at `/works/:slug` — are the one deliberate exception: a self-contained **light theme**, because a portfolio document should read like print, not like site chrome.
+
+It is genuinely self-contained. `CaseStudy.module.css` declares its own palette on `.root` and consumes only the theme-neutral tokens from `tokens.css`:
+
+```css
+--ink:    #1a1a1a    /* display text */
+--ink2:   #505050    /* body copy */
+--ink3:   #8a8a8a    /* labels, captions, rail text */
+--line:   #ececec    /* hairlines, card borders */
+--paper:  #ffffff    /* the slide itself */
+--paper2: #fafafa    /* raised panels inside a slide */
+--cream:  #f5f1e8    /* warm ground */
+--shell:  #ececec    /* the page behind the slides */
+--night:  #120a0e    /* dark slides — .slideDark re-points ink/paper */
+```
+
+No dark-theme token (`--bg`, `--white`, `--light`, `--orange`) appears anywhere in it, and none should. Only `--font-head`, `--font-body` and the radii are shared.
+
+These particular values are Unicorn's, taken from the client's live stylesheet. That's the rule, not a coincidence: **a case study's palette is the palette of the site it documents.**
+
+**Per-project color is two variables.** `CaseStudyOverlay` sets `--accent` and `--accent-ink` inline from the case study's data. `--accent` is the brand color as the client uses it — periods, rules, chart fills, hover borders. `--accent-ink` is that color deepened for anything small or text-like: 9px eyebrows, links, stat values, inline highlights. Unicorn's brand pink `#EA8BBA` sits at roughly 2.2:1 on white, so using it for a 9px label would be unreadable; `#B4557F` carries the same identity and passes. Every case study needs both:
+
+| Case study | `--accent` | `--accent-ink` |
+| --- | --- | --- |
+| Unicorn Medi Spa | `#EA8BBA` | `#B4557F` |
+| ASAS Capital | `#D6B896` | `#A07A45` |
+| Krypton Global RE | `#C5A647` | `#8A6F22` |
+| Not Gone Yet | `#FBD457` | `#8A6A00` |
+| NiHTEK® | `#E0B054` | `#A97C1E` |
+
+CTAs deliberately do **not** take the accent — the live sites' buttons are near-black, so `.linkPrimary` uses `--ink` and only reaches for `--accent-ink` on hover.
+
+The artwork inside each case study carries a second, separate palette (`src/case-study/art/primitives.tsx`), because the screens are drawing the *client's* interface rather than the document around it. That one is passed as a prop, not a CSS variable, and it is where a client's own greys, grounds and secondary colours live.
+
+Type follows the same Poppins/Inter split as the rest of the site, but at a much tighter body scale (`11–12.5px`) — a slide packs a page's worth of content into one viewport. Display titles are `clamp(30px, 4.2vw, 58px)`; the hero goes to `clamp(44px, 7vw, 104px)`.
+
+Playfair Display and Montserrat are loaded in `index.html` but are **not** site fonts — they are client headline faces (Unicorn, ASAS and Krypton use a display serif; NiHTEK uses Montserrat), used only inside the case-study artwork and its type specimen so the recreated screens match the real sites. Don't reach for either in site components.
+
+Motion is unchanged: slides reuse `Reveal`, with the title given `delay={2}` so it lands just after the body it captions.
+
+The pre-migration attempt at this (commit `963080b`) was removed for being poor. The current system was designed fresh and shares no code with it.

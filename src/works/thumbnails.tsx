@@ -1,4 +1,4 @@
-// Inline SVG thumbnail illustrations for each of the 9 work cards, ported 1:1
+// Inline SVG thumbnail illustrations for the work cards, ported 1:1
 // from the original hand-drawn markup in views/partials/works.ejs.
 
 export function ThumbApex() {
@@ -57,22 +57,23 @@ export function ThumbGreenPath() {
   );
 }
 
+
 export function ThumbUnicornMediSpa() {
   return (
     <svg width="100%" height="100%" viewBox="0 0 1100 380" xmlns="http://www.w3.org/2000/svg">
-      <ellipse cx="750" cy="190" rx="380" ry="220" fill="rgba(124,92,245,.1)" />
-      <ellipse cx="850" cy="230" rx="240" ry="160" fill="rgba(255,38,184,.06)" />
+      <ellipse cx="750" cy="190" rx="380" ry="220" fill="rgba(234,139,186,.12)" />
+      <ellipse cx="850" cy="230" rx="240" ry="160" fill="rgba(245,241,232,.05)" />
       <rect x="360" y="40" width="700" height="44" rx="8" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.08)" strokeWidth="1" />
       <rect x="376" y="54" width="110" height="16" rx="4" fill="rgba(255,255,255,.08)" />
       <text x="540" y="66" fontFamily="'Poppins',sans-serif" fontSize="9" fill="rgba(255,255,255,.35)" textAnchor="middle">Home · Weight Loss · Aesthetics · Products · About</text>
-      <rect x="1010" y="50" width="38" height="18" rx="9" fill="#7C5CF5" />
+      <rect x="1010" y="50" width="38" height="18" rx="9" fill="#EA8BBA" />
       <text x="1029" y="62" fontFamily="'Inter',sans-serif" fontSize="7" fill="#fff" textAnchor="middle" fontWeight="700">Book</text>
       <rect x="360" y="94" width="700" height="180" rx="0" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.05)" strokeWidth="1" />
       <defs>
         <linearGradient id="uhg" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="rgba(13,5,24,.9)" />
-          <stop offset="55%" stopColor="rgba(13,5,24,.3)" />
-          <stop offset="100%" stopColor="rgba(13,5,24,0)" />
+          <stop offset="0%" stopColor="rgba(10,5,7,.9)" />
+          <stop offset="55%" stopColor="rgba(10,5,7,.3)" />
+          <stop offset="100%" stopColor="rgba(10,5,7,0)" />
         </linearGradient>
       </defs>
       <rect x="360" y="94" width="700" height="180" fill="url(#uhg)" />
@@ -80,7 +81,7 @@ export function ThumbUnicornMediSpa() {
       <text x="380" y="178" fontFamily="'Poppins',sans-serif" fontSize="28" fontWeight="900" fill="#fff">Feel Better.</text>
       <text x="380" y="212" fontFamily="'Poppins',sans-serif" fontSize="28" fontWeight="900" fill="#fff">Since 1993.</text>
       <text x="380" y="234" fontFamily="'Inter',sans-serif" fontSize="10" fill="rgba(255,255,255,.55)">Advanced weight loss & aesthetic treatments · Las Vegas, Nevada</text>
-      <rect x="380" y="248" width="120" height="20" rx="10" fill="#7C5CF5" />
+      <rect x="380" y="248" width="120" height="20" rx="10" fill="#EA8BBA" />
       <text x="440" y="261" fontFamily="'Inter',sans-serif" fontSize="8" fill="#fff" textAnchor="middle" fontWeight="700">Book Consultation</text>
       <rect x="780" y="108" width="130" height="44" rx="10" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.12)" strokeWidth="1" />
       <text x="845" y="130" fontFamily="'Poppins',sans-serif" fontSize="16" fontWeight="900" fill="#fff" textAnchor="middle">4.8 ★</text>
@@ -94,18 +95,18 @@ export function ThumbUnicornMediSpa() {
       <rect x="920" y="162" width="130" height="44" rx="10" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.12)" strokeWidth="1" />
       <text x="985" y="184" fontFamily="'Poppins',sans-serif" fontSize="16" fontWeight="900" fill="#fff" textAnchor="middle">20+</text>
       <text x="985" y="197" fontFamily="'Inter',sans-serif" fontSize="7.5" fill="rgba(255,255,255,.5)" textAnchor="middle">Services Available</text>
-      <rect x="360" y="284" width="162" height="36" rx="8" fill="rgba(124,92,245,.2)" stroke="rgba(124,92,245,.3)" strokeWidth="1" />
-      <text x="441" y="306" fontFamily="'Inter',sans-serif" fontSize="9" fill="rgba(255,255,255,.8)" textAnchor="middle" fontWeight="600">⚖️ Weight Management</text>
-      <rect x="532" y="284" width="162" height="36" rx="8" fill="rgba(255,38,184,.15)" stroke="rgba(255,38,184,.25)" strokeWidth="1" />
-      <text x="613" y="306" fontFamily="'Inter',sans-serif" fontSize="9" fill="rgba(255,255,255,.8)" textAnchor="middle" fontWeight="600">💉 Injectables & Fillers</text>
-      <rect x="704" y="284" width="162" height="36" rx="8" fill="rgba(34,197,94,.15)" stroke="rgba(34,197,94,.25)" strokeWidth="1" />
-      <text x="785" y="306" fontFamily="'Inter',sans-serif" fontSize="9" fill="rgba(255,255,255,.8)" textAnchor="middle" fontWeight="600">✨ Body Contouring</text>
-      <rect x="876" y="284" width="162" height="36" rx="8" fill="rgba(46,123,255,.15)" stroke="rgba(46,123,255,.25)" strokeWidth="1" />
-      <text x="957" y="306" fontFamily="'Inter',sans-serif" fontSize="9" fill="rgba(255,255,255,.8)" textAnchor="middle" fontWeight="600">🧴 Skincare Products</text>
-      <text x="40" y="100" fontFamily="'Poppins',sans-serif" fontSize="11" fontWeight="900" fill="#7C5CF5" letterSpacing="2">WEBSITE DESIGN</text>
+      <rect x="360" y="284" width="162" height="36" rx="8" fill="rgba(234,139,186,.22)" stroke="rgba(234,139,186,.32)" strokeWidth="1" />
+      <text x="441" y="306" fontFamily="'Inter',sans-serif" fontSize="9" fill="rgba(255,255,255,.8)" textAnchor="middle" fontWeight="600">⚖️ Weight Loss</text>
+      <rect x="532" y="284" width="162" height="36" rx="8" fill="rgba(234,139,186,.14)" stroke="rgba(234,139,186,.24)" strokeWidth="1" />
+      <text x="613" y="306" fontFamily="'Inter',sans-serif" fontSize="9" fill="rgba(255,255,255,.8)" textAnchor="middle" fontWeight="600">💉 Aesthetics</text>
+      <rect x="704" y="284" width="162" height="36" rx="8" fill="rgba(245,241,232,.1)" stroke="rgba(245,241,232,.2)" strokeWidth="1" />
+      <text x="785" y="306" fontFamily="'Inter',sans-serif" fontSize="9" fill="rgba(255,255,255,.8)" textAnchor="middle" fontWeight="600">🧴 Products</text>
+      <rect x="876" y="284" width="162" height="36" rx="8" fill="rgba(180,85,127,.18)" stroke="rgba(180,85,127,.3)" strokeWidth="1" />
+      <text x="957" y="306" fontFamily="'Inter',sans-serif" fontSize="9" fill="rgba(255,255,255,.8)" textAnchor="middle" fontWeight="600">💳 Financing</text>
+      <text x="40" y="100" fontFamily="'Poppins',sans-serif" fontSize="11" fontWeight="900" fill="#EA8BBA" letterSpacing="2">WEBSITE DESIGN</text>
       <text x="40" y="152" fontFamily="'Poppins',sans-serif" fontSize="38" fontWeight="900" fill="#fff" letterSpacing="-1">Unicorn</text>
       <text x="40" y="196" fontFamily="'Poppins',sans-serif" fontSize="38" fontWeight="900" fill="#fff" letterSpacing="-1">Medi Spa</text>
-      <text x="40" y="240" fontFamily="'Poppins',sans-serif" fontSize="18" fontWeight="700" fill="#7C5CF5">unicornmedispa.com</text>
+      <text x="40" y="240" fontFamily="'Poppins',sans-serif" fontSize="18" fontWeight="700" fill="#EA8BBA">unicornmedispa.com</text>
       <rect x="40" y="258" width="1.5" height="60" fill="rgba(255,255,255,.15)" />
       <text x="50" y="278" fontFamily="'Inter',sans-serif" fontSize="9" fill="rgba(255,255,255,.45)">UI Design · Healthcare</text>
       <text x="50" y="295" fontFamily="'Inter',sans-serif" fontSize="9" fill="rgba(255,255,255,.45)">Las Vegas · 2025</text>

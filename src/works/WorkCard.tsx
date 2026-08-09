@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { Reveal } from '../components/Reveal';
 import type { Project } from '../types/project';
 import styles from './WorksGrid.module.css';
@@ -9,29 +10,40 @@ type WorkCardProps = {
 };
 
 export function WorkCard({ project, delay, onOpen }: WorkCardProps) {
-  const wide = project.kind === 'case-study';
-  const sub = project.kind === 'simple' ? project.sub : project.sub.split('\n')[0];
+  const wide = project.span === 'wide';
+  const caseStudy = project.kind === 'case-study';
 
-  return (
-    <Reveal
-      as="button"
-      delay={delay}
-      onClick={onOpen}
-      data-cursor="click"
-      className={`${styles.card} ${wide ? styles.cardWide : styles.cardHalf}`}
-    >
-      <div className={`${styles.thumb} ${wide ? styles.thumbWide : ''}`}>
-        <div className={styles.thumbBg} style={{ background: project.bg }}>
-          {project.thumb}
-        </div>
-        <div className={styles.overlay} />
-        <div className={styles.info}>
-          <div className={styles.cat}>{project.cat}</div>
-          <div className={styles.title}>{project.title}</div>
-          <div className={styles.sub}>{sub}</div>
-          <div className={styles.tapHint}>View case study</div>
-        </div>
+  const body = (
+    <div className={`${styles.thumb} ${wide ? styles.thumbWide : ''}`}>
+      <div className={styles.thumbBg} style={{ background: project.bg }}>
+        {project.thumb}
       </div>
+      <div className={`${styles.overlay} ${wide ? styles.overlayWide : ''}`} />
+      <div className={styles.info}>
+        <div className={styles.cat}>{project.cat}</div>
+        <div className={styles.title}>{project.title}</div>
+        <div className={styles.sub}>{project.sub}</div>
+        <div className={styles.tapHint}>{caseStudy ? 'Read case study' : 'View project'}</div>
+      </div>
+    </div>
+  );
+
+  const className = `${styles.card} ${wide ? styles.cardWide : styles.cardHalf}`;
+
+  // A case study is a route; a simple project opens a modal in place.
+  return caseStudy ? (
+    <Reveal
+      as={Link}
+      to={`/works/${project.slug}`}
+      delay={delay}
+      data-cursor="view"
+      className={className}
+    >
+      {body}
+    </Reveal>
+  ) : (
+    <Reveal as="button" delay={delay} onClick={onOpen} data-cursor="click" className={className}>
+      {body}
     </Reveal>
   );
 }
