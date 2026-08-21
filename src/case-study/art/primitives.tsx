@@ -5,10 +5,10 @@ import { createContext, useContext, useId, type ReactNode } from 'react';
  *
  * Each project supplies a `Palette` lifted from its own live stylesheet; the
  * primitives below read it from context so a screen never hardcodes a colour.
- * Everything is inline SVG — the site takes no raster assets.
+ * Everything is inline SVG â€” the site takes no raster assets.
  */
 
-export type Face = 'serif' | 'sans' | 'montserrat';
+export type Face = 'serif' | 'sans' | 'montserrat' | 'lato';
 
 export type Palette = {
   /** Headlines and primary CTAs. */
@@ -36,6 +36,7 @@ const FACE: Record<Face, string> = {
   serif: "'Playfair Display',serif",
   sans: "'Poppins',sans-serif",
   montserrat: "'Montserrat',sans-serif",
+  lato: "'Lato',sans-serif",
 };
 
 const FALLBACK: Palette = {
@@ -211,7 +212,7 @@ export function Pill({
   );
 }
 
-/** A tick in a soft accent disc — the "included / verified" mark. */
+/** A tick in a soft accent disc â€” the "included / verified" mark. */
 export function Check({ cx, cy, r = 7 }: { cx: number; cy: number; r?: number }) {
   const p = usePalette();
   return (
@@ -495,7 +496,7 @@ export function ArchitectureDiagram({
 
 export type FlowColumn = { title: string; items: string[] };
 
-/** Left-to-right conversion flow: entry → landing → qualify → decide → outcome. */
+/** Left-to-right conversion flow: entry â†’ landing â†’ qualify â†’ decide â†’ outcome. */
 export function FlowDiagram({
   columns,
   note,
@@ -662,7 +663,7 @@ function Wire({
 
 /**
  * Four phones and four desktop frames at low fidelity. Captions are the only
- * per-project part — the layout is deliberately the same everywhere, because
+ * per-project part â€” the layout is deliberately the same everywhere, because
  * it's showing a process step, not a design.
  */
 export function WireframeScatter({
@@ -686,91 +687,6 @@ export function WireframeScatter({
   );
 }
 
-/* ---------------------------------------------------------------- backdrops */
-
-/** Atmospheric dark panel behind the research quote. */
-export function ResearchBackdrop({ palette }: { palette: Palette }) {
-  const id = useId().replace(/:/g, '');
-  return (
-    <Screen palette={palette} viewBox="0 0 1200 620" slice>
-      <defs>
-        <linearGradient id={`${id}bg`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor={palette.night} />
-          <stop offset="55%" stopColor={palette.accentDeep} stopOpacity="0.42" />
-          <stop offset="100%" stopColor={palette.night} />
-        </linearGradient>
-        <radialGradient id={`${id}glow`} cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor={palette.accent} stopOpacity="0.38" />
-          <stop offset="100%" stopColor={palette.accent} stopOpacity="0" />
-        </radialGradient>
-        <pattern id={`${id}grid`} width="48" height="48" patternUnits="userSpaceOnUse">
-          <path d="M48 0H0V48" fill="none" stroke="rgba(255,255,255,.05)" strokeWidth="1" />
-        </pattern>
-      </defs>
-      <rect width="1200" height="620" fill={palette.night} />
-      <rect width="1200" height="620" fill={`url(#${id}bg)`} />
-      <rect width="1200" height="620" fill={`url(#${id}grid)`} />
-      <ellipse cx="240" cy="140" rx="380" ry="280" fill={`url(#${id}glow)`} />
-      <ellipse cx="980" cy="520" rx="360" ry="260" fill={palette.accentDeep} opacity="0.16" />
-      <path d="M0 500 L420 180 L840 560 L1200 260" fill="none" stroke="rgba(255,255,255,.08)" />
-      <path d="M0 300 L340 620" fill="none" stroke="rgba(255,255,255,.06)" />
-      <path d="M900 0 L1200 420" fill="none" stroke="rgba(255,255,255,.06)" />
-    </Screen>
-  );
-}
-
-/** Backdrop for the target-audience overlap slide. */
-export function AudienceBackdrop({ palette }: { palette: Palette }) {
-  const id = useId().replace(/:/g, '');
-  return (
-    <Screen palette={palette} viewBox="0 0 1200 560" slice>
-      <defs>
-        <linearGradient id={`${id}bg`} x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0%" stopColor={palette.night} />
-          <stop offset="50%" stopColor={palette.accentDeep} stopOpacity="0.34" />
-          <stop offset="100%" stopColor={palette.night} />
-        </linearGradient>
-        <radialGradient id={`${id}glow`} cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor={palette.accent} stopOpacity="0.26" />
-          <stop offset="100%" stopColor={palette.accent} stopOpacity="0" />
-        </radialGradient>
-      </defs>
-      <rect width="1200" height="560" fill={palette.night} />
-      <rect width="1200" height="560" fill={`url(#${id}bg)`} />
-      {Array.from({ length: 26 }).map((_, i) => (
-        <line
-          key={i}
-          x1={i * 52 - 200}
-          y1="0"
-          x2={i * 52}
-          y2="560"
-          stroke="rgba(255,255,255,.045)"
-          strokeWidth="1"
-        />
-      ))}
-      <ellipse cx="600" cy="280" rx="520" ry="330" fill={`url(#${id}glow)`} />
-    </Screen>
-  );
-}
-
-/** Dark stage the responsive device lineup stands on. */
-export function DeviceStage({ palette }: { palette: Palette }) {
-  const id = useId().replace(/:/g, '');
-  return (
-    <Screen palette={palette} viewBox="0 0 1200 560" slice>
-      <defs>
-        <radialGradient id={`${id}g`} cx="50%" cy="40%" r="60%">
-          <stop offset="0%" stopColor={palette.accentDeep} stopOpacity="0.55" />
-          <stop offset="100%" stopColor={palette.night} />
-        </radialGradient>
-      </defs>
-      <rect width="1200" height="560" fill={palette.night} />
-      <rect width="1200" height="560" fill={`url(#${id}g)`} />
-      <ellipse cx="600" cy="470" rx="440" ry="70" fill="#000" opacity="0.5" />
-      <ellipse cx="600" cy="220" rx="420" ry="240" fill={palette.accent} opacity="0.14" />
-    </Screen>
-  );
-}
 
 /* ------------------------------------------------------------ delivery icons */
 

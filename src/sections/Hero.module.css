@@ -1,263 +1,166 @@
+/*
+ * Transparent throughout — the WebGL studio is a fixed canvas behind the whole
+ * page, and any solid background here hides it.
+ */
 .hero {
+  position: relative;
+  z-index: 1;
   min-height: 100vh;
   display: flex;
   align-items: center;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
-  padding: 120px 60px 80px;
-}
-
-.canvas {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-
-.gradient {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(255, 138, 0, 0.06) 0%, transparent 70%),
-    radial-gradient(ellipse 50% 50% at 80% 20%, rgba(122, 60, 255, 0.05) 0%, transparent 60%);
+  padding: 120px 60px 100px;
+  background: transparent;
 }
 
 .content {
   position: relative;
-  z-index: 2;
-  max-width: 1100px;
+  z-index: 1;
   width: 100%;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 60px;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .label {
-  font-family: var(--font-body);
-  font-size: 11px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--orange);
-  font-weight: 600;
-  margin-bottom: 20px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 28px;
 }
 
-.label::before {
-  content: '';
-  display: block;
-  width: 24px;
-  height: 1.5px;
+.labelRule {
+  width: 34px;
+  height: 1px;
   background: var(--orange);
 }
 
+/*
+ * Weight 200 at display size. The site's older rule was Poppins 800, which at
+ * 100px reads as a shout — the airy, thin-type character is the whole point of
+ * the direction this rebuild is following.
+ */
 .headline {
   font-family: var(--font-head);
-  font-size: clamp(42px, 5.5vw, 72px);
-  font-weight: 900;
-  line-height: 1.06;
-  letter-spacing: -0.02em;
+  font-size: clamp(46px, 7.4vw, 108px);
+  font-weight: 200;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
   color: var(--white);
-  margin-bottom: 24px;
+  margin-bottom: 30px;
+  max-width: 12ch;
 }
 
 .headline em {
   font-style: normal;
-  background: linear-gradient(135deg, var(--orange) 0%, var(--pink) 50%, var(--purple) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  font-weight: 300;
+  color: var(--orange);
 }
 
 .sub {
-  font-family: var(--font-body);
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.75;
-  color: rgba(255, 255, 255, 0.55);
-  max-width: 480px;
+  font-family: var(--font-head);
+  font-size: clamp(15px, 1.5vw, 20px);
+  font-weight: 300;
+  line-height: 1.65;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.6);
+  max-width: 34ch;
   margin-bottom: 40px;
 }
 
 .actions {
   display: flex;
-  gap: 16px;
   flex-wrap: wrap;
-}
-
-.visual {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  min-height: 460px;
-}
-
-.studioBox {
-  width: 420px;
-  height: 420px;
-  border-radius: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  overflow: visible;
-}
-
-@keyframes heroFloat {
-  0%,
-  100% {
-    transform: translateY(0) scale(1);
-  }
-  50% {
-    transform: translateY(-10px) scale(1.01);
-  }
-}
-
-.rBg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.rBg img {
-  width: 88%;
-  height: 88%;
-  object-fit: contain;
-  filter: drop-shadow(0 20px 60px rgba(255, 138, 0, 0.18)) brightness(1.05);
-  animation: heroFloat 6s ease-in-out infinite;
-}
-
-.stats {
-  position: absolute;
-  bottom: 20px;
-  right: -10px;
-  background: var(--bg2);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 14px;
-  padding: 14px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(10px);
-  z-index: 3;
-}
-
-.statNum {
-  font-family: var(--font-head);
-  font-size: 28px;
-  font-weight: 800;
-  color: var(--white);
-}
-
-.statLbl {
-  font-size: 11px;
-  color: rgba(255, 255, 255, 0.4);
-  letter-spacing: 0.06em;
-}
-
-.badge {
-  position: absolute;
-  top: 20px;
-  left: -10px;
-  background: var(--bg2);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 14px;
-  padding: 12px 16px;
-  font-family: var(--font-body);
-  font-size: 11px;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.6);
-  letter-spacing: 0.08em;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(10px);
-  z-index: 3;
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.6;
-    transform: scale(1.2);
-  }
-}
-
-.badgeDot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #4caf50;
-  animation: pulse 2s infinite;
+  gap: 14px;
 }
 
 .scroll {
   position: absolute;
-  bottom: 32px;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 60px;
+  bottom: 44px;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 8px;
-  z-index: 3;
+  gap: 14px;
 }
 
 .scrollText {
+  font-family: var(--font-body);
   font-size: 10px;
-  letter-spacing: 0.18em;
-  color: rgba(255, 255, 255, 0.3);
+  font-weight: 600;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
-}
-
-@keyframes scrollAnim {
-  0%,
-  100% {
-    transform: scaleY(1);
-    opacity: 1;
-  }
-  50% {
-    transform: scaleY(0.4);
-    opacity: 0.4;
-  }
+  color: rgba(255, 255, 255, 0.32);
 }
 
 .scrollLine {
-  width: 1.5px;
-  height: 36px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.3), transparent);
-  animation: scrollAnim 2s ease-in-out infinite;
+  display: block;
+  width: 68px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+  position: relative;
 }
 
-@media (max-width: 1024px) {
-  .content {
-    grid-template-columns: 1fr;
-    gap: 40px;
+.scrollLine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--orange);
+  transform-origin: left;
+  animation: sweep 2.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes sweep {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left;
   }
-  .visual {
-    order: -1;
+  45% {
+    transform: scaleX(1);
+    transform-origin: left;
   }
-  .studioBox {
-    width: 280px;
-    height: 280px;
+  55% {
+    transform: scaleX(1);
+    transform-origin: right;
+  }
+  100% {
+    transform: scaleX(0);
+    transform-origin: right;
   }
 }
 
-@media (max-width: 768px) {
-  .studioBox {
-    width: 240px;
-    height: 240px;
+@media (prefers-reduced-motion: reduce) {
+  .scrollLine::after {
+    animation: none;
+    transform: scaleX(0.4);
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    /*
+     * Content height, top aligned — no forced `100vh` on a phone.
+     *
+     * This was `flex-end` back when a large 3-D artboard sat at centre frame
+     * and the type had to clear it. The artboard is long gone, and all the
+     * rule did afterwards was push the headline to the bottom of a
+     * viewport-tall box. Centring it only halved the problem: content still
+     * had to sit in the middle of a full screen, leaving a few hundred pixels
+     * of nothing under the nav. Dropping the height entirely is what actually
+     * closes the gap — the headline now starts directly below the bar.
+     */
+    align-items: flex-start;
+    min-height: 0;
+    padding: 116px 28px 64px;
+  }
+  .headline {
+    max-width: none;
+  }
+  .scroll {
+    display: none;
   }
 }

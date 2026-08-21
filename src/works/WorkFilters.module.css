@@ -1,0 +1,86 @@
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 28px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 16px 8px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.55);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: none;
+  transition: color 0.22s, border-color 0.22s, background 0.22s;
+}
+
+.pill:hover {
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.pill:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mid);
+  transition: box-shadow 0.22s;
+}
+
+/*
+ * One accent per discipline, pulled from the tokens that already exist.
+ * The card eyebrow in WorksGrid.module.css uses the same three.
+ */
+.pill[data-discipline='web'] .dot {
+  background: var(--orange);
+}
+.pill[data-discipline='graphic'] .dot {
+  background: var(--pink);
+}
+.pill[data-discipline='video'] .dot {
+  background: var(--blue);
+}
+
+.count {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.32);
+  font-variant-numeric: tabular-nums;
+}
+
+.active {
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.075);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.active .dot {
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.07);
+}
+.active[data-discipline='web'] .dot {
+  box-shadow: 0 0 12px 1px var(--orange);
+}
+.active[data-discipline='graphic'] .dot {
+  box-shadow: 0 0 12px 1px var(--pink);
+}
+.active[data-discipline='video'] .dot {
+  box-shadow: 0 0 12px 1px var(--blue);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill,
+  .dot {
+    transition: none;
+  }
+}

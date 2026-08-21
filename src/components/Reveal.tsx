@@ -11,6 +11,14 @@ type RevealOwnProps<E extends ElementType> = {
 type RevealProps<E extends ElementType> = RevealOwnProps<E> &
   Omit<ComponentPropsWithoutRef<E>, keyof RevealOwnProps<E>>;
 
+/**
+ * Fades and lifts its children in the first time they come into view — the one
+ * arrival pattern on the site, now that the intro splash and the route-change
+ * animation are both gone.
+ *
+ * Stagger siblings with `cycleDelay(index, period)` (`src/lib/cycleDelay.ts`)
+ * rather than hand-writing delay indices.
+ */
 export function Reveal<E extends ElementType = 'div'>({
   as,
   delay,

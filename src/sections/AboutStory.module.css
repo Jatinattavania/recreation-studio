@@ -1,12 +1,20 @@
 .section {
-  background: var(--bg2);
+  /* hosts the Ambient canvas */
+  position: relative;
+  overflow: hidden;
+  background: transparent; /* the site gradient shows through */
 }
 
 .grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: center;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 72px;
+  align-items: start;
+}
+
+.visualCol {
+  position: sticky;
+  top: 120px;
 }
 
 .visual {
@@ -18,7 +26,7 @@
   aspect-ratio: 4 / 3;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  background: var(--bg3);
+  background: linear-gradient(160deg, var(--bg3), var(--bg));
   border: 1px solid rgba(255, 255, 255, 0.07);
   display: flex;
   align-items: center;
@@ -30,116 +38,331 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 40% 60%, rgba(255, 138, 0, 0.08), transparent 70%);
+  background: radial-gradient(ellipse at 40% 60%, rgba(246, 138, 30, 0.1), transparent 70%);
+  pointer-events: none;
+}
+
+/* Blueprint grid behind the mark — drifts the opposite way to the mark itself,
+   which is what sells the depth. */
+.gridLines {
+  position: absolute;
+  inset: -20%;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+  transform: translateY(calc((var(--p, 0.5) - 0.5) * -40px));
+  -webkit-mask-image: radial-gradient(ellipse at center, #000, transparent 72%);
+  mask-image: radial-gradient(ellipse at center, #000, transparent 72%);
 }
 
 .rGiant {
-  width: 80%;
-  height: 80%;
+  width: 78%;
+  height: 78%;
   display: flex;
   align-items: center;
   justify-content: center;
   position: absolute;
   inset: 0;
   margin: auto;
+  transform: translateY(calc((var(--p, 0.5) - 0.5) * 34px));
 }
 
 .rGiant img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  opacity: 0.85;
-  filter: drop-shadow(0 20px 50px rgba(255, 138, 0, 0.15));
+  opacity: 0.88;
+  filter: drop-shadow(0 20px 50px rgba(246, 138, 30, 0.22));
 }
 
+.corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 1px solid rgba(246, 138, 30, 0.5);
+}
+
+.corner[data-corner='tl'] {
+  top: 18px;
+  left: 18px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.corner[data-corner='br'] {
+  bottom: 18px;
+  right: 18px;
+  border-left: none;
+  border-top: none;
+}
+
+/* Both tags are laid out explicitly — they're the 2nd and 3rd children of
+   `.visual`, after `.imgWrap`. */
 .tagFloat {
   position: absolute;
-  background: var(--bg);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
-  padding: 12px 18px;
+  /* Opaque on purpose: these float over the image panel and have to read. */
+  background: rgba(13, 13, 15, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+  padding: 14px 20px;
   display: flex;
   flex-direction: column;
   gap: 2px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
 }
 
-.tagFloat:nth-child(1) {
-  top: -16px;
-  right: -16px;
-}
-
+/* Nth-child counts from `.imgWrap`, so the first tag is child 2. The list is
+   currently one item; a second would land bottom-left. */
 .tagFloat:nth-child(2) {
-  bottom: -16px;
-  left: -16px;
+  top: -18px;
+  right: -18px;
+  transform: translateY(calc((var(--p, 0.5) - 0.5) * -26px));
+}
+
+.tagFloat:nth-child(3) {
+  bottom: -18px;
+  left: -18px;
+  transform: translateY(calc((var(--p, 0.5) - 0.5) * 26px));
 }
 
 .tagNum {
   font-family: var(--font-head);
-  font-size: 26px;
-  font-weight: 800;
+  font-size: 28px;
+  letter-spacing: -0.03em;
+  font-weight: 300;
   color: var(--white);
 }
 
 .tagLabel {
   font-size: 11px;
-  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.38);
 }
 
+/* ---- the story --------------------------------------------------------- */
+
+/*
+ * Scroll-lit copy, entirely in CSS.
+ *
+ * `--lit` ramps 0 → 1 as the section's `--p` passes this paragraph's `--i`,
+ * and both the text colour and the rule beside it read off it. No transition
+ * anywhere here: the value changes every frame, so a transition would restart
+ * every frame and lag permanently behind the scroll.
+ */
 .text p {
+  --lit: clamp(0, (var(--p, 0) - var(--i) * 0.2) * 6, 1);
+  position: relative;
   font-family: var(--font-body);
   font-size: 15px;
-  line-height: 1.85;
-  color: rgba(255, 255, 255, 0.5);
-  margin-bottom: 16px;
+  line-height: 1.9;
+  color: rgba(255, 255, 255, calc(0.26 + 0.4 * var(--lit)));
+  padding-left: 20px;
+  margin-bottom: 18px;
 }
 
-.text p:first-child {
-  color: rgba(255, 255, 255, 0.75);
+.text p:first-of-type {
   font-size: 16px;
+  color: rgba(255, 255, 255, calc(0.32 + 0.5 * var(--lit)));
 }
+
+/* The rule that draws itself as the paragraph is reached. */
+.text p::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--orange);
+  transform: scaleY(var(--lit));
+  transform-origin: top;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text p {
+    --lit: 1;
+  }
+}
+
+/* ---- résumé ------------------------------------------------------------- */
+
+/*
+ * The one filled, accent-bordered control on the page — everything around it
+ * is hairlines and text, so this reads as the single thing to press without
+ * needing to shout.
+ */
+.resumeBtn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 34px;
+  padding: 14px 22px 14px 18px;
+  border-radius: 100px;
+  border: 1px solid rgba(246, 138, 30, 0.45);
+  background: rgba(246, 138, 30, 0.09);
+  cursor: none;
+  text-align: left;
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.resumeBtn:hover {
+  border-color: var(--orange);
+  background: rgba(246, 138, 30, 0.15);
+  transform: translateY(-2px);
+}
+
+.resumeBtn:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.resumeGlow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    180px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(246, 138, 30, 0.3),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.resumeBtn:hover .resumeGlow {
+  opacity: 1;
+}
+
+.resumeIcon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(246, 138, 30, 0.16);
+  color: var(--orange);
+  font-size: 14px;
+}
+
+.resumeText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.resumeLabel {
+  font-family: var(--font-head);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--white);
+}
+
+.resumeSub {
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.resumeArrow {
+  font-size: 13px;
+  color: var(--orange);
+  transition: transform 0.25s ease;
+}
+
+.resumeBtn:hover .resumeArrow {
+  transform: translate(3px, -3px);
+}
+
+/* ---- values ------------------------------------------------------------ */
 
 .values {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
-  margin-top: 32px;
+  margin-top: 36px;
 }
 
 .value {
-  background: var(--bg);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
   border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 12px;
-  padding: 16px 18px;
+  border-radius: 14px;
+  padding: 18px 20px;
+  cursor: none;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.value:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+}
+
+.valueGlow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    220px circle at var(--mx, 50%) var(--my, 0%),
+    var(--glow),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.value:hover .valueGlow {
+  opacity: 1;
 }
 
 .valueIcon {
   font-size: 20px;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .valueName {
   font-family: var(--font-head);
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 13.5px;
+  font-weight: 500;
   color: var(--white);
-  margin-bottom: 4px;
+  margin-bottom: 5px;
 }
 
 .valueDesc {
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.35);
-  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.38);
+  line-height: 1.65;
 }
 
 @media (max-width: 1024px) {
   .grid {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 48px;
+  }
+  .visualCol {
+    position: static;
   }
 }
 
 @media (max-width: 768px) {
   .values {
     grid-template-columns: 1fr;
+  }
+  .tagFloat:nth-child(2) {
+    right: 0;
+  }
+  .tagFloat:nth-child(3) {
+    left: 0;
   }
 }

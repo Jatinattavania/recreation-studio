@@ -1,13 +1,20 @@
 .bar {
-  background: var(--bg2);
+  background: transparent; /* the studio room shows through */
   border-top: 1px solid rgba(255, 255, 255, 0.06);
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   padding: 40px 60px;
+  /* hosts the Ambient canvas */
+  position: relative;
+  overflow: hidden;
 }
 
+/* This bar doesn't use `.container`, so it needs its own stacking above the
+   Ambient canvas at z-index 0. */
 .inner {
   max-width: 1200px;
   margin: 0 auto;
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
 }
@@ -24,8 +31,9 @@
 
 .value {
   font-family: var(--font-head);
-  font-size: 44px;
-  font-weight: 900;
+  font-size: 46px;
+  letter-spacing: -0.035em;
+  font-weight: 200;
   background: linear-gradient(135deg, var(--white) 0%, rgba(255, 255, 255, 0.6) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;

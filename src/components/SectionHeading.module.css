@@ -23,14 +23,24 @@
   justify-content: center;
 }
 
+/*
+ * The site's display setting, and the reason the type scale hangs together:
+ * this heading appears on eight sections, so it has to agree with the hero.
+ *
+ * Weight falls as size rises — light type needs tighter tracking to stay a
+ * word rather than a row of letters, hence -0.04em here against the -0.01em
+ * used at body sizes. The rule across the site is: ≥40px → 200, 24–40px → 300,
+ * 17–24px → 400, 13–17px → 500, and small uppercase labels stay at 600 because
+ * thin strokes disappear below about 12px.
+ */
 .title {
   font-family: var(--font-head);
-  font-size: clamp(32px, 4vw, 52px);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-size: clamp(32px, 4.4vw, 56px);
+  font-weight: 200;
+  line-height: 1.06;
+  letter-spacing: -0.04em;
   color: var(--white);
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
 .sub {

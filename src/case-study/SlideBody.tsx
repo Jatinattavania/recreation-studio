@@ -144,21 +144,23 @@ function Overview({
           ))}
         </div>
         {art}
-        <div className={styles.liveCard}>
-          <div>
-            <div className={styles.liveLabel}>{live.label}</div>
-            <div className={styles.liveNote}>{live.note}</div>
-            <a
-              className={styles.liveUrl}
-              href={`https://${live.url}`}
-              target="_blank"
-              rel="noreferrer"
-              data-cursor="view"
-            >
-              {live.url} ↗
-            </a>
+        {live && (
+          <div className={styles.liveCard}>
+            <div>
+              <div className={styles.liveLabel}>{live.label}</div>
+              <div className={styles.liveNote}>{live.note}</div>
+              <a
+                className={styles.liveUrl}
+                href={`https://${live.url}`}
+                target="_blank"
+                rel="noreferrer"
+                data-cursor="view"
+              >
+                {live.url} ↗
+              </a>
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );

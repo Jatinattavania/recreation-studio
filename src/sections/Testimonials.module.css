@@ -1,5 +1,8 @@
 .section {
-  background: var(--bg2);
+  /* hosts the Ambient canvas */
+  position: relative;
+  overflow: hidden;
+  background: transparent; /* the studio room shows through */
 }
 
 .grid {
@@ -59,7 +62,7 @@
   align-items: center;
   justify-content: center;
   font-family: var(--font-head);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 16px;
   color: #fff;
 }
@@ -67,7 +70,7 @@
 .name {
   font-family: var(--font-head);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--white);
 }
 

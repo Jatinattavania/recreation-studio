@@ -1,56 +1,128 @@
+/*
+ * A floating capsule rather than a bar welded to the top edge — it matches the
+ * pill language already used by the buttons and chips, and lets the page
+ * gradient run behind and around it.
+ *
+ * `translateX(-50%)` makes this a containing block for fixed descendants, so
+ * the mobile sheet below is positioned `absolute` against it rather than
+ * `fixed` with a hardcoded top offset.
+ */
 .nav {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 48px);
+  max-width: 1200px;
   z-index: 500;
-  padding: 22px 60px;
+  padding: 11px 12px 11px 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  transition: background 0.4s, backdrop-filter 0.4s, padding 0.4s;
+  gap: 24px;
+  border-radius: 100px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(18, 18, 21, 0.42);
+  backdrop-filter: blur(12px);
+  transition: top 0.4s cubic-bezier(0.22, 0.61, 0.36, 1), padding 0.4s ease,
+    background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
+/* Off the top of the page the capsule tightens and solidifies. */
 .scrolled {
-  background: rgba(13, 13, 13, 0.88);
-  backdrop-filter: blur(18px);
-  padding: 14px 60px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  top: 12px;
+  padding: 8px 9px 8px 18px;
+  background: rgba(12, 12, 14, 0.82);
+  backdrop-filter: blur(20px);
+  border-color: rgba(255, 255, 255, 0.11);
+  box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.9);
 }
 
 .logo {
   font-family: var(--font-head);
-  font-size: 18px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
   color: var(--white);
   text-decoration: none;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
+  cursor: none;
 }
 
+/*
+ * No chip behind it any more. The old logo was an opaque JPEG that needed a
+ * dark circle to sit in; this is transparent white-ink artwork, so it stands
+ * on the bar directly. The mark is taller than it is wide, so height drives
+ * the size and width follows — a fixed square would crop the clapperboard.
+ */
 .logoR {
-  width: 38px;
-  height: 38px;
-  border-radius: 8px;
-  overflow: hidden;
+  height: 30px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
-  justify-content: center;
-  background: var(--bg3);
+  transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.logo:hover .logoR {
+  transform: rotate(-6deg) scale(1.06);
 }
 
 .logoR img {
-  width: 100%;
   height: 100%;
-  object-fit: cover;
+  width: auto;
+  object-fit: contain;
+  display: block;
 }
 
+/* The two words spread very slightly apart on hover — enough to register as a
+   response, not enough to reflow anything beside it. */
+.logoName {
+  display: flex;
+  gap: 5px;
+}
+
+.logoWord {
+  transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.logo:hover .logoWord:first-child {
+  transform: translateX(-1px);
+}
+
+.logo:hover .logoWord:last-child {
+  transform: translateX(2px);
+}
+
+/* ---- links + sliding indicator ------------------------------------------ */
+
 .links {
+  position: relative;
   display: flex;
   gap: 36px;
   list-style: none;
+}
+
+/*
+ * A single underline that travels between items instead of one per link. The
+ * component writes `--ind-x`/`--ind-w`; the transition on those is what makes
+ * it slide. `--ind-on` hides it on routes with no matching nav item (home,
+ * 404) rather than parking it under an arbitrary link.
+ */
+.indicator {
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  height: 1.5px;
+  width: var(--ind-w, 0);
+  background: var(--orange);
+  opacity: var(--ind-on, 0);
+  transform: translateX(var(--ind-x, 0));
+  transition: transform 0.38s cubic-bezier(0.22, 0.61, 0.36, 1),
+    width 0.38s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.25s ease;
+  pointer-events: none;
 }
 
 .links a {
@@ -58,56 +130,76 @@
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.06em;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.55);
   text-decoration: none;
-  transition: color 0.2s;
+  cursor: none;
+  transition: color 0.25s ease;
   position: relative;
+  display: block;
 }
 
-.links a::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 0;
-  height: 1.5px;
-  background: var(--orange);
-  transition: width 0.25s;
+.links a:hover,
+.links a:focus-visible {
+  color: var(--white);
+  outline: none;
 }
 
-.links a:hover {
+.active {
   color: var(--white);
 }
 
-.links a:hover::after {
-  width: 100%;
+@media (prefers-reduced-motion: reduce) {
+  .indicator {
+    transition: opacity 0.2s ease;
+  }
 }
 
+/* Pill, matching the footer's CTA and the chips — the 8px radius here was the
+   last square button on the site. */
+/* Magnetic, like the footer's: the component writes the translate, and this
+   transition covers the spring-back on leave. */
 .cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   background: var(--white);
   color: var(--bg);
   font-family: var(--font-body);
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.05em;
-  padding: 10px 22px;
-  border-radius: 8px;
+  padding: 11px 24px;
+  border-radius: 100px;
   text-decoration: none;
-  transition: background 0.2s, transform 0.15s;
+  cursor: none;
+  transition: background 0.25s ease, color 0.25s ease,
+    transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 .cta:hover {
   background: var(--orange);
   color: #fff;
-  transform: translateY(-1px);
 }
 
+.ctaArrow {
+  transition: transform 0.25s ease;
+}
+
+.cta:hover .ctaArrow {
+  transform: translateX(4px);
+}
+
+/* `cursor: none` like every other control — the site draws its own pointer. */
 .mobileToggle {
   display: none;
   flex-direction: column;
+  justify-content: center;
   gap: 5px;
-  cursor: pointer;
+  cursor: none;
   padding: 4px;
+  background: none;
+  border: none;
+  height: 26px;
 }
 
 .mobileToggle span {
@@ -116,29 +208,97 @@
   height: 2px;
   background: var(--white);
   border-radius: 2px;
-  transition: all 0.3s;
+  transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.2s ease;
 }
 
+/* The bars fold into an X — the button previously gave no sign it had been
+   pressed, which is the one thing a menu toggle has to do. */
+.toggleOpen span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.toggleOpen span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0.4);
+}
+
+.toggleOpen span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/*
+ * Hangs off the capsule rather than the viewport — `absolute` against `.nav`,
+ * so it stays glued to the bar as that shrinks and lifts on scroll. The old
+ * `position: fixed; top: 68px` detached from the bar the moment it moved.
+ */
 .mobileLinks {
   display: flex;
   flex-direction: column;
-  position: fixed;
-  top: 60px;
+  position: absolute;
+  top: calc(100% + 10px);
   left: 0;
   right: 0;
-  background: rgba(13, 13, 13, 0.97);
-  padding: 24px 28px;
-  gap: 20px;
-  z-index: 499;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  list-style: none;
+  background: rgba(12, 12, 14, 0.94);
+  backdrop-filter: blur(20px);
+  padding: 22px 26px 26px;
+  gap: 16px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.9);
+}
+
+/* Staggered by inline `animation-delay` from the component, so the sheet
+   unfolds instead of appearing all at once. */
+.mobileLinks li {
+  opacity: 0;
+  animation: unfold 0.4s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mobileLinks a {
+  font-family: var(--font-head);
+  font-size: 19px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  cursor: none;
+}
+
+.mobileLinks a.active {
+  color: var(--white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobileLinks li {
+    animation: none;
+    opacity: 1;
+  }
 }
 
 @media (max-width: 1024px) {
   .nav {
-    padding: 18px 28px;
+    width: calc(100% - 32px);
+    top: 14px;
+    padding: 10px 11px 10px 18px;
   }
   .scrolled {
-    padding: 12px 28px;
+    top: 10px;
+    padding: 8px 9px 8px 16px;
+  }
+  .links {
+    gap: 26px;
   }
 }
 
@@ -149,5 +309,34 @@
   }
   .mobileToggle {
     display: flex;
+  }
+  /* Nothing between logo and toggle now, so the capsule can close right up. */
+  .nav {
+    padding: 9px 14px 9px 16px;
+  }
+  .logoName {
+    font-size: 15px;
+  }
+}
+
+/* A capsule needs room on both sides; below this the rounded ends start to
+   crowd the logo, so it squares off into a full-width bar instead. */
+@media (max-width: 480px) {
+  .nav {
+    top: 0;
+    width: 100%;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    padding: 12px 18px;
+  }
+  .scrolled {
+    top: 0;
+    padding: 10px 18px;
+  }
+  .mobileLinks {
+    border-radius: 0 0 20px 20px;
+    top: 100%;
   }
 }

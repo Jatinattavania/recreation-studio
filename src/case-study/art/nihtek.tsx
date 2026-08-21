@@ -1,15 +1,12 @@
 import {
   ArchitectureDiagram,
-  AudienceBackdrop,
   Bar,
   Box,
   Check,
-  DeviceStage,
   FlowDiagram,
   MobileChrome,
   MobileTabBar,
   Pill,
-  ResearchBackdrop,
   Screen,
   SiteNav,
   T,
@@ -671,15 +668,10 @@ export const NihtekWireframes = () => (
   />
 );
 
-export const NihtekResearch = () => <ResearchBackdrop palette={NIHTEK} />;
-export const NihtekAudience = () => <AudienceBackdrop palette={NIHTEK} />;
 
 export function NihtekDeviceStage() {
   return (
     <div className={styles.stage}>
-      <div className={styles.stageArt}>
-        <DeviceStage palette={NIHTEK} />
-      </div>
       <div className={styles.stageInner}>
         <PhoneRow>
           <PhoneFrame>

@@ -20,7 +20,7 @@
   background: var(--orange);
   color: #fff;
   transform: translateY(-2px);
-  box-shadow: 0 12px 32px rgba(255, 138, 0, 0.25);
+  box-shadow: 0 12px 32px rgba(246, 138, 30, 0.25);
 }
 
 .outline {

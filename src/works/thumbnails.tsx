@@ -1,62 +1,5 @@
-// Inline SVG thumbnail illustrations for the work cards, ported 1:1
-// from the original hand-drawn markup in views/partials/works.ejs.
-
-export function ThumbApex() {
-  return (
-    <svg width="100%" height="100%" viewBox="0 0 700 440" xmlns="http://www.w3.org/2000/svg" style={{ opacity: 0.9 }}>
-      <rect width="700" height="440" fill="none" />
-      <text x="60" y="220" fontFamily="'Poppins',sans-serif" fontSize="140" fontWeight="900" fill="rgba(255,138,0,0.12)">APEX</text>
-      <rect x="60" y="280" width="180" height="3" fill="rgba(255,138,0,.5)" rx="2" />
-      <rect x="60" y="296" width="120" height="2" fill="rgba(255,255,255,.15)" rx="2" />
-      <circle cx="580" cy="80" r="120" fill="rgba(255,138,0,.06)" />
-      <circle cx="580" cy="80" r="60" fill="rgba(255,138,0,.08)" />
-      <text x="540" y="92" fontFamily="'Poppins',sans-serif" fontSize="40" fontWeight="900" fill="rgba(255,138,0,0.5)">A</text>
-    </svg>
-  );
-}
-
-export function ThumbNovaTech() {
-  return (
-    <svg width="100%" height="100%" viewBox="0 0 440 440" xmlns="http://www.w3.org/2000/svg">
-      <rect x="60" y="80" width="320" height="200" rx="12" fill="rgba(46,123,255,.08)" stroke="rgba(46,123,255,.2)" strokeWidth="1.5" />
-      <rect x="80" y="100" width="80" height="8" rx="4" fill="rgba(255,255,255,.15)" />
-      <rect x="80" y="118" width="140" height="5" rx="2.5" fill="rgba(255,255,255,.08)" />
-      <rect x="80" y="130" width="110" height="5" rx="2.5" fill="rgba(255,255,255,.06)" />
-      <rect x="80" y="160" width="260" height="80" rx="8" fill="rgba(46,123,255,.1)" />
-      <rect x="80" y="260" width="80" height="28" rx="6" fill="rgba(46,123,255,.4)" />
-      <circle cx="340" cy="360" r="60" fill="rgba(122,60,255,.06)" />
-    </svg>
-  );
-}
-
-export function ThumbVelvet() {
-  return (
-    <svg width="100%" height="100%" viewBox="0 0 440 440" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="220" cy="160" r="100" fill="rgba(255,38,184,.06)" stroke="rgba(255,38,184,.15)" strokeWidth="1" />
-      <circle cx="220" cy="160" r="60" fill="rgba(122,60,255,.08)" />
-      <text x="190" y="172" fontFamily="'Poppins',sans-serif" fontSize="44" fontWeight="900" fill="rgba(255,255,255,0.6)">V</text>
-      <rect x="80" y="290" width="280" height="2" fill="rgba(255,38,184,.2)" rx="1" />
-      <rect x="120" y="308" width="200" height="8" rx="4" fill="rgba(255,255,255,.06)" />
-      <rect x="150" y="326" width="140" height="6" rx="3" fill="rgba(255,255,255,.04)" />
-    </svg>
-  );
-}
-
-export function ThumbGreenPath() {
-  return (
-    <svg width="100%" height="100%" viewBox="0 0 700 440" xmlns="http://www.w3.org/2000/svg">
-      <rect x="60" y="60" width="200" height="320" rx="16" fill="rgba(76,175,80,.06)" stroke="rgba(76,175,80,.15)" strokeWidth="1.5" />
-      <rect x="290" y="100" width="360" height="240" rx="12" fill="rgba(46,123,255,.05)" stroke="rgba(46,123,255,.12)" strokeWidth="1" />
-      <rect x="80" y="90" width="60" height="60" rx="12" fill="rgba(255,193,7,.1)" />
-      <text x="94" y="130" fontFamily="'Poppins',sans-serif" fontSize="32" fontWeight="900" fill="rgba(255,193,7,0.6)">G</text>
-      <rect x="80" y="168" width="160" height="6" rx="3" fill="rgba(255,255,255,.1)" />
-      <rect x="80" y="184" width="120" height="5" rx="2.5" fill="rgba(255,255,255,.06)" />
-      <rect x="310" y="130" width="300" height="140" rx="8" fill="rgba(255,255,255,.03)" />
-      <rect x="310" y="292" width="120" height="28" rx="6" fill="rgba(76,175,80,.3)" />
-    </svg>
-  );
-}
-
+// Inline SVG thumbnail illustrations for the work cards — one per client
+// project, each drawn from that client's own live site and palette.
 
 export function ThumbUnicornMediSpa() {
   return (
@@ -318,6 +261,62 @@ export function ThumbNihtek() {
       <text x="50" y="264" fontFamily="Inter,sans-serif" fontSize="9" fill="rgba(255,255,255,.4)">Nutrition Tech · B2B Ingredients</text>
       <text x="50" y="280" fontFamily="Inter,sans-serif" fontSize="9" fill="rgba(255,255,255,.4)">Ingredient Science Branding</text>
       <text x="50" y="296" fontFamily="Inter,sans-serif" fontSize="9" fill="rgba(255,255,255,.4)">Live Website ✓</text>
+    </svg>
+  );
+}
+
+export function ThumbAmblitzDesign() {
+  return (
+    <svg width="100%" height="100%" viewBox="0 0 1100 380" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ambroom" x1="0" y1="0" x2="0.5" y2="1">
+          <stop offset="0%" stopColor="#3A342A" stopOpacity=".85" />
+          <stop offset="60%" stopColor="#1C1811" stopOpacity=".7" />
+          <stop offset="100%" stopColor="#0A0A0A" stopOpacity=".9" />
+        </linearGradient>
+        <radialGradient id="ambglow" cx="50%" cy="40%" r="60%">
+          <stop offset="0%" stopColor="rgba(170,137,1,.28)" />
+          <stop offset="100%" stopColor="rgba(170,137,1,0)" />
+        </radialGradient>
+      </defs>
+      <rect width="1100" height="380" fill="#0A0A0A" />
+
+      {/* the hero room, cropped as the site crops it */}
+      <rect x="360" y="0" width="740" height="380" fill="url(#ambroom)" />
+      <ellipse cx="760" cy="150" rx="330" ry="200" fill="url(#ambglow)" />
+      <line x1="360" y1="250" x2="1100" y2="250" stroke="#4A4238" strokeWidth="1" opacity=".55" />
+      <rect x="440" y="196" width="230" height="58" fill="#4A4238" opacity=".3" />
+      <circle cx="920" cy="128" r="34" fill="#E8C547" opacity=".16" />
+
+      <rect x="360" y="26" width="700" height="42" rx="4" fill="rgba(255,255,255,.03)" stroke="rgba(170,137,1,.22)" strokeWidth="1" />
+      <text x="382" y="53" fontFamily="'Playfair Display',serif" fontSize="13" fontWeight="700" fill="#fff" letterSpacing="3">AMBLITZ</text>
+      <text x="720" y="52" fontFamily="Lato,sans-serif" fontSize="9" fill="rgba(255,255,255,.4)" textAnchor="middle">Home · Portfolio · Services · About · Contact</text>
+      <rect x="972" y="36" width="72" height="22" rx="2" fill="#AA8901" />
+      <text x="1008" y="51" fontFamily="Lato,sans-serif" fontSize="8" fontWeight="700" fill="#0A0A0A" textAnchor="middle">Get in Touch</text>
+
+      <text x="730" y="168" fontFamily="'Playfair Display',serif" fontSize="34" fontWeight="600" fill="#fff" textAnchor="middle">Crafting Luxurious</text>
+      <text x="730" y="206" fontFamily="'Playfair Display',serif" fontSize="34" fontWeight="600" fill="#fff" textAnchor="middle">Living Spaces</text>
+      <text x="730" y="232" fontFamily="Lato,sans-serif" fontSize="10" fill="rgba(255,255,255,.5)" textAnchor="middle" letterSpacing="2">Modern luxury meets timeless sophistication</text>
+      <rect x="646" y="252" width="106" height="30" rx="2" fill="#AA8901" />
+      <text x="699" y="272" fontFamily="Lato,sans-serif" fontSize="9" fontWeight="700" fill="#0A0A0A" textAnchor="middle">View Our Work</text>
+      <rect x="764" y="252" width="106" height="30" rx="2" fill="none" stroke="rgba(255,255,255,.5)" strokeWidth="1" />
+      <text x="817" y="272" fontFamily="Lato,sans-serif" fontSize="9" fill="#fff" textAnchor="middle">Get in Touch</text>
+
+      {/* the four services, as the site lists them */}
+      <text x="440" y="318" fontFamily="Lato,sans-serif" fontSize="8" fill="rgba(170,137,1,.9)" letterSpacing="2">TURNKEY PROJECT</text>
+      <text x="600" y="318" fontFamily="Lato,sans-serif" fontSize="8" fill="rgba(255,255,255,.32)" letterSpacing="2">BESPOKE FURNITURE</text>
+      <text x="782" y="318" fontFamily="Lato,sans-serif" fontSize="8" fill="rgba(255,255,255,.32)" letterSpacing="2">CONSULTANCY</text>
+      <text x="912" y="318" fontFamily="Lato,sans-serif" fontSize="8" fill="rgba(255,255,255,.32)" letterSpacing="2">STYLING</text>
+
+      {/* left rail */}
+      <text x="40" y="100" fontFamily="'Playfair Display',serif" fontSize="11" fontWeight="700" fill="#AA8901" letterSpacing="2">WEBSITE DESIGN &amp; BUILD</text>
+      <text x="40" y="152" fontFamily="'Playfair Display',serif" fontSize="38" fontWeight="600" fill="#fff" letterSpacing="-1">Amblitz</text>
+      <text x="40" y="196" fontFamily="'Playfair Display',serif" fontSize="38" fontWeight="600" fill="#fff" letterSpacing="-1">Design</text>
+      <text x="40" y="238" fontFamily="Lato,sans-serif" fontSize="15" fontWeight="700" fill="#AA8901">Luxury Interiors</text>
+      <rect x="40" y="258" width="1.5" height="60" fill="rgba(255,255,255,.15)" />
+      <text x="50" y="278" fontFamily="Lato,sans-serif" fontSize="9" fill="rgba(255,255,255,.45)">Studio Site · Interior Design</text>
+      <text x="50" y="295" fontFamily="Lato,sans-serif" fontSize="9" fill="rgba(255,255,255,.45)">New York · 2025</text>
+      <text x="50" y="312" fontFamily="Lato,sans-serif" fontSize="9" fill="rgba(255,255,255,.45)">Design &amp; Front-end Build</text>
     </svg>
   );
 }

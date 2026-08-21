@@ -1,45 +1,232 @@
 .section {
-  background: var(--bg);
+  /* hosts the Ambient canvas */
+  position: relative;
+  overflow: hidden;
+  background: transparent; /* the studio room shows through */
   padding: 80px 60px;
 }
 
-.list {
+.layout {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin-top: 40px;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: start;
+  margin-top: 48px;
 }
 
-.item {
-  background: var(--bg2);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 12px;
-  padding: 20px;
+/* ---- the spotlight panel ---------------------------------------------- */
+
+.spotlight {
+  position: sticky;
+  top: 120px;
+  padding: 34px 34px 28px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012));
+  backdrop-filter: blur(14px);
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 380px;
   display: flex;
-  align-items: center;
-  gap: 12px;
-  font-family: var(--font-body);
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.55);
-  transition: border-color 0.2s, color 0.2s, background 0.2s;
-  cursor: none;
+  flex-direction: column;
 }
 
-.item:hover {
-  border-color: rgba(255, 255, 255, 0.14);
+.spotGlow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    340px circle at var(--mx, 70%) var(--my, 0%),
+    rgba(246, 138, 30, 0.16),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.spotlight:hover .spotGlow {
+  opacity: 1;
+}
+
+.counter {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--font-head);
+  margin-bottom: 28px;
+}
+
+.counterNow {
+  font-size: 44px;
+  letter-spacing: -0.03em;
+  font-weight: 200;
+  line-height: 1;
+  color: var(--orange);
+}
+
+.counterAll {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.28);
+}
+
+.spotBody {
+  flex: 1;
+  animation: swap 0.45s ease both;
+}
+
+@keyframes swap {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.spotIcon {
+  font-size: 34px;
+  margin-bottom: 14px;
+}
+
+.spotLabel {
+  font-family: var(--font-head);
+  font-size: clamp(24px, 2.6vw, 32px);
+  font-weight: 300;
+  letter-spacing: -0.035em;
   color: var(--white);
-  background: var(--bg3);
+  margin-bottom: 14px;
 }
 
-.icon {
-  font-size: 22px;
+.spotBlurb {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 24px;
+}
+
+.spotWork {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.workChip {
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  padding: 6px 13px;
+  border-radius: 100px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.meter {
+  height: 2px;
+  margin-top: 28px;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.meterFill {
+  display: block;
+  height: 100%;
+  width: var(--fill);
+  background: linear-gradient(90deg, var(--orange), var(--pink));
+  transition: width 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ---- the index list ---------------------------------------------------- */
+
+.list {
+  list-style: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 8px;
+  background: none;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  text-align: left;
+  cursor: none;
+  font-family: var(--font-head);
+  font-size: clamp(16px, 1.5vw, 19px);
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.42);
+  transition: color 0.25s ease, padding-left 0.3s cubic-bezier(0.22, 0.61, 0.36, 1),
+    background 0.25s ease;
+}
+
+.rowActive {
+  color: var(--white);
+  padding-left: 20px;
+  background: linear-gradient(90deg, rgba(246, 138, 30, 0.09), transparent 70%);
+}
+
+.rowNum {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.25);
+  transition: color 0.25s ease;
+}
+
+.rowActive .rowNum {
+  color: var(--orange);
+}
+
+.rowIcon {
+  font-size: 19px;
+  filter: grayscale(1);
+  opacity: 0.55;
+  transition: filter 0.25s ease, opacity 0.25s ease;
+}
+
+.rowActive .rowIcon {
+  filter: none;
+  opacity: 1;
+}
+
+.rowLabel {
+  letter-spacing: -0.01em;
+}
+
+.rowArrow {
+  font-size: 15px;
+  color: var(--orange);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.rowActive .rowArrow {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 @media (max-width: 1024px) {
   .section {
     padding: 60px 28px;
   }
-  .list {
-    grid-template-columns: repeat(2, 1fr);
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .spotlight {
+    position: static;
+    min-height: 0;
   }
 }

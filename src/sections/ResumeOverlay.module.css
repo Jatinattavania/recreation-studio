@@ -1,0 +1,714 @@
+/*
+ * The résumé, set as a work-folio spread.
+ *
+ * Deliberately the inverse of the site it opens over: white stock, black
+ * display type at weight 800, an accent period after every heading, and rails
+ * top and bottom carrying the name, the year and the domain. The site is dark
+ * and sets display type at weight 200 — the contrast is the point, and it is
+ * the same licence each case study takes to carry its own format.
+ *
+ * **One dense document, not a deck.** A scrolling version existed briefly, one
+ * full-height spread per section, and it read as empty: a spread needs a page's
+ * worth of content to earn a page's worth of height, and a résumé has three
+ * sections and five clients. Everything here is sized to fill.
+ *
+ * Local ink variables rather than the site tokens, because this is a light
+ * document living inside a dark app. Only `--orange` and the font families are
+ * shared.
+ */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 700;
+  background: rgba(6, 6, 8, 0.82);
+  backdrop-filter: blur(10px);
+  animation: fade 0.25s ease;
+}
+
+.window {
+  position: absolute;
+  inset: 20px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6);
+  animation: rise 0.32s cubic-bezier(0.2, 0.7, 0.3, 1);
+
+  --ink: #101012;
+  --ink2: #4a4a52;
+  --ink3: #8b8b95;
+  --line: #e6e6ea;
+  --paper2: #f5f5f7;
+}
+
+.doc {
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 26px clamp(24px, 4.5vw, 66px) 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  color: var(--ink);
+}
+
+/* ---- rails -------------------------------------------------------------- */
+
+.rail {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.mark,
+.railLabel,
+.railFoot,
+.folio {
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--ink3);
+  white-space: nowrap;
+}
+
+.mark {
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.railRule {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.folio {
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.04em;
+}
+
+.folioYear {
+  color: var(--orange);
+}
+
+/* ---- the accent period, the format's signature -------------------------- */
+
+.dot {
+  color: var(--orange);
+}
+
+.display {
+  font-family: var(--font-head);
+  font-size: clamp(44px, 7vw, 92px);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+}
+
+.sectionHead {
+  font-family: var(--font-head);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* ---- intro spread ------------------------------------------------------- */
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: end;
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--line);
+}
+
+.introLeft {
+  display: flex;
+  flex-direction: column;
+}
+
+.kicker {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-top: 12px;
+}
+
+.links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 22px;
+}
+
+.links a {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--ink2);
+  text-decoration: none;
+  cursor: none;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--line);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.links a:hover {
+  color: var(--ink);
+  border-color: var(--orange);
+}
+
+.introRight {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.summary {
+  font-family: var(--font-body);
+  font-size: clamp(13.5px, 1.15vw, 15px);
+  line-height: 1.75;
+  color: var(--ink2);
+  /* justified, as the reference sets its intro copy */
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* ---- the figures -------------------------------------------------------- */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.statValue {
+  display: flex;
+  align-items: flex-start;
+  font-family: var(--font-head);
+  font-size: clamp(30px, 3.6vw, 52px);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+}
+
+.plus {
+  color: var(--orange);
+  font-size: 0.62em;
+  line-height: 1;
+}
+
+.statLabel {
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--ink3);
+  margin-top: 8px;
+}
+
+/* ---- tabs --------------------------------------------------------------- */
+
+.tabs {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tab {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 9px 18px;
+  border-radius: 100px;
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--ink2);
+  cursor: none;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.tab:hover {
+  color: var(--ink);
+  border-color: var(--ink3);
+}
+
+.tabOn,
+.tabOn:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ---- experience --------------------------------------------------------- */
+
+.roles {
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.roleItem {
+  border-bottom: 1px solid var(--line);
+}
+
+.roleHead {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto 28px;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 4px;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: none;
+  transition: padding-left 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.roleHead:hover {
+  padding-left: 14px;
+}
+
+.roleIndex {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--ink3);
+  transition: color 0.25s ease;
+}
+
+.roleOpen .roleIndex {
+  color: var(--orange);
+}
+
+.roleNames {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.org {
+  font-family: var(--font-head);
+  font-size: clamp(19px, 2.1vw, 26px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.jobTitle {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink3);
+}
+
+.roleYears {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink3);
+  white-space: nowrap;
+}
+
+/* The + becomes a − by rotating, so open and closed are one animation. */
+.roleToggle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  color: var(--ink2);
+  transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1), border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.roleOpen .roleToggle {
+  transform: rotate(135deg);
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+.roleDetail {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.4s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.3s ease;
+}
+
+.roleOpen .roleDetail {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.roleDetailInner {
+  overflow: hidden;
+}
+
+.note {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink3);
+  padding: 0 4px 14px 60px;
+}
+
+.bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 4px 22px 60px;
+}
+
+.bullets li {
+  position: relative;
+  padding-left: 18px;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--ink2);
+  max-width: 92ch;
+}
+
+/* A short accent rule as the marker, matching the ticks above the chips. */
+.bullets li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 9px;
+  height: 2px;
+  background: var(--orange);
+}
+
+.engClient {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 14.5px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
+  cursor: none;
+  transition: color 0.2s ease;
+}
+
+a.engClient:hover {
+  color: var(--orange);
+}
+
+.engMark {
+  font-size: 9px;
+  margin-left: 5px;
+  color: var(--orange);
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+a.engClient:hover .engMark {
+  transform: translate(2px, -2px);
+}
+
+.engPlace {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.engDash {
+  color: var(--ink3);
+}
+
+/* ---- selected work ------------------------------------------------------ */
+
+.work {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.workCard {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 22px 20px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper2);
+  text-decoration: none;
+  cursor: none;
+  transition: transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1), border-color 0.25s ease;
+}
+
+a.workCard:hover {
+  transform: translateY(-3px);
+  border-color: var(--orange);
+}
+
+.workPlace {
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink3);
+}
+
+.workClient {
+  font-family: var(--font-head);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.workDetail {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink2);
+  flex: 1;
+}
+
+.workCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--orange);
+}
+
+.workArrow {
+  transition: transform 0.25s ease;
+}
+
+a.workCard:hover .workArrow {
+  transform: translateX(4px);
+}
+
+/* ---- skills ------------------------------------------------------------- */
+
+.skillsPanel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 32px 28px;
+}
+
+.chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/*
+ * The chip and its tick — a short accent rule sitting above the label, which
+ * is the detail that makes the reference's skill lists read as a system rather
+ * than as tags.
+ */
+.chip {
+  position: relative;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  color: var(--ink2);
+  padding: 12px 14px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.chip::before {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: 14px;
+  width: 11px;
+  height: 2px;
+  background: var(--orange);
+}
+
+.education {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.eduYears {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--ink3);
+}
+
+.eduSchool {
+  font-family: var(--font-head);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.eduDegree {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--ink2);
+}
+
+/* ---- chrome ------------------------------------------------------------- */
+
+.close {
+  position: fixed;
+  top: 38px;
+  right: 38px;
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  background: rgba(20, 20, 20, 0.9);
+  color: #ffffff;
+  font-size: 15px;
+  line-height: 1;
+  padding: 0;
+  font-family: inherit;
+  cursor: none;
+  transition: background 0.15s, transform 0.15s;
+}
+
+.close:hover {
+  background: var(--orange);
+  transform: rotate(90deg);
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.985);
+  }
+}
+
+@media (max-width: 900px) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+    align-items: start;
+  }
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .window {
+    inset: 10px;
+    border-radius: 12px;
+  }
+  .doc {
+    padding: 20px 18px 18px;
+  }
+  .close {
+    top: 20px;
+    right: 20px;
+  }
+  .railLabel {
+    display: none;
+  }
+  .roleHead {
+    grid-template-columns: minmax(0, 1fr) 28px;
+    gap: 12px;
+  }
+  /* The index and the years fold away — the org name and the toggle are what
+     a thumb needs. */
+  .roleIndex {
+    display: none;
+  }
+  .roleYears {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .note,
+  .bullets {
+    padding-left: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .window {
+    animation: none;
+  }
+  .roleDetail,
+  .workCard,
+  .close {
+    transition: none;
+  }
+}
+
+/*
+ * Print: the document is already ink-on-paper, so this mostly removes the
+ * window chrome and opens whichever panel is showing.
+ */
+@media print {
+  .backdrop {
+    position: static;
+    background: none;
+    backdrop-filter: none;
+  }
+  .window {
+    position: static;
+    inset: auto;
+    border-radius: 0;
+    box-shadow: none;
+    animation: none;
+  }
+  .doc {
+    height: auto;
+    overflow: visible;
+    padding: 0;
+  }
+  .close,
+  .tabs,
+  .roleToggle {
+    display: none;
+  }
+  .roleDetail {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+  .workCard,
+  .roleItem {
+    break-inside: avoid;
+  }
+}

@@ -3,11 +3,9 @@ import {
   HomeScreen,
   InsightsScreen,
   NihtekArchitecture,
-  NihtekAudience,
   NihtekDeviceStage,
   NihtekFlow,
   NihtekMobileRow,
-  NihtekResearch,
   NihtekRoleDevices,
   NihtekWireframes,
   PartnersScreen,
@@ -25,6 +23,8 @@ import type { CaseStudy } from '../../types/caseStudy';
 
 export const nihtek: CaseStudy = {
   slug: 'nihtek',
+  /* A technical sheet on a blueprint grid — a science company's own idiom. */
+  format: 'spec',
   studio: 'RECREATION',
   label: 'NiHTEK® Case study',
   role: 'UI & Web Design',
@@ -92,11 +92,6 @@ export const nihtek: CaseStudy = {
         { k: 'Audience:', v: 'Manufacturers & brand owners' },
         { k: 'Status:', v: 'Live in production' },
       ],
-      live: {
-        label: 'See it running',
-        note: 'The full experience, live and taking enquiries.',
-        url: 'nihtek.com',
-      },
       art: (
         <BrowserFrame url="nihtek.com/partners">
           <PartnersScreen />
@@ -122,27 +117,23 @@ export const nihtek: CaseStudy = {
       art: <NihtekRoleDevices />,
     },
 
-    { kind: 'art', tone: 'dark', art: <NihtekDeviceStage /> },
+    { kind: 'art', art: <NihtekDeviceStage /> },
 
     {
       kind: 'quote',
-      tone: 'dark',
       title: 'Key Research Insights',
       titlePos: 'bc',
       quote:
         'Buyers do not buy protein — they buy trust in the science behind it. Across eight interviews the same thing happened: nobody understood what made NiHPRO® different from whey until a human explained it, and every partner asked about certifications before they asked about performance.',
-      art: <NihtekResearch />,
     },
 
     {
       kind: 'audience',
-      tone: 'dark',
       title: 'Target Audience',
       titlePos: 'bl',
       left: 'Brand owners formulating',
       center: 'B2B, never B2C',
       right: 'Contract manufacturers',
-      art: <NihtekAudience />,
     },
 
     {
@@ -355,8 +346,7 @@ export const nihtek: CaseStudy = {
         'Web Design · Nutrition Science · B2B Branding · ReCreation Studio',
       ],
       links: [
-        { label: 'View Live Website →', href: 'https://nihtek.com', variant: 'primary' },
-        { label: 'Start a Similar Project', href: '/contact', variant: 'ghost' },
+        { label: 'Start a Similar Project', href: '/contact', variant: 'primary' },
       ],
     },
   ],

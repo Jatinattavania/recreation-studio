@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { CSSProperties } from 'react';
+import { useOverlay } from '../hooks/useOverlay';
 import { useScrollProgress } from '../hooks/useScrollProgress';
 import type { CaseStudy } from '../types/caseStudy';
 import styles from './CaseStudy.module.css';
@@ -16,32 +17,16 @@ export function CaseStudyOverlay({ study, onClose }: { study: CaseStudy; onClose
   const windowRef = useRef<HTMLDivElement>(null);
   const progress = useScrollProgress(windowRef);
 
-  useEffect(() => {
-    document.body.style.overflow = 'hidden';
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    document.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.body.style.overflow = '';
-      document.removeEventListener('keydown', onKeyDown);
-    };
-  }, [onClose]);
+  // Scroll lock, Escape and the document title — shared with the gallery and
+  // player overlays so the three can't drift apart.
+  useOverlay({ onClose, title: study.label });
 
   // A different case study reuses this window — start it at the top.
   useEffect(() => {
     windowRef.current?.scrollTo(0, 0);
   }, [study.slug]);
 
-  useEffect(() => {
-    const previous = document.title;
-    document.title = `${study.label} — ReCreation Studio`;
-    return () => {
-      document.title = previous;
-    };
-  }, [study.label]);
-
-  const { studio, label, role, site, accent, accentInk, slides } = study;
+  const { studio, label, role, site, accent, accentInk, slides, format = 'document' } = study;
 
   return (
     // The accent lives on the backdrop so the close button inherits it too.
@@ -53,8 +38,9 @@ export function CaseStudyOverlay({ study, onClose }: { study: CaseStudy; onClose
     >
       <div className={styles.window} ref={windowRef} onClick={(e) => e.stopPropagation()}>
         <div className={styles.progress} style={{ transform: `scaleX(${progress})` }} />
-        <ChromeProvider value={{ studio, label, role, site }}>
-          <div className={styles.root}>
+        <ChromeProvider value={{ studio, label, role, site, format }}>
+          {/* Every format override in CaseStudy.module.css hangs off this. */}
+          <div className={styles.root} data-format={format}>
             {slides.map((slide, i) => (
               <Slide
                 key={`${slide.kind}-${i}`}

@@ -1,36 +1,138 @@
 .section {
-  background: var(--bg2);
-  padding: 80px 60px;
+  position: relative;
+  z-index: 1;
+  background: transparent; /* the WebGL studio shows through */
+  padding: 120px 60px;
 }
 
-.logos {
+.head {
+  max-width: 720px;
+  margin-bottom: 72px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+  margin-bottom: 24px;
+}
+
+.eyebrowRule {
+  width: 26px;
+  height: 1px;
+  background: var(--orange);
+}
+
+.title {
+  font-family: var(--font-head);
+  font-size: clamp(32px, 4.6vw, 62px);
+  font-weight: 200;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  color: var(--white);
+  margin-bottom: 26px;
+}
+
+/* Fixed height so hovering a tool never reflows the list underneath. */
+.readout {
+  min-height: 44px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.62);
+  max-width: 52ch;
+}
+
+.readout strong {
+  font-family: var(--font-head);
+  font-weight: 500;
+  color: var(--white);
+}
+
+.readoutSep {
+  margin: 0 9px;
+  color: var(--orange);
+}
+
+.readoutIdle {
+  color: rgba(255, 255, 255, 0.32);
+}
+
+.rows {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 32px;
+  align-items: baseline;
+  padding: 34px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.rowLabel {
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.3);
+  padding-top: 10px;
+}
+
+.tools {
+  list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 40px;
+  gap: 10px 34px;
 }
 
-.chip {
-  background: var(--bg3);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 100px;
-  padding: 9px 18px;
-  font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.5);
-  transition: color 0.2s, border-color 0.2s, background 0.2s;
+/*
+ * Big enough to read across the room, which was the original complaint. No
+ * border, no pill — the name is the object.
+ */
+.tool {
+  background: none;
+  border: none;
+  padding: 0;
   cursor: none;
+  font-family: var(--font-head);
+  font-size: clamp(22px, 2.5vw, 36px);
+  font-weight: 200;
+  letter-spacing: -0.03em;
+  color: rgba(255, 255, 255, 0.42);
+  transition: color 0.25s ease;
 }
 
-.chip:hover {
+.tool:hover,
+.tool:focus-visible {
   color: var(--white);
-  border-color: rgba(255, 255, 255, 0.2);
-  background: var(--bg4);
+  outline: none;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 900px) {
   .section {
-    padding: 60px 28px;
+    padding: 80px 28px;
+  }
+  .head {
+    margin-bottom: 44px;
+  }
+  .row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 26px 0;
+  }
+  .rowLabel {
+    padding-top: 0;
+  }
+  .tools {
+    gap: 8px 22px;
   }
 }

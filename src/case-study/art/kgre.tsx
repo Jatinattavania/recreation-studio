@@ -1,15 +1,12 @@
 import {
   ArchitectureDiagram,
-  AudienceBackdrop,
   Bar,
   Box,
   Check,
-  DeviceStage,
   FlowDiagram,
   MobileChrome,
   MobileTabBar,
   Pill,
-  ResearchBackdrop,
   Screen,
   SiteNav,
   T,
@@ -630,15 +627,10 @@ export const KgreWireframes = () => (
   />
 );
 
-export const KgreResearch = () => <ResearchBackdrop palette={KGRE} />;
-export const KgreAudience = () => <AudienceBackdrop palette={KGRE} />;
 
 export function KgreDeviceStage() {
   return (
     <div className={styles.stage}>
-      <div className={styles.stageArt}>
-        <DeviceStage palette={KGRE} />
-      </div>
       <div className={styles.stageInner}>
         <PhoneRow>
           <PhoneFrame>

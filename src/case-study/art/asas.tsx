@@ -1,15 +1,12 @@
 import {
   ArchitectureDiagram,
-  AudienceBackdrop,
   Bar,
   Box,
   Check,
-  DeviceStage,
   FlowDiagram,
   MobileChrome,
   MobileTabBar,
   Pill,
-  ResearchBackdrop,
   Screen,
   SiteNav,
   T,
@@ -583,15 +580,10 @@ export const AsasWireframes = () => (
   />
 );
 
-export const AsasResearch = () => <ResearchBackdrop palette={ASAS} />;
-export const AsasAudience = () => <AudienceBackdrop palette={ASAS} />;
 
 export function AsasDeviceStage() {
   return (
     <div className={styles.stage}>
-      <div className={styles.stageArt}>
-        <DeviceStage palette={ASAS} />
-      </div>
       <div className={styles.stageInner}>
         <PhoneRow>
           <PhoneFrame>

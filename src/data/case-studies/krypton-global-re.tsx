@@ -3,11 +3,9 @@ import {
   FounderScreen,
   HomeScreen,
   KgreArchitecture,
-  KgreAudience,
   KgreDeviceStage,
   KgreFlow,
   KgreMobileRow,
-  KgreResearch,
   KgreRoleDevices,
   KgreWireframes,
   ProjectsScreen,
@@ -25,6 +23,8 @@ import type { CaseStudy } from '../../types/caseStudy';
 
 export const kryptonGlobalRe: CaseStudy = {
   slug: 'krypton-global-re',
+  /* A printed monograph: cream, centred, wide margins — property sold as a catalogue. */
+  format: 'monograph',
   studio: 'RECREATION',
   label: 'Krypton Global RE Case study',
   role: 'UI & Web Design',
@@ -92,11 +92,6 @@ export const kryptonGlobalRe: CaseStudy = {
         { k: 'Location:', v: 'Dubai, UAE' },
         { k: 'Status:', v: 'Live in production' },
       ],
-      live: {
-        label: 'See it running',
-        note: 'The full experience, live and taking enquiries.',
-        url: 'kgre.co',
-      },
       art: (
         <BrowserFrame url="kgre.co/featured-projects">
           <ProjectsScreen />
@@ -122,27 +117,23 @@ export const kryptonGlobalRe: CaseStudy = {
       art: <KgreRoleDevices />,
     },
 
-    { kind: 'art', tone: 'dark', art: <KgreDeviceStage /> },
+    { kind: 'art', art: <KgreDeviceStage /> },
 
     {
       kind: 'quote',
-      tone: 'dark',
       title: 'Key Research Insights',
       titlePos: 'bc',
       quote:
         'Nobody buys a flat in Dubai and researches the visa separately — it is one decision with two price tags. Splitting them into two menus made the firm look like two small agencies instead of one practice that can do the whole move.',
-      art: <KgreResearch />,
     },
 
     {
       kind: 'audience',
-      tone: 'dark',
       title: 'Target Audience',
       titlePos: 'bl',
       left: 'Investors buying abroad',
       center: 'One move, two price tags',
       right: 'Families relocating',
-      art: <KgreAudience />,
     },
 
     {
@@ -355,8 +346,7 @@ export const kryptonGlobalRe: CaseStudy = {
         'Web Design · Real Estate · Immigration · ReCreation Studio',
       ],
       links: [
-        { label: 'View Live Website →', href: 'https://kgre.co', variant: 'primary' },
-        { label: 'Start a Similar Project', href: '/contact', variant: 'ghost' },
+        { label: 'Start a Similar Project', href: '/contact', variant: 'primary' },
       ],
     },
   ],

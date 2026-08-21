@@ -7,15 +7,13 @@ This documents the design system as it's actually implemented in `src/`, not an 
 All color, font, and radius values are CSS custom properties defined once in `src/styles/tokens.css` and used everywhere else via `var(--token)`. Never hardcode a hex value that already has a token.
 
 ```css
---black / --bg: #0d0d0d      /* page background */
---bg2: #141414                /* raised surface — alternating section background, cards */
---bg3: #1e1e1e                /* input fields, chips, nested cards */
---bg4: #2a2a2a                /* hover state on bg3 surfaces */
---mid: #5e5e5e
---light: #e5e5e5
---white: #ffffff
+--bg:     #0d0d0d              /* page ground, under the body gradient */
+--bg3:    #1e1e1e              /* input fields, chips, nested cards */
+--bg4:    #2a2a2a              /* hover state on bg3 surfaces */
+--mid:    #5e5e5e              /* the works filter bar's active pill */
+--white:  #ffffff
 
---orange: #ff8a00              /* primary accent — CTAs, eyebrows, hover states, active nav underline */
+--orange:   #f68a1e              /* primary accent — CTAs, eyebrows, hover states, active nav underline */
 --pink:   #ff26b8              /* secondary accent — gradients, testimonial avatars */
 --purple: #7a3cff              /* tertiary accent — gradients, glows */
 --blue:   #2e7bff              /* used sparingly — one project's brand color, glow accents */
@@ -32,7 +30,21 @@ All color, font, and radius values are CSS custom properties defined once in `sr
 
 ## Typography
 
-- **Poppins** (weights 300–900) is exclusively for anything that needs to command attention: page headlines (`clamp(32px, 4vw, 52px)` for section titles, up to `clamp(42px, 5.5vw, 72px)` for the hero), stat numbers, card titles, nav logo.
+- **Poppins** is exclusively for anything that needs to command attention: page headlines, stat numbers, card titles, nav logo.
+
+**Weight falls as size rises.** This is the one rule that keeps the type system coherent, and it is enforced across every `.module.css` outside the case study:
+
+| Size | Weight | Tracking | Example |
+| --- | --- | --- | --- |
+| ≥40px | **200** | `-0.035em` to `-0.045em` | hero, `SectionHeading` title, stat values, 404 |
+| 24–40px | **300** | `-0.03em` | Industries spotlight, Process step titles, contact `h3` |
+| 17–24px | **400** | `-0.02em` | work card titles |
+| 13–17px | **500** | normal | value names, overlay titles, nav logo |
+| ≤12px uppercase | **600** | `+0.14em` to `+0.24em` | eyebrows, labels, form legends |
+
+The two directions are deliberate: display type is light and tightly tracked, small type is heavier and loosely tracked. Thin strokes disappear below about 12px, which is why labels stay at 600 — that is not an inconsistency.
+
+There is **no weight above 600 anywhere on the dark site**. If you find yourself reaching for 700+, the type is probably too small for the job it's doing.
 - **Inter** (weights 300–600) is for everything else: paragraphs, labels, nav links, buttons, form inputs, tags.
 - Fluid type uses `clamp(min, preferred-vw, max)` rather than fixed breakpoint overrides — see any `.section-title`/heading style in `src/components/SectionHeading.module.css` or `src/sections/Hero.module.css`.
 - Body copy is never pure white — it's `rgba(255,255,255,.4)` to `.75` depending on hierarchy (secondary text closer to `.35`–`.45`, primary body copy `.5`–`.75`). This is what gives the dark theme its depth instead of flat contrast.
@@ -42,10 +54,13 @@ All color, font, and radius values are CSS custom properties defined once in `sr
 - `.container` (in `tokens.css`) caps content at `1200px`, centered — used inside every `<section>`.
 - `section` padding is `100px 60px` on desktop, dropping to `70px 28px` under `1024px` — set once globally in `tokens.css`, not per-component.
 - Grid patterns, reused across the site:
-  - **3-up** — services grid, testimonials grid.
-  - **4-up** — process steps.
-  - **12-column bento** — the works grid (`WorksGrid.module.css`), where simple projects take 6 columns (half) and client case studies take all 12 (wide).
-  - Grid gaps of `2px` (services/process — deliberately looks like a hairline-divided panel via the shared border) vs `16px` (works, testimonials — a normal card gap). Pick based on whether the section should read as one bordered panel or a set of distinct cards.
+  - **12-column bento** — the services grid. Each card declares a `span` (7/6/5) in `src/data/services.ts` and CSS matches on `[data-span="…"]`; rows must total 12 (today 7+5, 5+7, 6+6). The evenness is the thing being avoided — six identical boxes is what this section used to be.
+  - **Spotlight + index** — industries. A sticky detail panel beside a hairline-ruled list; scroll walks the spotlight down the list and hover overrides it.
+  - **Timeline** — process steps. A single left spine whose fill tracks scroll, with each stage lighting as the fill reaches it.
+  - **3-up** — testimonials grid.
+  - **Ambient discipline light** — the works section carries three blurred radial fields (`.aura*` in `WorksGrid.module.css`), one per discipline in `--orange`/`--pink`/`--blue`, and the second line of its heading runs the same three hues as a gradient (`.spectrum`). It's the one place on the site that uses colour to say "multi-discipline"; don't copy it into other sections or it stops meaning anything.
+  - **12-column bento** — the works grid (`WorksGrid.module.css`). `span` maps to columns: `wide` 12, `half` 6, `third` 4, `quarter` 3; a separate `ratio` sets the card's shape (`21:8`, `16:9`, `4:5`, `9:16`). Both follow the project's medium — see the discipline section in `CLAUDE.md`. Below 1024px the grid halves to 6 columns and posters/reels stay 2-up rather than stretching; below 640px a `21:8` card relaxes to `16:9`, since a 21:8 band is only ~150px tall on a phone.
+  - Grid gaps of `16px` throughout — works, services, testimonials. The old `2px` hairline-divided panel (services/process) is gone: it's what made those two sections read as one flat grey slab.
 
 ## Components
 
@@ -56,20 +71,49 @@ All color, font, and radius values are CSS custom properties defined once in `sr
 
 ## Motion
 
-- **Scroll reveal** — the one motion pattern used everywhere. `opacity: 0` + `translateY(32px)` → `opacity: 1` + `translateY(0)` over `.7s ease`, triggered by `useScrollReveal`'s `IntersectionObserver` (fires once, threshold `0.12`). Stagger siblings with `Reveal`'s `delay` prop rather than inventing new timing.
+- **Scroll reveal** — the arrival pattern, used everywhere. `opacity: 0` + `translateY(32px)` → `opacity: 1` + `translateY(0)` over `.7s ease`, triggered by `useScrollReveal`'s `IntersectionObserver` (fires once, threshold `0.12`). Stagger siblings with `Reveal`'s `delay` prop rather than inventing new timing.
+- **Scroll linkage** — `useSectionProgress` (`src/hooks/useSectionProgress.ts`) is the counterpart for anything that has to keep responding rather than fire once: the industries spotlight, the tech rails' drift, the process spine's fill, the about parallax. It reports `0 → 1` as a block crosses the viewport (0 at 85% down, 1 once its bottom passes 15%), only runs its rAF while the block is on screen, and pins to `1` under `prefers-reduced-motion` so nothing moves with scroll. `progressIndex(progress, count)` turns that into "which item are we on". Feed it into a CSS custom property and let CSS do the animating — don't re-render per frame.
+- **Pointer glow** — `pointerGlow` (`src/lib/pointerGlow.ts`) writes `--mx`/`--my` onto the hovered element so a card's radial light tracks the cursor. Used by service cards, about values, process stages and the contact channels. It deliberately sets custom properties instead of React state; a re-render per pointer move would cost far more. The glow layer is an absolutely-positioned child at `z-index: -1` inside a parent with `isolation: isolate`, which paints it above the card's own background but below its text.
 - **Hover transforms** are always fast — `.15s`–`.2s` — while the reveal-in animation is deliberately slower (`.7s`) so the two never get confused.
 - **Cursor** (`CustomCursor.tsx`) — every interactive element carries a `data-cursor="click" | "explore" | "view"` attribute. This is what drives the custom cursor's hover label and enlarge state; it's not decorative, `cursor: none` is set globally on `body` in `tokens.css`, so without a `data-cursor`, an element gets no visible pointer feedback at all. Any new clickable element needs one.
 
 ## Responsive breakpoints
 
-Two breakpoints, used consistently across every module — don't introduce a third without a real layout reason:
+**Four, and only these four.** Anything else is a bug — the site briefly carried
+eight, including a 760px and a 768px rule eight pixels apart, which is exactly
+the kind of pair that produces a layout nobody can reproduce.
 
 - **1024px** — grids drop from 3/4-up to 2-up, hero/about/contact grids stack to a single column, section padding tightens.
-- **768px** — nav links hide behind the mobile toggle, remaining 2-up grids collapse to 1-up.
+- **900px** — the 3-D breakpoint, and only that: the home stage re-centres, the per-page accents hide (there's no gutter left to hold them), and the hero stops reserving its left column. Separate from 1024 because it tracks where the *artwork* runs out of room, not where the *grid* does.
+- **768px** — nav links hide behind the mobile toggle, remaining 2-up grids collapse to 1-up, overlay insets tighten, a 21:8 card relaxes to 16:9.
+- **480px** — small phone: the nav capsule squares off into a full-width bar and the footer columns become one.
+
+Before adding a fifth, check whether one of these already covers it. `760`,
+`700`, `640`, `560` and `420` were all folded into the four above.
+
+## Focus
+
+`body` sets `cursor: none` and `CustomCursor` draws the pointer, so a keyboard
+user has no positional feedback except the focus ring — it is not optional
+polish here, it is the only cursor they get.
+
+One zero-specificity rule in `tokens.css` covers every interactive element:
+
+```css
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+  border-radius: inherit;
+}
+```
+
+`:where()` means any component can restyle its own focus without `!important`,
+and `:focus-visible` keeps the ring off mouse clicks. Don't remove an outline
+without putting an equally visible replacement in its place.
 
 ## The case-study sub-system (`src/case-study/`)
 
-Everything above describes the dark marketing site. Case studies — the window that opens over the Works grid at `/works/:slug` — are the one deliberate exception: a self-contained **light theme**, because a portfolio document should read like print, not like site chrome.
+Everything above describes the dark marketing site. Case studies — the window that opens over the Works grid at `/projects/:slug` — are the one deliberate exception: a self-contained **light theme**, because a portfolio document should read like print, not like site chrome.
 
 It is genuinely self-contained. `CaseStudy.module.css` declares its own palette on `.root` and consumes only the theme-neutral tokens from `tokens.css`:
 

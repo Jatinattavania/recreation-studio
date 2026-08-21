@@ -1,15 +1,12 @@
 import {
   ArchitectureDiagram,
-  AudienceBackdrop,
   Bar,
   Box,
   Check,
-  DeviceStage,
   FlowDiagram,
   MobileChrome,
   MobileTabBar,
   Pill,
-  ResearchBackdrop,
   Screen,
   SiteNav,
   T,
@@ -1002,16 +999,11 @@ export const UnicornWireframes = () => (
   />
 );
 
-export const UnicornResearch = () => <ResearchBackdrop palette={UNICORN} />;
-export const UnicornAudience = () => <AudienceBackdrop palette={UNICORN} />;
 
 /** The responsive lineup, lit on a dark stage — the case study's one hero shot. */
 export function UnicornDeviceStage() {
   return (
     <div className={styles.stage}>
-      <div className={styles.stageArt}>
-        <DeviceStage palette={UNICORN} />
-      </div>
       <div className={styles.stageInner}>
         <PhoneRow>
           <PhoneFrame>

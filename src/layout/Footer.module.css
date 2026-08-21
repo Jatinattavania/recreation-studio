@@ -1,95 +1,368 @@
+/*
+ * `position: relative; z-index: 1` is load-bearing, not decoration. The studio
+ * canvas is `position: fixed; z-index: 0`, and a positioned element paints over
+ * every *static* element regardless of source order — without this the whole
+ * footer disappears behind the 3-D layer.
+ */
 .footer {
-  background: var(--bg2);
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  padding: 60px 60px 40px;
+  position: relative;
+  z-index: 1;
+  background: rgba(14, 14, 16, 0.78);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0 60px 40px;
 }
 
-.top {
+/* ---- the lead ----------------------------------------------------------- */
+
+/*
+ * The email at display size, because it's the only thing on this page anyone
+ * needs. Everything below is reference material.
+ */
+.lead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 28px;
+  padding: 72px 0 56px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.leadText {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.leadLabel {
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.mailRow {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* Copy-to-clipboard: the single most common thing anyone wants from a footer.
+   Hidden until the row is hovered so it doesn't clutter the display line. */
+.copy {
+  flex-shrink: 0;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 100px;
+  padding: 6px 14px;
+  cursor: none;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.25s ease, transform 0.25s ease, color 0.2s ease,
+    border-color 0.2s ease, background 0.2s ease;
+}
+
+.mailRow:hover .copy,
+.copy:focus-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.copy:hover {
+  color: var(--white);
+  border-color: var(--orange);
+  background: rgba(246, 138, 30, 0.12);
+}
+
+.copyDone {
+  opacity: 1;
+  transform: translateY(0);
+  color: #7bd88f;
+  border-color: rgba(123, 216, 143, 0.5);
+  background: rgba(123, 216, 143, 0.1);
+}
+
+.leadMail {
+  font-family: var(--font-head);
+  font-size: clamp(24px, 3.6vw, 46px);
+  font-weight: 200;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  color: var(--white);
+  text-decoration: none;
+  cursor: none;
+  overflow-wrap: anywhere;
+  background-image: linear-gradient(var(--orange), var(--orange));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size 0.45s cubic-bezier(0.22, 0.61, 0.36, 1), color 0.3s ease;
+  padding-bottom: 4px;
+}
+
+.leadMail:hover {
+  color: var(--orange);
+  background-size: 100% 1px;
+}
+
+/*
+ * Magnetic: the component writes a translate on pointer move and clears it on
+ * leave. The transition covers the spring-back — during the move the value is
+ * replaced every event, so it reads as direct tracking.
+ */
+.leadCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  font-family: var(--font-head);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--white);
+  text-decoration: none;
+  cursor: none;
+  padding: 14px 26px;
+  border-radius: 100px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: border-color 0.25s ease, background 0.25s ease,
+    transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.leadCta:hover {
+  border-color: var(--orange);
+  background: rgba(246, 138, 30, 0.1);
+}
+
+.leadArrow {
+  transition: transform 0.25s ease;
+}
+
+.leadCta:hover .leadArrow {
+  transform: translateX(4px);
+}
+
+/* ---- the columns -------------------------------------------------------- */
+
+.grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr 1fr;
-  gap: 40px;
-  margin-bottom: 48px;
+  grid-template-columns: 1.7fr 1fr 1fr 1fr;
+  gap: 44px;
+  padding: 52px 0;
+}
+
+.brand {
+  max-width: 34ch;
+}
+
+.brandMark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+/* Height-led, no radius — transparent artwork needs neither a box nor a crop. */
+.brandLogo {
+  height: 30px;
+  width: auto;
+  object-fit: contain;
+  display: block;
 }
 
 .brandName {
   font-family: var(--font-head);
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
   color: var(--white);
-  margin-bottom: 12px;
-}
-
-.brandLogo {
-  width: 72px;
-  height: 72px;
-  object-fit: contain;
-  display: block;
-  margin-bottom: 12px;
-  filter: drop-shadow(0 4px 12px rgba(255, 138, 0, 0.15));
 }
 
 .brandDesc {
   font-family: var(--font-body);
   font-size: 13px;
-  line-height: 1.75;
+  line-height: 1.8;
   color: rgba(255, 255, 255, 0.35);
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 
-.socials {
-  display: flex;
-  gap: 10px;
-}
+/* ---- live clock --------------------------------------------------------- */
 
-.social {
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  background: var(--bg3);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  display: flex;
+.clock {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  font-size: 15px;
-  text-decoration: none;
-  color: rgba(255, 255, 255, 0.5);
-  transition: background 0.2s, color 0.2s;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 100px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.02);
 }
 
-.social:hover {
-  background: var(--orange);
-  color: #fff;
-  border-color: transparent;
+.clockDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #7bd88f;
+  animation: breathe 2.4s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(123, 216, 143, 0.5);
+  }
+  50% {
+    opacity: 0.55;
+    box-shadow: 0 0 0 5px rgba(123, 216, 143, 0);
+  }
+}
+
+.clockLabel {
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* Tabular figures stop the seconds digit shuffling the row every tick. */
+.clockTime {
+  font-family: var(--font-head);
+  font-size: 13px;
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.72);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clockDot {
+    animation: none;
+  }
 }
 
 .col h4 {
-  font-family: var(--font-head);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--white);
-  margin-bottom: 18px;
-}
-
-.col a {
-  display: block;
   font-family: var(--font-body);
-  font-size: 13.5px;
-  color: rgba(255, 255, 255, 0.4);
-  text-decoration: none;
-  margin-bottom: 10px;
-  transition: color 0.2s;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.3);
+  margin-bottom: 20px;
 }
 
-.col a:hover {
+.plain,
+.links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+/* Not links: these six all pointed at the same page, which made the whole
+   column a decoy. */
+.plain li {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.42);
+  text-decoration: none;
+  cursor: none;
+  transition: color 0.2s ease;
+}
+
+.links a:hover {
   color: var(--white);
 }
+
+/* A rule that grows out of nothing and pushes the label across. */
+.linkDash {
+  display: block;
+  width: 0;
+  height: 1px;
+  background: var(--orange);
+  transition: width 0.3s cubic-bezier(0.22, 0.61, 0.36, 1),
+    margin-right 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.links a:hover .linkDash {
+  width: 18px;
+  margin-right: 9px;
+}
+
+.linkLabel {
+  display: block;
+}
+
+/* External marker on the social links — the only thing separating them from
+   the internal Studio column, which is otherwise styled identically. */
+.out {
+  font-size: 9px;
+  margin-left: 6px;
+  opacity: 0;
+  transform: translate(-3px, 2px);
+  transition: opacity 0.2s ease, transform 0.25s ease;
+}
+
+.links a:hover .out {
+  opacity: 0.55;
+  transform: translate(0, 0);
+}
+
+/* ---- the wordmark ------------------------------------------------------- */
+
+/*
+ * Studio name at full width, nearly invisible at rest. `pointerGlow` writes
+ * `--mx`/`--my` on it, and the clipped radial gradient uses them as its centre
+ * — so the letters light up only where the cursor is, like a torch across a
+ * wall. Sized in `vw` so it always spans the footer exactly.
+ */
+.wordmark {
+  font-family: var(--font-head);
+  font-size: clamp(38px, 11.2vw, 176px);
+  font-weight: 200;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  white-space: nowrap;
+  text-align: center;
+  user-select: none;
+  padding-bottom: 26px;
+  background-image: radial-gradient(
+    340px circle at var(--mx, -999px) var(--my, -999px),
+    rgba(255, 255, 255, 0.5),
+    rgba(246, 138, 30, 0.28) 42%,
+    rgba(255, 255, 255, 0.045) 72%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---- bottom ------------------------------------------------------------- */
 
 .bottom {
   border-top: 1px solid rgba(255, 255, 255, 0.06);
-  padding-top: 28px;
+  padding-top: 26px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -97,30 +370,38 @@
   flex-wrap: wrap;
 }
 
-.copy {
+.copyright,
+.place {
   font-family: var(--font-body);
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.25);
-}
-
-.tagline {
-  font-family: var(--font-body);
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.2);
-  letter-spacing: 0.12em;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.26);
 }
 
 @media (max-width: 1024px) {
   .footer {
-    padding: 48px 28px 32px;
+    padding: 0 28px 32px;
   }
-  .top {
+  .lead {
+    padding: 52px 0 40px;
+  }
+  .grid {
     grid-template-columns: 1fr 1fr;
+    gap: 36px;
+    padding: 40px 0;
+  }
+  .brand {
+    grid-column: 1 / -1;
+    max-width: none;
   }
 }
 
-@media (max-width: 768px) {
-  .top {
+@media (max-width: 480px) {
+  .grid {
     grid-template-columns: 1fr;
+  }
+  .leadCta {
+    width: 100%;
+    justify-content: center;
   }
 }

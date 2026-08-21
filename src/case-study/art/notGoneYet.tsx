@@ -1,14 +1,11 @@
 import {
   ArchitectureDiagram,
-  AudienceBackdrop,
   Bar,
   Box,
   Check,
-  DeviceStage,
   FlowDiagram,
   MobileTabBar,
   Pill,
-  ResearchBackdrop,
   Screen,
   T,
   WireframeScatter,
@@ -600,15 +597,10 @@ export const NgyWireframes = () => (
   />
 );
 
-export const NgyResearch = () => <ResearchBackdrop palette={NGY} />;
-export const NgyAudience = () => <AudienceBackdrop palette={NGY} />;
 
 export function NgyDeviceStage() {
   return (
     <div className={styles.stage}>
-      <div className={styles.stageArt}>
-        <DeviceStage palette={NGY} />
-      </div>
       <div className={styles.stageInner}>
         <PhoneRow>
           <PhoneFrame>

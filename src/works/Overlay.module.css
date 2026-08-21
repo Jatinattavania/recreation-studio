@@ -1,0 +1,99 @@
+/*
+ * The window shell shared by GalleryOverlay and PlayerOverlay. It matches the
+ * case study's shell (src/case-study/CaseStudy.module.css) on purpose — same
+ * inset, same radius, same rise animation, same z-index above the Nav (500) —
+ * so all three overlays read as one pattern. Behaviour is shared for real via
+ * `useOverlay`; only the look lives here.
+ */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 700;
+  background: rgba(6, 6, 8, 0.76);
+  backdrop-filter: blur(8px);
+  animation: fade 0.25s ease;
+}
+
+.window {
+  position: absolute;
+  inset: 20px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #0b0b0f;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6);
+  animation: rise 0.32s cubic-bezier(0.2, 0.7, 0.3, 1);
+  display: grid;
+  /*
+   * `minmax(0, 1fr)`, never a bare `1fr` — that means `minmax(auto, 1fr)`, so
+   * the row can't shrink below its content and a tall image grows the stage
+   * until it covers the footer below it (and swallows its clicks). Same trap
+   * as the percentage max-height on case-study diagrams.
+   */
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.close {
+  position: fixed;
+  top: 38px;
+  right: 38px;
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  background: rgba(26, 26, 26, 0.9);
+  color: var(--white);
+  font-size: 15px;
+  line-height: 1;
+  padding: 0;
+  font-family: inherit;
+  cursor: none;
+  transition: background 0.15s, transform 0.15s;
+}
+
+.close:hover {
+  background: var(--accent, var(--orange));
+  transform: rotate(90deg);
+}
+
+.close:focus-visible {
+  outline: 2px solid var(--accent, var(--orange));
+  outline-offset: 3px;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.985);
+  }
+}
+
+@media (max-width: 768px) {
+  .window {
+    inset: 10px;
+    border-radius: 14px;
+  }
+  .close {
+    top: 20px;
+    right: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .window {
+    animation: none;
+  }
+  .close {
+    transition: none;
+  }
+}

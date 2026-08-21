@@ -1,11 +1,9 @@
 import { BrowserFrame } from '../../case-study/art/frames';
 import {
   AsasArchitecture,
-  AsasAudience,
   AsasDeviceStage,
   AsasFlow,
   AsasMobileRow,
-  AsasResearch,
   AsasRoleDevices,
   AsasWireframes,
   HomeScreen,
@@ -25,6 +23,8 @@ import type { CaseStudy } from '../../types/caseStudy';
 
 export const asasCapital: CaseStudy = {
   slug: 'asas-capital',
+  /* An investor paper: dark, square, serif — the register the firm's own clients read in. */
+  format: 'dossier',
   studio: 'RECREATION',
   label: 'ASAS Capital Case study',
   role: 'UI & Web Design',
@@ -92,11 +92,6 @@ export const asasCapital: CaseStudy = {
         { k: 'Location:', v: 'Dubai, UAE' },
         { k: 'Status:', v: 'Live in production' },
       ],
-      live: {
-        label: 'See it running',
-        note: 'The full experience, live and taking enquiries.',
-        url: 'asascapital.com',
-      },
       art: (
         <BrowserFrame url="asascapital.com/track-record">
           <TrackRecordScreen />
@@ -122,27 +117,23 @@ export const asasCapital: CaseStudy = {
       art: <AsasRoleDevices />,
     },
 
-    { kind: 'art', tone: 'dark', art: <AsasDeviceStage /> },
+    { kind: 'art', art: <AsasDeviceStage /> },
 
     {
       kind: 'quote',
-      tone: 'dark',
       title: 'Key Research Insights',
       titlePos: 'bc',
       quote:
         'Wealth owners do not convert on a first visit and never fill in a form to “learn more”. They arrive by referral, verify the regulator, look for named outcomes, and leave. The job of the site is not to close — it is to survive the verification, and to earn the second visit.',
-      art: <AsasResearch />,
     },
 
     {
       kind: 'audience',
-      tone: 'dark',
       title: 'Target Audience',
       titlePos: 'bl',
       left: 'Corporates raising capital',
       center: 'Three mandates, one front door',
       right: 'Families preserving it',
-      art: <AsasAudience />,
     },
 
     {
@@ -355,8 +346,7 @@ export const asasCapital: CaseStudy = {
         'Web Design · Finance · Investment Advisory · ReCreation Studio',
       ],
       links: [
-        { label: 'View Live Website →', href: 'https://asascapital.com', variant: 'primary' },
-        { label: 'Start a Similar Project', href: '/contact', variant: 'ghost' },
+        { label: 'Start a Similar Project', href: '/contact', variant: 'primary' },
       ],
     },
   ],

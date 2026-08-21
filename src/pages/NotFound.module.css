@@ -1,0 +1,126 @@
+.section {
+  position: relative;
+  z-index: 1;
+  background: transparent; /* the site gradient shows through */
+  min-height: 78vh;
+  display: flex;
+  align-items: center;
+  padding: 160px 60px 120px;
+}
+
+.inner {
+  max-width: 60ch;
+}
+
+.code {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 26px;
+}
+
+.codeRule {
+  width: 26px;
+  height: 1px;
+  background: var(--orange);
+}
+
+.title {
+  font-family: var(--font-head);
+  font-size: clamp(38px, 6vw, 84px);
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: var(--white);
+  margin-bottom: 26px;
+}
+
+.title em {
+  font-style: normal;
+  font-weight: 300;
+  color: var(--orange);
+}
+
+.sub {
+  font-family: var(--font-head);
+  font-size: clamp(15px, 1.5vw, 19px);
+  font-weight: 300;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.55);
+  max-width: 44ch;
+  margin-bottom: 40px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 56px;
+}
+
+/* A wrong address is the one moment someone is definitely lost, so the route
+   list is part of the page rather than something to go hunting for. */
+.map {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 26px;
+}
+
+.mapLabel {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.3);
+  margin-bottom: 18px;
+}
+
+.map ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+}
+
+.map a {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.45);
+  text-decoration: none;
+  cursor: none;
+  transition: color 0.2s ease;
+}
+
+.map a:hover {
+  color: var(--white);
+}
+
+.mapDash {
+  display: block;
+  width: 0;
+  height: 1px;
+  background: var(--orange);
+  transition: width 0.3s cubic-bezier(0.22, 0.61, 0.36, 1),
+    margin-right 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.map a:hover .mapDash {
+  width: 18px;
+  margin-right: 9px;
+}
+
+@media (max-width: 900px) {
+  .section {
+    padding: 130px 28px 90px;
+    min-height: 70vh;
+  }
+}

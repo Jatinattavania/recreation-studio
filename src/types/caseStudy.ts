@@ -35,7 +35,12 @@ export type OverviewSlide = {
   achieved: string[];
   responsibilities: string[];
   info: { k: string; v: string }[];
-  live: { label: string; url: string; note: string };
+  /**
+   * Optional: not every project has a public URL to send people to. Omit it and
+   * the overview simply drops the "see it running" card rather than rendering a
+   * link to nowhere.
+   */
+  live?: { label: string; url: string; note: string };
   art: ReactNode;
 };
 
@@ -54,14 +59,20 @@ export type ArtSlide = { kind: 'art'; art: ReactNode; note?: string };
 /** Side-by-side bordered panels, each captioned — the "UI snaps" layout. */
 export type PanelsSlide = { kind: 'panels'; panels: { label: string; art: ReactNode }[] };
 
-export type QuoteSlide = { kind: 'quote'; quote: string; art: ReactNode };
+/**
+ * `art` is an optional backdrop layer behind the quote or the venn. It used to
+ * be required, and every case study filled it with the same gradient wash —
+ * which forced those slides dark in an otherwise light document. Left empty,
+ * the content sits on the page like every other slide.
+ */
+export type QuoteSlide = { kind: 'quote'; quote: string; art?: ReactNode };
 
 export type AudienceSlide = {
   kind: 'audience';
   left: string;
   center: string;
   right: string;
-  art: ReactNode;
+  art?: ReactNode;
 };
 
 export type Persona = {
@@ -126,9 +137,35 @@ export type CaseStudySlide = SlideFrame &
     | ThankYouSlide
   );
 
+/**
+ * The document's design format — the *typographic and material* treatment of
+ * the slides, chosen per client so five case studies don't read as five copies
+ * of one template.
+ *
+ * It changes ground, ink, measure, display face, rail treatment and the slide
+ * numeral. It changes **nothing** about the content: every format renders the
+ * same slide kinds from the same data, so switching one is a one-word edit.
+ *
+ * - `document`   white studio document, hanging titles — the original
+ * - `dossier`    dark investor paper, square corners, serif display
+ * - `monograph`  cream print monograph, centred, wide margins
+ * - `manuscript` book pages, narrow measure, chapter numerals
+ * - `spec`       technical white sheet on a blueprint grid
+ * - `editorial`  near-black magazine spread with a bleeding numeral
+ */
+export type CaseStudyFormat =
+  | 'document'
+  | 'dossier'
+  | 'monograph'
+  | 'manuscript'
+  | 'spec'
+  | 'editorial';
+
 export type CaseStudy = {
-  /** URL segment under /works. */
+  /** URL segment under /projects. */
   slug: string;
+  /** Which design treatment the slides take. Defaults to `document`. */
+  format?: CaseStudyFormat;
   /** Small uppercase mark, top-left of every slide. */
   studio: string;
   /** Bold mark, top-right of every slide. */

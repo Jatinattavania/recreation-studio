@@ -570,12 +570,14 @@
   padding: 40px;
 }
 
+/* `var(--ink)`, never a literal — this slide is light in four formats and dark
+   in two, and a hardcoded white renders invisible in the light ones. */
 .quoteText {
   font-family: var(--font-head);
   font-weight: 400;
-  font-size: clamp(15px, 1.75vw, 25px);
+  font-size: clamp(16px, 1.9vw, 27px);
   line-height: 1.55;
-  color: #ffffff;
+  color: var(--ink);
 }
 
 /* ------------------------------------------------------------------- audience */
@@ -601,7 +603,7 @@
   width: clamp(190px, 23vw, 330px);
   aspect-ratio: 1;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.45);
+  border: 1px solid var(--line);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -609,7 +611,7 @@
   padding: 17%;
   font-size: clamp(10px, 0.95vw, 14px);
   line-height: 1.45;
-  color: #ffffff;
+  color: var(--ink2);
 }
 
 /* Overlap the rings so the middle label sits in the shared area, not on a neighbour. */
@@ -618,7 +620,7 @@
 }
 
 .vennMid {
-  border-color: rgba(255, 255, 255, 0.24);
+  border-color: var(--line);
   font-family: var(--font-head);
   font-weight: 600;
   padding: 22%;
@@ -1015,9 +1017,12 @@
   transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.15s;
 }
 
+/* `--paper`, not white: this button is ink-on-paper inverted, and in the two
+   dark formats `--ink` is itself white — a literal here put white text on a
+   white button. Paper is the correct opposite of ink in every format. */
 .linkPrimary {
   background: var(--ink);
-  color: #ffffff;
+  color: var(--paper);
 }
 
 .linkGhost {
@@ -1029,7 +1034,9 @@
   transform: translateY(-2px);
   background: var(--accent-ink);
   border-color: var(--accent-ink);
-  color: #ffffff;
+  /* Light formats deepen the accent, so paper (white) reads on it; dark
+     formats use the bright accent, where paper (near-black) is what reads. */
+  color: var(--paper);
 }
 
 /* ------------------------------------------------------------------- browser */
@@ -1255,4 +1262,1533 @@
     height: 34px;
     font-size: 13px;
   }
+}
+
+/* ==========================================================================
+   DESIGN FORMATS
+   ==========================================================================
+
+   Six documents, six different frames — not one frame in six colourways.
+
+   Each block below changes the *arrangement* of a slide as well as its
+   palette: where the title sits, whether the studio marks live on rails or
+   fold into a corner block, and how the page is divided. `Slide.tsx` builds
+   different markup per format; these styles lay it out.
+
+   Content is untouched by all of it. Every format renders the same slide kinds
+   from the same data, so moving a document to another treatment is a one-word
+   edit in its data file.
+
+   Slide numerals come from a counter, so numbering costs no props.
+   -------------------------------------------------------------------------- */
+
+.root {
+  counter-reset: slide;
+}
+
+.slide {
+  counter-increment: slide;
+}
+
+.num::before {
+  content: counter(slide, decimal-leading-zero);
+}
+
+/* --------------------------------------------------------------- dossier
+   ASAS Capital — an investor paper.
+
+   Structure: a fixed left sidebar carries the folio, the title and all four
+   marks; the body takes the remaining width. Nothing hangs off the bottom. */
+
+.fmtDossier {
+  --ink: #f2ede4;
+  --ink2: rgba(242, 237, 228, 0.72);
+  --ink3: rgba(242, 237, 228, 0.42);
+  --line: rgba(242, 237, 228, 0.16);
+  --line2: rgba(242, 237, 228, 0.07);
+  --paper: #0a1219;
+  --paper2: #101c26;
+  --cream: #101c26;
+  --night: #05090d;
+  /* The deepened accent goes muddy on a dark ground — use the brand tan. */
+  --accent-ink: var(--accent);
+
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  border-radius: 2px;
+  color: var(--ink);
+}
+
+.dossierSide {
+  display: flex;
+  flex-direction: column;
+  padding: 34px 26px 30px;
+  border-right: 1px solid var(--line2);
+  background: var(--paper2);
+}
+
+.dossierSide .num {
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  color: var(--accent);
+  margin-bottom: 26px;
+}
+
+.dossierTitle {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fmtDossier .bigTitle {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  /* Sized for a 232px column, not for a full-width band. */
+  font-size: clamp(24px, 2.1vw, 34px);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+
+.dossierMarks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line2);
+}
+
+.dossierFoot {
+  font-size: 10px;
+  line-height: 1.7;
+  color: var(--ink3);
+  margin-top: 8px;
+}
+
+.dossierMain {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 34px 44px 30px;
+}
+
+/* ------------------------------------------------------------- monograph
+   Krypton Global RE — a printed monograph.
+
+   Structure: a keyline-framed page. The title is a ruled band across the top
+   on every slide, the body always sits beneath it, and the marks run as a
+   single footer line. */
+
+.fmtMonograph {
+  --ink: #14202e;
+  --ink2: #46586c;
+  --ink3: #8b96a4;
+  --line: #ded3bd;
+  --line2: rgba(20, 32, 46, 0.1);
+  --paper: #f7f3ea;
+  --paper2: #f2ece0;
+  --cream: #efe7d6;
+
+  padding: 20px;
+  border-radius: 3px;
+  color: var(--ink);
+}
+
+.monoFrame {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  /* The keyline is the format — a printed plate inside its own margin. */
+  border: 1px solid var(--line);
+  padding: 30px clamp(34px, 6vw, 92px) 22px;
+}
+
+.monoHead {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.monoMark {
+  font-size: 9.5px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--ink3);
+}
+
+.monoBand {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.monoRule {
+  width: 100%;
+  height: 1px;
+  background: var(--line);
+}
+
+.fmtMonograph .bigTitle {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: clamp(24px, 3.1vw, 44px);
+  line-height: 1.1;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.monoFoot {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink3);
+}
+
+.monoFoot .num {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: var(--ink2);
+}
+
+/* ------------------------------------------------------------ manuscript
+   Not Gone Yet — book pages.
+
+   Structure: a running head, one narrow centred column with the title set
+   inline at the top of it, and a folio at the foot. There is no separate
+   title zone at all — the title is part of the column, as in a book. */
+
+.fmtManuscript {
+  --ink: #16181c;
+  --ink2: #4b4f57;
+  --ink3: #8d9199;
+  --line: #e2ddd2;
+  --line2: rgba(22, 24, 28, 0.08);
+  --paper: #fbf8f2;
+  --paper2: #f5f1e7;
+  --cream: #f2ecdf;
+
+  border-radius: 0;
+  padding: 30px clamp(28px, 6vw, 80px) 22px;
+  color: var(--ink);
+}
+
+.msRunHead {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink3);
+}
+
+/* The measure is the format: a memoir is read in a column, not across a
+   spread. Diagrams inside still get the full width they need. */
+.msColumn {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 104ch;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  padding-block: 20px;
+}
+
+.msTitle {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.msChapter::before {
+  content: 'Chapter ' counter(slide);
+  font-size: 10px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+
+.fmtManuscript .bigTitle {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(26px, 3.4vw, 46px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.msFolio {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: var(--ink3);
+}
+
+/* ------------------------------------------------------------------ spec
+   NiHTEK — an engineering sheet.
+
+   Structure: no rails anywhere. The body fills the sheet, and every mark —
+   title, project, who drew it, sheet number — folds into a bordered title
+   block in the bottom-right corner, where a drawing puts them. */
+
+.fmtSpec {
+  --ink: #0d1b2a;
+  --ink2: #46566a;
+  --ink3: #93a1b3;
+  --line: #dbe3ec;
+  --line2: rgba(13, 27, 42, 0.07);
+  --paper: #ffffff;
+  --paper2: #f6f9fc;
+  --cream: #eef4fa;
+
+  border-radius: 0;
+  border: 1px solid var(--line);
+  padding: 30px 34px;
+  color: var(--ink);
+  /* The grid is the ground. Faint enough never to compete with the diagrams
+     drawn on top of it. */
+  background-image: linear-gradient(var(--line2) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line2) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: -1px -1px;
+}
+
+.specTick {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--accent);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.specTick[data-corner='tl'] {
+  top: 12px;
+  left: 12px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.specTick[data-corner='tr'] {
+  top: 12px;
+  right: 12px;
+  border-left: none;
+  border-bottom: none;
+}
+
+.specTick[data-corner='bl'] {
+  bottom: 12px;
+  left: 12px;
+  border-right: none;
+  border-top: none;
+}
+
+/* The title block. Sits in the corner as a real drawing's does, and is the
+   only place this format states anything about itself. */
+.specBlock {
+  flex: none;
+  align-self: flex-end;
+  width: min(420px, 100%);
+  border: 1px solid var(--ink);
+  background: var(--paper);
+}
+
+.specRow {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  border-bottom: 1px solid var(--line);
+}
+
+.specRow:last-child {
+  border-bottom: none;
+}
+
+.specKey {
+  padding: 7px 9px;
+  border-right: 1px solid var(--line);
+  background: var(--paper2);
+  font-size: 8.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink3);
+}
+
+.specVal {
+  padding: 7px 10px;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.specValSmall {
+  padding: 7px 10px;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--ink2);
+}
+
+/* This format has no display title — the title block carries it. */
+.fmtSpec .body {
+  justify-content: center;
+  padding-bottom: 18px;
+}
+
+/* --------------------------------------------------------------- editorial
+   Amblitz Design — a magazine spread.
+
+   Structure: a vertical split. A fixed title column on the left holding the
+   numeral, a gold rule, the title and the marks; the body runs in the wider
+   column beside it. The two read side by side rather than stacked. */
+
+.fmtEditorial {
+  --ink: #ffffff;
+  --ink2: rgba(255, 255, 255, 0.72);
+  --ink3: rgba(255, 255, 255, 0.42);
+  --line: rgba(255, 255, 255, 0.18);
+  --line2: rgba(255, 255, 255, 0.07);
+  --paper: #0a0a0a;
+  --paper2: #161616;
+  --cream: #1a1a1a;
+  --night: #050505;
+  --accent-ink: var(--accent);
+
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  border-radius: 4px;
+  color: var(--ink);
+}
+
+.edTitleCol {
+  display: flex;
+  flex-direction: column;
+  padding: 34px 30px 30px;
+  border-right: 1px solid var(--line2);
+  overflow: hidden;
+}
+
+/* Oversized, nearly invisible, and allowed to run out of the column. */
+.edNum {
+  font-family: 'Playfair Display', serif;
+  font-size: 116px;
+  font-weight: 600;
+  line-height: 0.8;
+  color: var(--accent);
+  opacity: 0.16;
+  margin-bottom: 18px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.edTitle {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+.edRule {
+  width: 54px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.fmtEditorial .bigTitle {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  font-size: clamp(26px, 2.6vw, 42px);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.edFoot {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink3);
+}
+
+.edBodyCol {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  padding: 34px 44px 30px;
+}
+
+.edHead {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line2);
+}
+
+.edHead .label {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/*
+ * The dark formats already sit on near-black, so a `tone: 'dark'` slide has
+ * nothing left to invert and would read as an identical slide with no reason
+ * to exist. Give it an accent hairline instead.
+ */
+.fmtDossier.slideDark,
+.fmtEditorial.slideDark {
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+/* `slideBleed` zeroes the shell padding, which the split layouts apply to
+   their body column rather than to the whole slide. */
+.fmtDossier.slideBleed .dossierMain,
+.fmtEditorial.slideBleed .edBodyCol {
+  padding-inline: 0;
+}
+
+.fmtDossier.slideBleed,
+.fmtEditorial.slideBleed {
+  padding: 0;
+}
+
+@media (max-width: 900px) {
+  /* Both split layouts stack: a 232px sidebar beside a diagram is unreadable
+     on a phone, so the title column becomes a header band. */
+  .fmtDossier,
+  .fmtEditorial {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dossierSide,
+  .edTitleCol {
+    border-right: none;
+    border-bottom: 1px solid var(--line2);
+    padding: 22px;
+  }
+  .dossierTitle,
+  .edTitle {
+    flex: none;
+  }
+  .edNum {
+    font-size: 64px;
+    margin-bottom: 10px;
+  }
+  .dossierMain,
+  .edBodyCol {
+    padding: 22px;
+  }
+  .monoFrame {
+    padding: 22px;
+  }
+  .fmtSpec {
+    padding: 20px;
+  }
+  .specBlock {
+    width: 100%;
+  }
+  .fmtManuscript {
+    padding-inline: 22px;
+  }
+}
+
+/* ==========================================================================
+   PER-FORMAT SLIDE BODIES
+   ==========================================================================
+
+   The frame alone wasn't enough: with one set of body layouts, six documents
+   still showed you the identical three-column overview, the identical two
+   persona cards and the identical bento grid — which is what you spend the
+   whole case study actually looking at.
+
+   These blocks re-lay the bodies per format. The format class already sits on
+   `.slide`, an ancestor of every body, so this needs no component changes and
+   no props — `SlideBody` renders one DOM and each format arranges it.
+
+   Nothing here alters content. Same slides, same copy, same artwork.
+   -------------------------------------------------------------------------- */
+
+/* --------------------------------------------------------------- dossier
+   ASAS Capital — a report page. Everything becomes ruled and tabular: no
+   cards, no rounded corners, figures set left in columns like a statement. */
+
+.fmtDossier .overview {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 44px;
+}
+
+/* The artwork column moves under the text rather than beside it — a report
+   runs full measure and puts its exhibit at the foot. */
+.fmtDossier .overviewCol:last-child {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 32px;
+  align-items: start;
+  padding-top: 20px;
+  margin-top: 22px;
+  border-top: 1px solid var(--line2);
+}
+
+.fmtDossier .overviewCol > div {
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line2);
+}
+
+.fmtDossier .overviewCol > div:last-child {
+  border-bottom: none;
+}
+
+/* Personas as ledger rows: each one a full-width band, cells in a line. */
+.fmtDossier .personas {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  align-items: stretch;
+}
+
+.fmtDossier .personaCard {
+  border: none;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  padding: 18px 0;
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  transform: none;
+}
+
+.fmtDossier .personaGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 24px;
+}
+
+.fmtDossier .personaNote {
+  order: -1;
+  text-align: left;
+  max-width: 74ch;
+  padding-bottom: 14px;
+}
+
+/* Bento becomes a numbered schedule, not a grid of cards. */
+.fmtDossier .bento {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  counter-reset: item;
+}
+
+.fmtDossier .bentoCard {
+  counter-increment: item;
+  border: none;
+  border-top: 1px solid var(--line2);
+  border-radius: 0;
+  padding: 14px 0 14px 54px;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+  gap: 8px 28px;
+  align-items: baseline;
+}
+
+.fmtDossier .bentoCard::before {
+  content: counter(item, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 16px;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+}
+
+.fmtDossier .bentoEye {
+  grid-column: 1;
+}
+
+.fmtDossier .bentoTitle {
+  grid-column: 1;
+}
+
+.fmtDossier .bentoDesc {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+/* Figures set as a statement line, left-aligned, not centred tiles. */
+.fmtDossier .stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  background: none;
+  border: none;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+
+.fmtDossier .stat {
+  background: none;
+  text-align: left;
+  padding: 26px 24px 26px 0;
+}
+
+/* Exhibits stack, one under the other, the way a report appends them. */
+.fmtDossier .panels {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.fmtDossier .system {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+/* ------------------------------------------------------------- monograph
+   Krypton Global RE — a printed plate. One centred measure, hairline rules
+   instead of boxes, nothing wider than the text column. */
+
+.fmtMonograph .overview {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 26px;
+  max-width: 92ch;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.fmtMonograph .overviewCol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px 40px;
+  text-align: left;
+}
+
+.fmtMonograph .overviewCol:last-child {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.fmtMonograph .chips,
+.fmtMonograph .eyebrow {
+  justify-content: flex-start;
+}
+
+/* Personas stacked and centred, set as ruled plates rather than cards. */
+.fmtMonograph .personas {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  max-width: 88ch;
+  margin-inline: auto;
+}
+
+.fmtMonograph .personaCard {
+  border: none;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  transform: none;
+  padding: 22px 0;
+  text-align: center;
+}
+
+.fmtMonograph .personaGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  text-align: left;
+  gap: 12px 32px;
+  margin-top: 14px;
+}
+
+.fmtMonograph .personaNote {
+  order: -1;
+  text-align: center;
+  max-width: 62ch;
+  margin-inline: auto;
+  padding-bottom: 8px;
+}
+
+/* Two centred columns of prose, divided by a hairline, no boxes at all. */
+.fmtMonograph .bento {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 48px;
+  max-width: 100ch;
+  margin-inline: auto;
+}
+
+.fmtMonograph .bentoCard,
+.fmtMonograph .bentoWide {
+  grid-column: auto;
+  border: none;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding: 18px 0;
+}
+
+.fmtMonograph .stats {
+  background: none;
+  border: none;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  gap: 0;
+  max-width: 92ch;
+  margin-inline: auto;
+}
+
+.fmtMonograph .stat {
+  background: none;
+  padding: 30px 16px;
+  border-right: 1px solid var(--line);
+}
+
+.fmtMonograph .stat:last-child {
+  border-right: none;
+}
+
+.fmtMonograph .statVal {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+}
+
+/* One plate per slide — a monograph shows a single image large. */
+.fmtMonograph .panels {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  max-width: 108ch;
+  margin-inline: auto;
+}
+
+.fmtMonograph .system {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 26px;
+  max-width: 96ch;
+  margin-inline: auto;
+}
+
+/* ------------------------------------------------------------ manuscript
+   Not Gone Yet — a book. Everything runs in one prose column: no grids, no
+   cards, no tiles. Figures are set as a colophon line. */
+
+.fmtManuscript .overview {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.fmtManuscript .overviewCol {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* The artwork sits inline in the column, at the foot of the passage. */
+.fmtManuscript .overviewCol:last-child {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 26px;
+  align-items: start;
+}
+
+.fmtManuscript .personas {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+/* Personas set as reported speech — an indented passage with a rule, the way
+   a book quotes a person rather than boxing them. */
+.fmtManuscript .personaCard {
+  border: none;
+  border-left: 2px solid var(--accent-ink);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  transform: none;
+  padding: 6px 0 22px 22px;
+  margin-bottom: 20px;
+}
+
+.fmtManuscript .personaGrid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.fmtManuscript .personaCell {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 14px;
+  align-items: baseline;
+}
+
+.fmtManuscript .personaNote {
+  order: -1;
+  font-style: italic;
+  text-align: left;
+  max-width: 70ch;
+  padding-bottom: 18px;
+}
+
+/* The features become a numbered passage, not a grid. */
+.fmtManuscript .bento {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  counter-reset: item;
+}
+
+.fmtManuscript .bentoCard {
+  counter-increment: item;
+  border: none;
+  border-radius: 0;
+  padding: 14px 0 14px 42px;
+  position: relative;
+}
+
+.fmtManuscript .bentoCard::before {
+  content: counter(item) '.';
+  position: absolute;
+  left: 8px;
+  top: 15px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--accent-ink);
+}
+
+.fmtManuscript .bentoDesc {
+  max-width: 78ch;
+}
+
+/* Figures as a colophon rule, not tiles. */
+.fmtManuscript .stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: none;
+  border: none;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  gap: 0;
+}
+
+.fmtManuscript .stat {
+  background: none;
+  padding: 22px 12px 0 0;
+  text-align: left;
+}
+
+.fmtManuscript .statVal {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.fmtManuscript .panels {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+
+.fmtManuscript .system {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+/* ------------------------------------------------------------------ spec
+   NiHTEK — a drawing sheet. Everything is a bordered, labelled cell. Square
+   corners throughout, no shadows, no rounded anything. */
+
+.fmtSpec .overview {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  border: 1px solid var(--line);
+  background: var(--line);
+}
+
+.fmtSpec .overviewCol {
+  background: var(--paper);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  /* the 1px gaps in the parent's background are the rules */
+  outline: 1px solid var(--line);
+}
+
+.fmtSpec .overviewCol:last-child {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.fmtSpec .personas {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  align-items: stretch;
+  border: 1px solid var(--line);
+}
+
+.fmtSpec .personaCard {
+  border: none;
+  border-right: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+  background: var(--paper);
+  padding: 18px 20px;
+}
+
+.fmtSpec .personaCard:last-of-type {
+  border-right: none;
+}
+
+.fmtSpec .personaGrid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+.fmtSpec .personaCell {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+/* The note becomes a full-width caption band under the two cells. */
+.fmtSpec .personaNote {
+  order: 3;
+  grid-column: 1 / -1;
+  text-align: left;
+  padding: 12px 20px;
+  border-top: 1px solid var(--line);
+  background: var(--paper2);
+}
+
+/* Features as a bordered matrix — every cell the same size, labelled. */
+.fmtSpec .bento {
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  counter-reset: item;
+}
+
+.fmtSpec .bentoCard,
+.fmtSpec .bentoWide {
+  counter-increment: item;
+  grid-column: span 2;
+  border: none;
+  border-radius: 0;
+  background: var(--paper);
+  padding: 16px 18px;
+}
+
+.fmtSpec .bentoEye::after {
+  content: ' / ' counter(item, decimal-leading-zero);
+  color: var(--ink3);
+}
+
+.fmtSpec .stats {
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 0;
+}
+
+.fmtSpec .stat {
+  padding: 30px 20px;
+  text-align: left;
+}
+
+.fmtSpec .panel,
+.fmtSpec .swatch,
+.fmtSpec .personaCard,
+.fmtSpec .typeCard,
+.fmtSpec .swatchCard {
+  border-radius: 0;
+}
+
+/* --------------------------------------------------------------- editorial
+   Amblitz Design — a spread. Asymmetric, image-led: the artwork is given the
+   larger share and the text runs beside it in a narrow measure. */
+
+.fmtEditorial .overview {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr);
+  gap: 34px;
+}
+
+/* Text columns pair up on the left; the artwork column takes the right and
+   runs the full height of the slide. */
+.fmtEditorial .overviewCol:nth-child(1),
+.fmtEditorial .overviewCol:nth-child(2) {
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.fmtEditorial .overviewCol:nth-child(2) {
+  grid-row: 2;
+}
+
+.fmtEditorial .overviewCol:last-child {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: stretch;
+  justify-content: center;
+}
+
+.fmtEditorial .personas {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.fmtEditorial .personaCard {
+  transform: none;
+  border-radius: 2px;
+  background: var(--paper2);
+  border-color: var(--line2);
+  box-shadow: none;
+}
+
+/* The note runs across the top as a standfirst, the way a spread opens. */
+.fmtEditorial .personaNote {
+  order: -1;
+  grid-column: 1 / -1;
+  text-align: left;
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  line-height: 1.5;
+  max-width: 76ch;
+  padding-bottom: 8px;
+}
+
+/* Features alternate wide and narrow down the page, like a magazine column. */
+.fmtEditorial .bento {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.fmtEditorial .bentoCard {
+  grid-column: span 3;
+  border-radius: 2px;
+  border-color: var(--line2);
+  background: var(--paper2);
+}
+
+.fmtEditorial .bentoWide {
+  grid-column: span 6;
+}
+
+.fmtEditorial .bentoTitle {
+  font-family: 'Playfair Display', serif;
+}
+
+.fmtEditorial .stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-radius: 2px;
+}
+
+.fmtEditorial .stat {
+  padding: 34px 28px;
+  text-align: left;
+  background: var(--paper2);
+}
+
+.fmtEditorial .statVal {
+  font-family: 'Playfair Display', serif;
+}
+
+/* One large plate and one small, rather than two equal ones. */
+.fmtEditorial .panels {
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.fmtEditorial .system {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 34px;
+}
+
+@media (max-width: 900px) {
+  .fmtDossier .overview,
+  .fmtDossier .overviewCol:last-child,
+  .fmtDossier .bentoCard,
+  .fmtMonograph .overviewCol,
+  .fmtMonograph .bento,
+  .fmtManuscript .overviewCol:last-child,
+  .fmtSpec .overview,
+  .fmtSpec .overviewCol:last-child,
+  .fmtSpec .personas,
+  .fmtEditorial .overview,
+  .fmtEditorial .personas,
+  .fmtEditorial .panels,
+  .fmtEditorial .system,
+  .fmtEditorial .stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fmtDossier .personaCard {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .fmtEditorial .overviewCol:nth-child(1),
+  .fmtEditorial .overviewCol:nth-child(2),
+  .fmtEditorial .overviewCol:last-child {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .fmtDossier .stats,
+  .fmtManuscript .stats,
+  .fmtMonograph .stats,
+  .fmtSpec .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   DARK SLIDES, PER FORMAT
+   ==========================================================================
+
+   Bug this fixes: `.slideDark` and `.fmtManuscript` are both single-class
+   selectors on the *same* element, and the format blocks are declared later in
+   this file — so a format's `--ink` overrode `.slideDark`'s white and the
+   heading on every `tone: 'dark'` slide rendered near-black on near-black.
+
+   These rules are `.slide.slideDark` scoped (0,2,0), so they beat both. Each
+   format also gets its own dark ground rather than inheriting Unicorn's
+   purple-black `--night`, which never suited the other five.
+   -------------------------------------------------------------------------- */
+
+.slide.slideDark {
+  --ink: #ffffff;
+  --ink2: rgba(255, 255, 255, 0.72);
+  --ink3: rgba(255, 255, 255, 0.45);
+  --line: rgba(255, 255, 255, 0.16);
+  --line2: rgba(255, 255, 255, 0.08);
+  --accent-ink: var(--accent);
+  color: #ffffff;
+}
+
+/* Deep navy, matching the firm's own ground. */
+.fmtDossier.slideDark {
+  --paper: #061019;
+  --paper2: #0d1b26;
+  --cream: #0d1b26;
+  background: #061019;
+}
+
+/* The monograph's dark plate stays warm — a cream document doesn't cut to
+   cold black halfway through. */
+.fmtMonograph.slideDark {
+  --paper: #16130d;
+  --paper2: #221d14;
+  --cream: #221d14;
+  background: #16130d;
+}
+
+/* Near-black with a hint of the book's ink, not a neutral grey. */
+.fmtManuscript.slideDark {
+  --paper: #12100c;
+  --paper2: #1c1913;
+  --cream: #1c1913;
+  background: #12100c;
+}
+
+/* The spec sheet inverts to a drawing-board dark rather than to black. */
+.fmtSpec.slideDark {
+  --paper: #0b1622;
+  --paper2: #13202e;
+  --cream: #13202e;
+  background: #0b1622;
+}
+
+.fmtEditorial.slideDark {
+  --paper: #050505;
+  --paper2: #121212;
+  --cream: #121212;
+  background: #050505;
+}
+
+/* ==========================================================================
+   THE QUOTE, AUDIENCE AND DEVICE PANELS, ON THE PAGE
+   ==========================================================================
+
+   These three slides used to be forced dark and filled with a gradient wash,
+   which is why a light document had three black pages in the middle of it. The
+   backdrop art is gone and the slides are light like every other one.
+
+   Without a backdrop they'd be bare text floating in the middle of the slide,
+   so each gets a quiet ground of its own — the document's `--cream`, a
+   hairline, and nothing else.
+   -------------------------------------------------------------------------- */
+
+.quoteWrap,
+.audienceWrap {
+  background: var(--cream);
+  border: 1px solid var(--line);
+}
+
+.stage {
+  background: var(--cream);
+  border: 1px solid var(--line);
+}
+
+/* The venn was drawn to sit on a dark wash, so its hairlines were white. On
+   paper they have to be ink. */
+.vennCircle {
+  border-color: var(--line);
+  color: var(--ink2);
+}
+
+.vennMid {
+  color: var(--ink);
+}
+
+/* Each format grounds these its own way rather than all sharing one grey. */
+.fmtDossier .quoteWrap,
+.fmtDossier .audienceWrap,
+.fmtDossier .stage {
+  border-radius: 2px;
+}
+
+.fmtMonograph .quoteWrap,
+.fmtMonograph .audienceWrap,
+.fmtMonograph .stage {
+  background: none;
+  border: none;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+
+/* A book sets a long quote as an indented passage, not in a box. */
+.fmtManuscript .quoteWrap,
+.fmtManuscript .audienceWrap,
+.fmtManuscript .stage {
+  background: none;
+  border: none;
+  border-radius: 0;
+}
+
+.fmtManuscript .quoteInner {
+  max-width: 58ch;
+  text-align: left;
+  border-left: 2px solid var(--accent-ink);
+  padding: 6px 0 6px 26px;
+}
+
+.fmtSpec .quoteWrap,
+.fmtSpec .audienceWrap,
+.fmtSpec .stage {
+  border-radius: 0;
+  border-color: var(--ink);
+  background: var(--paper2);
+}
+
+.fmtEditorial .quoteWrap,
+.fmtEditorial .audienceWrap,
+.fmtEditorial .stage {
+  border-radius: 2px;
+  background: var(--paper2);
+  border-color: var(--line2);
+}
+
+/* ==========================================================================
+   THE PAUSE PAGES
+   ==========================================================================
+
+   The device lineup, the research quote and the audience venn are the three
+   moments the document stops presenting information and makes a point. They
+   need to feel different from the pages around them.
+
+   Two earlier attempts got this wrong in opposite directions: first they were
+   inverted to black, which put three holes in a white document; then they
+   became light panels sitting on a light page, which is no separation at all.
+
+   A printed document does this with **tinted stock** — the whole page changes
+   colour and the content sits directly on it. So the slide takes the tint, the
+   panel and its border are removed, and the emphasis comes from tone, scale
+   and space instead of from inversion.
+
+   `--cream` already differs per format, so one rule gives six results: warm
+   cream on the studio document, tan on the monograph, pale blue-grey on the
+   spec sheet, and a *lift* rather than a darkening on the two dark formats.
+   -------------------------------------------------------------------------- */
+
+.slide:has(.quoteWrap),
+.slide:has(.audienceWrap),
+.slide:has(.stage) {
+  /* `background-color`, not the `background` shorthand — the spec format
+     carries its blueprint grid as a background-image and the shorthand would
+     wipe it. */
+  background-color: var(--cream);
+}
+
+/* No panel, no border. The content sits on the tinted page itself. */
+.quoteWrap,
+.audienceWrap,
+.stage {
+  background: none;
+  border: none;
+  border-radius: 0;
+}
+
+/* ---- the quote ---------------------------------------------------------- */
+
+/*
+ * Scale and air are what carry this page now. An accent rule above the quote
+ * replaces the panel edge as the thing that says "this is set apart".
+ */
+.quoteInner {
+  max-width: 54ch;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+}
+
+.quoteInner::before {
+  content: '';
+  width: 46px;
+  height: 2px;
+  background: var(--accent);
+  flex: none;
+}
+
+/* ---- the venn ----------------------------------------------------------- */
+
+/*
+ * Outlines alone disappear on a tinted ground, and a venn whose overlaps don't
+ * read isn't a venn. A low-alpha accent fill makes the intersections darker
+ * than the circles, which is the whole point of the diagram.
+ */
+.vennCircle {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  color: var(--ink2);
+}
+
+.vennMid {
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+  color: var(--ink);
+}
+
+/* ---- the device lineup -------------------------------------------------- */
+
+/* Phones need to sit *on* something. A soft drop shadow does what the dark
+   stage used to do, without a black rectangle. */
+.stage .phone,
+.stage .phoneScreen {
+  box-shadow: 0 24px 48px -18px rgba(20, 20, 24, 0.45);
+}
+
+/* ---- per-format corrections -------------------------------------------- */
+
+/*
+ * A book doesn't print a tinted page for a quotation — it indents it and sets
+ * it in italic. The manuscript keeps its paper and takes the passage treatment
+ * instead.
+ */
+.fmtManuscript.slide:has(.quoteWrap) {
+  background-color: var(--paper);
+}
+
+.fmtManuscript .quoteInner {
+  align-items: flex-start;
+  text-align: left;
+  max-width: 58ch;
+  border-left: 2px solid var(--accent-ink);
+  padding-left: 28px;
+}
+
+.fmtManuscript .quoteInner::before {
+  display: none;
+}
+
+.fmtManuscript .quoteText {
+  font-style: italic;
+}
+
+/* The monograph frames its plates, so the tint goes inside the keyline rather
+   than bleeding to the slide edge. */
+.fmtMonograph.slide:has(.quoteWrap),
+.fmtMonograph.slide:has(.audienceWrap),
+.fmtMonograph.slide:has(.stage) {
+  background-color: var(--paper);
+}
+
+.fmtMonograph:has(.quoteWrap) .monoFrame,
+.fmtMonograph:has(.audienceWrap) .monoFrame,
+.fmtMonograph:has(.stage) .monoFrame {
+  background-color: var(--cream);
+}
+
+/* The spec sheet marks a pause with a ruled band, not a colour — a drawing
+   doesn't change paper halfway through a set. */
+.fmtSpec .quoteInner::before {
+  width: 100%;
+  height: 1px;
+  background: var(--ink);
+}
+
+.fmtSpec .quoteText {
+  text-transform: none;
+}
+
+/* On the two dark formats the tint has to *lift*, not darken. */
+.fmtDossier.slide:has(.quoteWrap),
+.fmtDossier.slide:has(.audienceWrap),
+.fmtDossier.slide:has(.stage),
+.fmtEditorial.slide:has(.quoteWrap),
+.fmtEditorial.slide:has(.audienceWrap),
+.fmtEditorial.slide:has(.stage) {
+  background-color: var(--paper2);
+}
+
+/* Their split layouts colour the body column, so the sidebar keeps its own
+   ground and the two still read as separate columns. */
+.fmtDossier:has(.quoteWrap) .dossierSide,
+.fmtDossier:has(.audienceWrap) .dossierSide,
+.fmtDossier:has(.stage) .dossierSide,
+.fmtEditorial:has(.quoteWrap) .edTitleCol,
+.fmtEditorial:has(.audienceWrap) .edTitleCol,
+.fmtEditorial:has(.stage) .edTitleCol {
+  background-color: var(--paper);
 }

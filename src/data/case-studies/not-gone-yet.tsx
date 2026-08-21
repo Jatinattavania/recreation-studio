@@ -4,11 +4,9 @@ import {
   HomeScreen,
   InsideScreen,
   NgyArchitecture,
-  NgyAudience,
   NgyDeviceStage,
   NgyFlow,
   NgyMobileRow,
-  NgyResearch,
   NgyRoleDevices,
   NgyWireframes,
   StoryScreen,
@@ -25,6 +23,8 @@ import type { CaseStudy } from '../../types/caseStudy';
 
 export const notGoneYet: CaseStudy = {
   slug: 'not-gone-yet',
+  /* Book pages, because the thing it documents is a book. */
+  format: 'manuscript',
   studio: 'RECREATION',
   label: 'Not Gone Yet Case study',
   role: 'UI & Web Design',
@@ -92,11 +92,6 @@ export const notGoneYet: CaseStudy = {
         { k: 'Location:', v: 'Australia' },
         { k: 'Status:', v: 'Live in production' },
       ],
-      live: {
-        label: 'See it running',
-        note: 'The full experience, live and selling the book.',
-        url: 'notgoneyet.au',
-      },
       art: (
         <BrowserFrame url="notgoneyet.au/whats-inside">
           <InsideScreen />
@@ -122,27 +117,23 @@ export const notGoneYet: CaseStudy = {
       art: <NgyRoleDevices />,
     },
 
-    { kind: 'art', tone: 'dark', art: <NgyDeviceStage /> },
+    { kind: 'art', art: <NgyDeviceStage /> },
 
     {
       kind: 'quote',
-      tone: 'dark',
       title: 'Key Research Insights',
       titlePos: 'bc',
       quote:
         'Readers in this category are afraid of two things: toxic positivity and a stranger’s misery. They are scanning for evidence that the author actually went through it and is not going to lie about how it went. Honesty is the conversion mechanism — everything else is decoration.',
-      art: <NgyResearch />,
     },
 
     {
       kind: 'audience',
-      tone: 'dark',
       title: 'Target Audience',
       titlePos: 'bl',
       left: 'Survivors rebuilding',
       center: 'One book, four readerships',
       right: 'Carers holding it together',
-      art: <NgyAudience />,
     },
 
     {
@@ -355,8 +346,7 @@ export const notGoneYet: CaseStudy = {
         'Book Website · Memoir · Personal Brand · ReCreation Studio',
       ],
       links: [
-        { label: 'View Live Website →', href: 'https://notgoneyet.au', variant: 'primary' },
-        { label: 'Start a Similar Project', href: '/contact', variant: 'ghost' },
+        { label: 'Start a Similar Project', href: '/contact', variant: 'primary' },
       ],
     },
   ],

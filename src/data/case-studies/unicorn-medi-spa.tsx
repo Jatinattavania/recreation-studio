@@ -15,11 +15,9 @@ import {
   ServiceScreen,
   TeamScreen,
   UnicornArchitecture,
-  UnicornAudience,
   UnicornDeviceStage,
   UnicornFlow,
   UnicornMobileRow,
-  UnicornResearch,
   UnicornRoleDevices,
   UnicornWireframes,
 } from '../../case-study/art/unicorn';
@@ -94,11 +92,6 @@ export const unicornMediSpa: CaseStudy = {
         { k: 'Location:', v: 'Las Vegas, Nevada' },
         { k: 'Status:', v: 'Live in production' },
       ],
-      live: {
-        label: 'See it running',
-        note: 'The full experience, live and taking bookings.',
-        url: 'unicornmedispa.com',
-      },
       art: (
         <BrowserFrame url="unicornmedispa.com/weight-loss-calculator">
           <CalculatorScreen />
@@ -126,29 +119,24 @@ export const unicornMediSpa: CaseStudy = {
 
     {
       kind: 'art',
-      tone: 'dark',
       art: <UnicornDeviceStage />,
     },
 
     {
       kind: 'quote',
-      tone: 'dark',
       title: 'Key Research Insights',
       titlePos: 'bc',
       quote:
         'Healthcare visitors decide whether to trust a clinic within six seconds — before reading a single line of body copy. Credentials convince faster than marketing copy, cost anxiety ends more sessions than any design flaw, and a catalogue of twenty services reads as decision paralysis, not choice.',
-      art: <UnicornResearch />,
     },
 
     {
       kind: 'audience',
-      tone: 'dark',
       title: 'Target Audience',
       titlePos: 'bl',
       left: 'Weight-loss patients (35–60)',
       center: 'Two audiences, one homepage',
       right: 'Aesthetics clients (25–45)',
-      art: <UnicornAudience />,
     },
 
     {
@@ -396,8 +384,7 @@ export const unicornMediSpa: CaseStudy = {
         'UI Design · Web Design · Healthcare · ReCreation Studio',
       ],
       links: [
-        { label: 'View Live Website →', href: 'https://unicornmedispa.com', variant: 'primary' },
-        { label: 'Start a Similar Project', href: '/contact', variant: 'ghost' },
+        { label: 'Start a Similar Project', href: '/contact', variant: 'primary' },
       ],
     },
   ],
