@@ -1,43 +1,43 @@
-export const aboutValues = [
+/* Icon and accent names from the v3 site; kept as data, not rendered. */
+type IconName = string;
+type AccentName = string;
+
+export const aboutValues: { icon: IconName; accent: AccentName; name: string; desc: string }[] = [
   {
-    icon: '🎯',
+    icon: 'target',
+    accent: 'orange',
     name: 'Strategy First',
-    desc: 'Design without strategy is decoration. We start with thinking.',
-    accent: 'var(--orange)',
-    glow: 'rgba(246,138,30,0.18)',
+    desc: 'Design decisions follow from research, not the other way around.',
   },
   {
-    icon: '✦',
-    name: 'Zero Templates',
-    desc: 'Every pixel, every decision, built for you specifically.',
-    accent: 'var(--pink)',
-    glow: 'rgba(255,38,184,0.18)',
+    icon: 'spark',
+    accent: 'pink',
+    name: 'Original Work',
+    desc: "Every project is built specifically for the business it's designed for.",
   },
   {
-    icon: '🤝',
-    name: 'Long-term Partners',
-    desc: 'We invest in your growth, not just your first project.',
-    accent: 'var(--purple)',
-    glow: 'rgba(122,60,255,0.18)',
+    icon: 'link',
+    accent: 'purple',
+    name: 'Long-Term Partners',
+    desc: 'Relationships that continue well past the first delivery.',
   },
   {
-    icon: '⚡',
-    name: 'Obsessive Craft',
-    desc: "Details matter. We don't stop until it's genuinely exceptional.",
-    accent: 'var(--blue)',
-    glow: 'rgba(46,123,255,0.18)',
+    icon: 'precision',
+    accent: 'blue',
+    name: 'Precision',
+    desc: 'Refined until every detail earns its place.',
   },
 ];
 
 export const aboutParagraphs = [
-  "Most creative agencies operate from template libraries and recycled ideas. We saw businesses paying premium prices for work that looked like everyone else's — and we decided to do something about it.",
-  'ReCreation Studio was founded on a single principle: every business deserves an identity that was built for them, from zero. No borrowed aesthetics. No copy-pasted strategies. Every project begins with a blank canvas and ends with something the world has never seen before.',
-  'The name says it all — Re·Creation. We re-create the way creative work should be done: with research, strategy, craft, and genuine care for the businesses we serve.',
+  'Most identity work today starts from a template — a layout adjusted, a colour palette swapped, delivered against a deadline rather than a brief. ReCreation Studio starts differently: with the business itself.',
+  "Every project begins with research into the market, the audience and the competition, before a single design decision is made. What's delivered is specific to that business — not adaptable to the next one.",
+  'The name reflects the approach. Re·Creation: each project is treated as its own act of creation, built on research, strategy and craft.',
 ];
 
 /*
- * A "Founded 2019" tag used to sit here and was removed — it wasn't true.
- * Anything added to this list is a factual claim about the studio shown beside
- * its mark, so it needs to be checkable before it goes in.
+ * Anything added here is a factual claim shown beside the studio's mark, so it
+ * needs to be checkable before it goes in. ("Founded 2019" was removed for
+ * exactly that reason.)
  */
 export const aboutTags = [{ num: '80+', label: 'Brands Created' }];

@@ -1,40 +1,33 @@
-import type { ComponentPropsWithoutRef, ElementType, ReactNode, Ref } from 'react';
-import { useScrollReveal } from '../hooks/useScrollReveal';
+import { useRef, type CSSProperties, type ElementType, type ReactNode } from 'react';
+import { useInView } from '../motion/hooks';
 import styles from './Reveal.module.css';
 
-type RevealOwnProps<E extends ElementType> = {
-  as?: E;
-  delay?: 1 | 2 | 3 | 4;
+type Props = {
   children: ReactNode;
+  as?: ElementType;
+  className?: string;
+  delay?: number;
+  /** Distance travelled, in px. */
+  y?: number;
+  start?: boolean;
+  id?: string;
+  style?: CSSProperties;
+  /** Data attributes pass through to the element, for layout hooks. */
+  [data: `data-${string}`]: string | number | undefined;
 };
 
-type RevealProps<E extends ElementType> = RevealOwnProps<E> &
-  Omit<ComponentPropsWithoutRef<E>, keyof RevealOwnProps<E>>;
-
-/**
- * Fades and lifts its children in the first time they come into view — the one
- * arrival pattern on the site, now that the intro splash and the route-change
- * animation are both gone.
- *
- * Stagger siblings with `cycleDelay(index, period)` (`src/lib/cycleDelay.ts`)
- * rather than hand-writing delay indices.
- */
-export function Reveal<E extends ElementType = 'div'>({
-  as,
-  delay,
-  className,
-  children,
-  ...rest
-}: RevealProps<E>) {
-  const Tag = (as ?? 'div') as ElementType;
-  const { ref, visible } = useScrollReveal<HTMLElement>();
-  const delayClass = delay ? styles[`delay${delay}`] : '';
-  const cls = [styles.reveal, visible ? styles.visible : '', delayClass, className]
-    .filter(Boolean)
-    .join(' ');
-
+/** Fades a block up into place the first time it scrolls into view. */
+export function Reveal({ children, as: Tag = 'div', className, delay = 0, y = 32, start = true, id, style, ...data }: Props) {
+  const ref = useRef<HTMLElement>(null);
+  const inView = useInView(ref);
   return (
-    <Tag ref={ref as Ref<Element>} className={cls} {...rest}>
+    <Tag
+      ref={ref}
+      id={id}
+      className={[styles.reveal, inView && start ? styles.in : '', className].filter(Boolean).join(' ')}
+      style={{ ...style, '--d': `${delay}ms`, '--y': `${y}px` } as CSSProperties}
+      {...data}
+    >
       {children}
     </Tag>
   );

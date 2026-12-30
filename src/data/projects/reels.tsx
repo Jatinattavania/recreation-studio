@@ -35,7 +35,7 @@ export const reelProjects: ReelProject[] = [
     thumb: null,
     span: 'half',
     ratio: '16:9',
-    poster: 'work/reels/motion-graphic-product-intro.jpg',
+    poster: 'work/reels/motion-graphic-product-intro.webp',
     video: {
       provider: 'behance',
       player: 'DaYtSW6t-gs',
@@ -46,6 +46,7 @@ export const reelProjects: ReelProject[] = [
     kind: 'reel',
     discipline: 'video',
     slug: 'short-anime-movie',
+    typographicPoster: true,
     cat: 'Animation · Short Film',
     title: 'Short Anime Movie',
     sub: 'A short animated film',
@@ -53,7 +54,7 @@ export const reelProjects: ReelProject[] = [
     thumb: null,
     span: 'half',
     ratio: '16:9',
-    poster: 'work/reels/short-anime-movie.jpg',
+    poster: 'work/reels/short-anime-movie.webp',
     video: {
       provider: 'behance',
       player: 'CJq6qZft3ZE',
@@ -64,6 +65,7 @@ export const reelProjects: ReelProject[] = [
     kind: 'reel',
     discipline: 'video',
     slug: 'anime-reel',
+    typographicPoster: true,
     cat: 'Animation · Reel',
     title: 'Anime Reel',
     sub: 'Edited anime sequence cut as a reel',
@@ -71,7 +73,7 @@ export const reelProjects: ReelProject[] = [
     thumb: null,
     span: 'quarter',
     ratio: '9:16',
-    poster: 'work/reels/anime-reel.jpg',
+    poster: 'work/reels/anime-reel.webp',
     video: {
       provider: 'behance',
       player: 'CcKBRzSpeXz',
@@ -89,7 +91,7 @@ export const reelProjects: ReelProject[] = [
     thumb: null,
     span: 'half',
     ratio: '16:9',
-    poster: 'work/reels/logo-animation.jpg',
+    poster: 'work/reels/logo-animation.webp',
     video: {
       provider: 'behance',
       player: 'KATNeEm_7xm',
@@ -107,7 +109,8 @@ export const reelProjects: ReelProject[] = [
     thumb: null,
     span: 'quarter',
     ratio: '9:16',
-    poster: 'work/reels/promotional-offer-video.jpg',
+    poster: 'work/reels/promotional-offer-video.webp',
+    posterVertical: { src: 'work/reels/promotional-offer-video-reel.webp', w: 431, h: 758 },
     video: {
       provider: 'behance',
       player: 'BHJ9Poavv65',
@@ -125,7 +128,7 @@ export const reelProjects: ReelProject[] = [
     thumb: null,
     span: 'half',
     ratio: '16:9',
-    poster: 'work/reels/product-introduction-video.jpg',
+    poster: 'work/reels/product-introduction-video.webp',
     video: {
       provider: 'behance',
       player: 'HnzrnMTrKXY',
@@ -143,7 +146,8 @@ export const reelProjects: ReelProject[] = [
     thumb: null,
     span: 'quarter',
     ratio: '9:16',
-    poster: 'work/reels/product-introduction-reel.jpg',
+    poster: 'work/reels/product-introduction-reel.webp',
+    posterVertical: { src: 'work/reels/product-introduction-reel-vertical.webp', w: 430, h: 741 },
     video: {
       provider: 'behance',
       player: 'EFEMD6UUfm9',
@@ -161,7 +165,7 @@ export const reelProjects: ReelProject[] = [
     thumb: null,
     span: 'half',
     ratio: '16:9',
-    poster: 'work/reels/protein-product-intro.jpg',
+    poster: 'work/reels/protein-product-intro.webp',
     video: {
       provider: 'behance',
       player: 'JRnIdh_bW5A',
@@ -179,7 +183,7 @@ export const reelProjects: ReelProject[] = [
     thumb: null,
     span: 'half',
     ratio: '16:9',
-    poster: 'work/reels/beauty-of-nature.jpg',
+    poster: 'work/reels/beauty-of-nature.webp',
     video: {
       provider: 'behance',
       player: '3CGjZIFv9i-',
@@ -197,7 +201,7 @@ export const reelProjects: ReelProject[] = [
     thumb: null,
     span: 'half',
     ratio: '16:9',
-    poster: 'work/reels/fitness-education-youtube-ad.jpg',
+    poster: 'work/reels/fitness-education-youtube-ad.webp',
     video: {
       provider: 'behance',
       player: 'VF3gHzS9aej',
@@ -208,6 +212,7 @@ export const reelProjects: ReelProject[] = [
     kind: 'reel',
     discipline: 'video',
     slug: 'beauty-of-anime',
+    typographicPoster: true,
     cat: 'Animation · Edit',
     title: 'Showcasing the Beauty of Anime',
     sub: 'An anime edit',
@@ -215,7 +220,7 @@ export const reelProjects: ReelProject[] = [
     thumb: null,
     span: 'half',
     ratio: '16:9',
-    poster: 'work/reels/beauty-of-anime.jpg',
+    poster: 'work/reels/beauty-of-anime.webp',
     video: {
       provider: 'behance',
       player: 'NSYUAaSEPMU',

@@ -1,0 +1,173 @@
+.services {
+  padding: var(--section-home) var(--gutter);
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+  align-items: end;
+  gap: var(--s-6) var(--s-8);
+  margin-bottom: var(--f-5);
+}
+
+.title {
+  font-size: var(--fs-d1);
+  font-weight: 500;
+  line-height: var(--lh-display);
+  letter-spacing: var(--tr-display);
+}
+
+.lede {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  color: var(--fg-2);
+  padding-bottom: 0.5em;
+}
+
+.stack {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.slot {
+  position: sticky;
+  top: calc(var(--header-h) + var(--i) * 12px);
+  height: min(76svh, 760px);
+  min-height: 520px;
+}
+
+.card {
+  --shade: 0;
+  position: relative;
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: var(--s-6);
+  padding: var(--f-2);
+  border-radius: var(--r-xl);
+  /* one step of the palette ([data-step] in styles/base.css), lit from above */
+  background: linear-gradient(180deg, color-mix(in srgb, #ffffff var(--sheen), var(--step)) 0%, var(--step) 40%);
+  color: var(--fg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, var(--edge)),
+    inset 0 0 0 1px rgba(152, 169, 196, 0.16),
+    0 -24px 64px rgba(8, 11, 20, 0.4);
+  transform-origin: 50% 0;
+  overflow: hidden;
+}
+
+
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--night);
+  opacity: var(--shade);
+  pointer-events: none;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  min-height: 0;
+}
+
+.name {
+  font-size: var(--fs-d3);
+  font-weight: 500;
+  line-height: var(--lh-display);
+  letter-spacing: var(--tr-display);
+}
+
+.line {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-head);
+  letter-spacing: var(--tr-head);
+  color: var(--fg);
+  max-width: 24ch;
+}
+
+.desc {
+  color: var(--fg-2);
+  max-width: 48ch;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-top: auto;
+}
+
+.tags li {
+  padding: 8px 12px;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--fg-2);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+
+.more {
+  align-self: flex-start;
+}
+
+.visual {
+  position: relative;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* a vertical reel keeps its own shape and hugs the card's right edge, so
+   the text gets the room instead of a gap */
+.card[data-shape='reel'] {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.visual[data-shape='reel'] {
+  align-self: center;
+  width: min(30vw, 336px);
+  max-height: 100%;
+  aspect-ratio: 9 / 16;
+}
+
+@media (max-width: 899px) {
+  .head {
+    grid-template-columns: 1fr;
+  }
+
+  .slot {
+    height: auto;
+    min-height: 0;
+    top: calc(var(--header-h) + var(--i) * 8px);
+  }
+
+  .card {
+    grid-template-columns: 1fr;
+  }
+
+  .visual {
+    aspect-ratio: 4 / 3;
+    order: -1;
+  }
+
+  .card[data-shape='reel'] {
+    grid-template-columns: 1fr;
+  }
+
+  .visual[data-shape='reel'] {
+    justify-self: center;
+    width: min(100%, 320px);
+    max-height: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .slot {
+    position: relative;
+    top: auto;
+  }
+}

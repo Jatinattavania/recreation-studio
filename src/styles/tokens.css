@@ -1,143 +1,190 @@
+/*
+ * ReCreation Studio — design tokens (v5, "Night to Light").
+ *
+ * Six blues, from the owner's palette, do everything: the grounds, the
+ * surfaces, the text and the buttons. Any two that sit three steps apart
+ * read at 4.5 : 1 or better. The logo keeps its own orange play triangle,
+ * and that is the only orange on the site.
+ *
+ * Spacing runs on 8px (4px inside small parts). Type runs on one scale where
+ * each step is 1.414 times the last: 14 20 28 40 56 80 112 160 224, with 16
+ * for reading. Fluid values are rounded to 8px, so they stay on the grid at
+ * every width.
+ */
 :root {
-  --bg: #0d0d0d;
-  /* The input/chip surface and its hover step. `--bg2` and `--light` were
-     removed when the site moved to one page-wide gradient — every section is
-     transparent now, so a raised-surface colour had nothing left to raise. */
-  --bg3: #1e1e1e;
-  --bg4: #2a2a2a;
-  --mid: #5e5e5e;
-  --white: #ffffff;
-  --pink: #ff26b8;
-  --purple: #7a3cff;
-  --blue: #2e7bff;
-  /*
-   * The signature accent — sampled from the logo's play triangle rather than
-   * chosen, so the mark and the interface carry the same orange instead of two
-   * that nearly match. Re-sample it if the logo artwork changes again.
-   */
-  --orange: #f68a1e;
-  --yellow: #ffc107;
-  --font-head: 'Poppins', sans-serif;
-  --font-body: 'Inter', sans-serif;
-  --radius: 12px;
-  --radius-lg: 20px;
+  /* ---------------------------------------------------------------- palette */
+  --night: #111522; /* the dark ground */
+  --deep: #1e263b; /* raised on night */
+  --slate: #303d59; /* raised twice, hover; second text on ice */
+  --steel: #536684; /* strong lines; captions on ice */
+  --mist: #98a9c4; /* second text on night */
+  --ice: #dce3ef; /* text on night; the light ground */
+
+  /* two lighter tints of ice, for sheets that lie on it */
+  --frost: #edf1f7;
+  --frost-2: #cdd7e6;
+
+  --screen: #ffffff; /* under client screenshots only */
+  --play: #f68a1e; /* the logo's play triangle, and nothing else */
+
+  /* the one accent is the far end of the palette from the ground it sits on */
+  --lit: var(--ice);
+  --lit-hi: #ffffff;
+  --on-lit: var(--night);
+
+  /* text on night: 14.1 and 7.6 : 1 */
+  --t-dark-1: var(--ice);
+  --t-dark-2: var(--mist);
+  --t-dark-3: var(--mist);
+  /* text on ice: 14.1, 8.4 and 4.5 : 1 */
+  --t-light-1: var(--night);
+  --t-light-2: var(--slate);
+  --t-light-3: var(--steel);
+
+  --line-dark: rgba(152, 169, 196, 0.18);
+  --line-dark-2: rgba(152, 169, 196, 0.42);
+  --line-light: rgba(48, 61, 89, 0.16);
+  --line-light-2: rgba(48, 61, 89, 0.36);
+
+  --danger: #ff9a8f; /* on night, 8.9 : 1 */
+  --danger-light: #a3231b; /* on ice, 5.8 : 1 */
+
+  /* ---------------------------------------------------------------- ambient light
+   * The glow in the owner's palette picture, sampled from it. It only ever
+   * lights a ground or an edge: never text, never a fill. */
+  --light: 121, 161, 234; /* #79a1ea */
+  --light-core: 155, 194, 255; /* #9bc2ff */
+
+  /* ---------------------------------------------------------------- layered glass
+   * Three sheets, each nearer the visitor: more light through it, a brighter
+   * top edge, a longer shadow. Only the panels that slide over something
+   * (nav bar, hero panel, chapter pill, footer) blur what is behind them. */
+  --glass-1: linear-gradient(180deg, rgba(152, 169, 196, 0.14), rgba(152, 169, 196, 0.06));
+  --glass-2: linear-gradient(180deg, rgba(152, 169, 196, 0.22), rgba(83, 102, 132, 0.12));
+  --glass-3: linear-gradient(180deg, rgba(220, 227, 239, 0.26), rgba(152, 169, 196, 0.14));
+  --glass-edge: inset 0 1px 0 rgba(220, 227, 239, 0.32), inset 0 0 0 1px rgba(152, 169, 196, 0.16);
+  --glass-edge-hi: inset 0 1px 0 rgba(220, 227, 239, 0.6), inset 0 0 0 1px rgba(152, 169, 196, 0.32);
+  /* the front sheet of a stack: thick enough to hide the sheet behind it, the
+     way frosting does. What is behind is a smooth glow, so there is nothing
+     for a real blur to do, and it costs nothing to draw */
+  --pane: linear-gradient(180deg, #46587a, #2b3753 72%);
+  --glass-blur: blur(24px) saturate(1.4);
+
+  /* ---------------------------------------------------------------- type */
+  --font: 'Geist', 'Geist Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --fs-giant: clamp(56px, 15.5vw, 320px);
+  --fs-d1: clamp(56px, 7.8vw, 160px);
+  --fs-d2: clamp(40px, 5.6vw, 112px);
+  --fs-d3: clamp(32px, 3.9vw, 80px);
+  --fs-h1: 40px;
+  --fs-h2: 28px;
+  --fs-h3: 20px;
+  --fs-lead: 20px;
+  --fs-body: 16px;
+  --fs-small: 14px;
+  --fs-tick: 12px; /* counts and scale marks only */
+
+  /* line heights land on 4px: 20/32, 16/24, 14/20 */
+  --lh-giant: 0.86;
+  --lh-display: 1;
+  --lh-head: 1.15;
+  --lh-lead: 1.6;
+  --lh-body: 1.5;
+  --lh-small: 1.42857;
+
+  --tr-display: -0.04em;
+  --tr-head: -0.03em;
+  --tr-body: -0.005em;
+
+  /* ---------------------------------------------------------------- space (8pt) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+  --s-11: 176px;
+
+  /* fluid space, smallest to largest */
+  --f-1: clamp(16px, 2.2vw, 32px);
+  --f-2: clamp(24px, 3.4vw, 48px);
+  --f-3: clamp(32px, 4.4vw, 64px);
+  --f-4: clamp(40px, 5vw, 72px);
+  --f-5: clamp(48px, 6.6vw, 96px);
+  --f-6: clamp(72px, 9vw, 144px);
+  --f-7: clamp(96px, 10vw, 160px);
+
+  --gutter: clamp(16px, 3.4vw, 56px);
+  --section: clamp(96px, 12vw, 192px);
+  /* the home page: two neighbours add up, so each side takes half of --section */
+  --section-home: clamp(64px, 6.6vw, 104px);
+  --content: 1720px;
+  --measure: 66ch;
+  --header-h: 88px;
+
+  /* ---------------------------------------------------------------- shape */
+  --r-xs: 8px;
+  --r-sm: 16px;
+  --r-md: 24px;
+  --r-lg: 32px;
+  --r-xl: 40px;
+  --r-pill: 999px;
+
+  --shadow-1: 0 1px 2px rgba(8, 11, 20, 0.24), 0 8px 24px rgba(8, 11, 20, 0.24);
+  --shadow-2: 0 2px 8px rgba(8, 11, 20, 0.28), 0 24px 64px rgba(8, 11, 20, 0.4);
+  --shadow-3: 0 4px 16px rgba(8, 11, 20, 0.32), 0 48px 120px rgba(8, 11, 20, 0.56);
+  /* on ice the same depth needs far less: these keep a lifted sheet crisp
+     instead of leaving a haze around it */
+  --shadow-paper-1: 0 1px 2px rgba(48, 61, 89, 0.08), 0 8px 24px rgba(48, 61, 89, 0.1);
+  --shadow-paper-2: 0 2px 8px rgba(48, 61, 89, 0.1), 0 24px 48px rgba(48, 61, 89, 0.16);
+
+  /* ---------------------------------------------------------------- motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --d-press: 160ms;
+  --d-1: 240ms;
+  --d-2: 420ms;
+  --d-3: 700ms;
+  --d-4: 1000ms;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+/* Every fluid value above, rounded to the grid. Browsers without round()
+   (before Chrome 125, Safari 15.4, Firefox 118) keep the unrounded ones. */
+@supports (width: round(nearest, 9px, 8px)) {
+  :root {
+    --fs-giant: clamp(56px, round(nearest, 15.5vw, 8px), 320px);
+    --fs-d1: clamp(56px, round(nearest, 7.8vw, 8px), 160px);
+    --fs-d2: clamp(40px, round(nearest, 5.6vw, 8px), 112px);
+    --fs-d3: clamp(32px, round(nearest, 3.9vw, 8px), 80px);
 
-html {
-  scroll-behavior: smooth;
-}
+    --lh-giant: round(nearest, 0.86em, 8px);
+    /* the next multiple of 8 above the letters: 40/48, 28/32, 20/24 */
+    --lh-head: round(up, 1.1em, 8px);
 
-/*
- * The focus ring — the single most load-bearing rule in this file.
- *
- * `body` sets `cursor: none` and `CustomCursor` draws a pointer that follows
- * the mouse, so someone navigating by keyboard has *no* positional feedback at
- * all unless focus is visible. This site had 54 interactive elements and nine
- * focus rules before this.
- *
- * `:where()` keeps the specificity at zero, so any component can restyle its
- * own focus without needing `!important`, and `:focus-visible` means a mouse
- * click never shows a ring — only keyboard and assistive navigation do.
- */
-:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--orange);
-  outline-offset: 3px;
-  /* Rounded controls would otherwise get a square ring cutting their corners. */
-  border-radius: inherit;
-}
+    --f-1: clamp(16px, round(nearest, 2.2vw, 8px), 32px);
+    --f-2: clamp(24px, round(nearest, 3.4vw, 8px), 48px);
+    --f-3: clamp(32px, round(nearest, 4.4vw, 8px), 64px);
+    --f-4: clamp(40px, round(nearest, 5vw, 8px), 72px);
+    --f-5: clamp(48px, round(nearest, 6.6vw, 8px), 96px);
+    --f-6: clamp(72px, round(nearest, 9vw, 8px), 144px);
+    --f-7: clamp(96px, round(nearest, 10vw, 8px), 160px);
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+    --gutter: clamp(16px, round(nearest, 3.4vw, 8px), 56px);
+    --section: clamp(96px, round(nearest, 12vw, 8px), 192px);
+    --section-home: clamp(64px, round(nearest, 6.6vw, 8px), 104px);
   }
 }
 
-/*
- * One gradient under the entire site.
- *
- * `background-attachment: fixed` is what makes it read as a single ground the
- * pages move across rather than a gradient restarting per section — so every
- * route shares the same light. Three very low-opacity brand blooms over a dark
- * vertical ramp; nothing here should be nameable as "orange" or "purple" when
- * you look at it, only as depth.
- *
- * **Sections must stay transparent to see it.** An opaque `--bg` on any
- * section covers this and the page goes back to flat black.
- */
-body {
-  background: radial-gradient(1100px 760px at 12% -8%, rgba(246, 138, 30, 0.06), transparent 62%),
-    radial-gradient(1000px 720px at 88% 18%, rgba(122, 60, 255, 0.07), transparent 62%),
-    radial-gradient(900px 640px at 50% 108%, rgba(255, 38, 184, 0.05), transparent 62%),
-    linear-gradient(180deg, #0c0c0e 0%, #101014 46%, #0b0b0d 100%);
-  background-attachment: fixed;
-  background-repeat: no-repeat;
-  color: var(--white);
-  font-family: var(--font-body);
-  overflow-x: hidden;
-  cursor: none;
-}
-
-/*
- * Belt and braces for touch. `CustomCursor` already refuses to render without
- * a hovering pointer, but `cursor: none` above is unconditional — so if that
- * check ever fails on some browser, a touch user would be left with no pointer
- * and nothing drawn in its place. This gives the native one back.
- */
-@media (hover: none), (pointer: coarse) {
-  body,
-  body * {
-    cursor: auto;
-  }
-}
-
-/*
- * Film grain over the whole site.
- *
- * Two jobs. It's on-brand — the mark is a clapperboard and the studio sells
- * video — but it also fixes a rendering problem: the body gradient is a large
- * smooth ramp across three brand blooms, and smooth ramps band visibly on
- * 8-bit displays. Noise is the standard cure, because it dithers the steps.
- *
- * Generated by `feTurbulence` in a data URI rather than shipped as an image,
- * so it costs no request and no file. z-index 300 puts it under the nav (500),
- * the page veil (400) and the project windows (700); `pointer-events: none`
- * keeps it out of the way of everything.
- */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 300;
-  pointer-events: none;
-  opacity: 0.038;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-section {
-  padding: 100px 60px;
-}
-
-/*
- * Positioned so section content always paints above the `Ambient` 3-D canvas,
- * which sits at z-index 0 inside each section.
- */
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  position: relative;
-  z-index: 1;
-}
-
-@media (max-width: 1024px) {
-  section {
-    padding: 70px 28px;
+@media (max-width: 767px) {
+  :root {
+    --header-h: 72px;
+    --fs-h1: 32px;
+    --fs-h2: 24px;
   }
 }

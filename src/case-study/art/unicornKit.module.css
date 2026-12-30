@@ -1,0 +1,156 @@
+/*
+ * Unicorn Medi Spa's components, in the clinic's palette and type. Case-study
+ * art is the one place raw client hex belongs (CLAUDE.md, rule 3).
+ */
+
+.kit {
+  --u-ink: #1a1a1a;
+  --u-body: #505050;
+  --u-line: #ececec;
+  --u-cream: #f5f1e8;
+  --u-pink: #ea8bba;
+  --u-pink-deep: #b4557f;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  border-radius: 16px;
+  background: var(--u-line);
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+  color: var(--u-ink);
+}
+
+.cell {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  padding: clamp(20px, 2.6vw, 36px);
+  background: var(--u-cream);
+}
+
+.wide {
+  grid-column: 1 / -1;
+  background: #ffffff;
+}
+
+/* our annotation, in the site's face */
+.cap {
+  font-family: var(--font);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: #737373;
+}
+
+.button {
+  justify-self: start;
+  padding: 13px 26px;
+  border-radius: 999px;
+  background: var(--u-ink);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.checks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  gap: 12px 24px;
+  font-size: 14px;
+  color: var(--u-body);
+}
+
+.checks li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.checks svg {
+  flex: none;
+  fill: none;
+  stroke: var(--u-ink);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.steps button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 18px 8px 8px;
+  border: 1px solid var(--u-line);
+  border-radius: 999px;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--u-ink);
+  transition:
+    background-color 200ms var(--ease-out),
+    border-color 200ms var(--ease-out),
+    color 200ms var(--ease-out),
+    transform var(--d-press) var(--ease-out);
+}
+
+.steps button:active {
+  transform: scale(0.97);
+}
+
+.stepNo {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--u-cream);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.steps button[aria-pressed='true'] {
+  border-color: var(--u-ink);
+  background: var(--u-ink);
+  color: #ffffff;
+}
+
+.steps button[aria-pressed='true'] .stepNo {
+  background: var(--u-pink);
+  color: var(--u-ink);
+}
+
+.stepBody {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--u-body);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .steps button[aria-pressed='false']:hover {
+    border-color: var(--u-pink-deep);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .steps button {
+    transition: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .kit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .checks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

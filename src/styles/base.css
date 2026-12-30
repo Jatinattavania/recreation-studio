@@ -1,0 +1,406 @@
+/* ReCreation Studio — base layer. Tokens live in tokens.css. */
+
+/* Arial cut to Geist's proportions, for the moment before Geist arrives */
+@font-face {
+  font-family: 'Geist Fallback';
+  src: local('Arial');
+  ascent-override: 95.94%;
+  descent-override: 28.16%;
+  line-gap-override: 0%;
+  size-adjust: 104.76%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  min-width: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: var(--header-h);
+  color-scheme: dark;
+  background: var(--night);
+  /* `clip` rather than `hidden` keeps position: sticky working below */
+  overflow-x: clip;
+}
+
+body {
+  min-height: 100svh;
+  background: var(--night);
+  color: var(--t-dark-1);
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--tr-body);
+  font-feature-settings: 'ss01', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+img,
+svg,
+video,
+canvas,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+ul,
+ol {
+  list-style: none;
+  padding: 0;
+}
+
+::selection {
+  background: var(--lit);
+  color: var(--on-lit);
+}
+
+:focus-visible {
+  outline: 2px solid var(--lit);
+  outline-offset: 3px;
+}
+
+/* rounds the ring on plain links only: anything with corners of its own keeps them */
+:where(:focus-visible) {
+  border-radius: 4px;
+}
+
+input,
+textarea,
+select {
+  caret-color: var(--lit);
+}
+
+/* Scrollbars: thin and dark, the same on every page. */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--steel) var(--night);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--night);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--steel);
+  border-radius: 8px;
+  border: 2px solid var(--night);
+}
+
+/* -------------------------------------------------------------- section themes
+ * Every section declares its ground: night or ice. Components read the local
+ * variables, so the same card or button reads correctly on both.
+ */
+/* the ground, at no specificity, so a component may paint its own light over it */
+:where([data-theme]) {
+  background-color: var(--bg);
+}
+
+[data-theme='dark'] {
+  --bg: var(--night);
+  --fg: var(--t-dark-1);
+  --fg-2: var(--t-dark-2);
+  --fg-3: var(--t-dark-3);
+  --line: var(--line-dark);
+  --line-2: var(--line-dark-2);
+  --surface: var(--deep);
+  --surface-2: var(--slate);
+  --surface-3: var(--steel);
+  --invert-bg: var(--ice);
+  --invert-fg: var(--night);
+  --lit: var(--ice);
+  --lit-hi: #ffffff;
+  --on-lit: var(--night);
+  --error: var(--danger);
+  color: var(--fg);
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg: var(--ice);
+  --fg: var(--t-light-1);
+  --fg-2: var(--t-light-2);
+  --fg-3: var(--t-light-3);
+  --line: var(--line-light);
+  --line-2: var(--line-light-2);
+  --surface: var(--frost);
+  --surface-2: var(--frost-2);
+  --surface-3: var(--mist);
+  --invert-bg: var(--night);
+  --invert-fg: var(--ice);
+  --lit: var(--night);
+  --lit-hi: var(--slate);
+  --on-lit: var(--ice);
+  --error: var(--danger-light);
+  --glass-1: linear-gradient(180deg, rgba(255, 255, 255, 0.52), rgba(255, 255, 255, 0.24));
+  --glass-2: linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.4));
+  --glass-3: linear-gradient(180deg, #ffffff, rgba(255, 255, 255, 0.68));
+  --glass-edge: inset 0 1px 0 #ffffff, inset 0 0 0 1px rgba(83, 102, 132, 0.16);
+  --glass-edge-hi: inset 0 1px 0 #ffffff, inset 0 0 0 1px rgba(83, 102, 132, 0.36);
+  color: var(--fg);
+  color-scheme: light;
+}
+
+/* -------------------------------------------------------------- ambient light
+ * One soft source per section, placed where it helps the eye: behind the
+ * headline, or beside the thing the section is about. Painted as a plain
+ * background, so it costs nothing to scroll.
+ */
+[data-light] {
+  --amb: rgba(var(--light), 0.3);
+  --amb-far: rgba(var(--light), 0.1);
+}
+
+[data-theme='light'][data-light] {
+  --amb: rgba(255, 255, 255, 0.86);
+  --amb-far: rgba(255, 255, 255, 0.36);
+}
+
+/* each source sits far enough in to fade out before the section's top edge,
+   so no glow is ever cut off in a straight line */
+[data-theme][data-light='left'] {
+  background-image: radial-gradient(64vw 520px at -4% 520px, var(--amb), var(--amb-far) 48%, transparent);
+}
+
+[data-theme][data-light='right'] {
+  background-image: radial-gradient(64vw 520px at 104% 520px, var(--amb), var(--amb-far) 48%, transparent);
+}
+
+[data-theme][data-light='top'] {
+  background-image: radial-gradient(72vw 440px at 50% 440px, var(--amb), var(--amb-far) 52%, transparent);
+}
+
+[data-theme][data-light='bottom'] {
+  background-image: radial-gradient(80vw 440px at 50% calc(100% - 440px), var(--amb), var(--amb-far) 52%, transparent);
+}
+
+[data-theme][data-light='sides'] {
+  background-image:
+    radial-gradient(44vw 480px at -4% 48%, var(--amb), var(--amb-far) 48%, transparent),
+    radial-gradient(36vw 320px at 104% 320px, var(--amb), var(--amb-far) 44%, transparent);
+}
+
+/* -------------------------------------------------------------- palette steps
+ * The six services each own one step of the palette, dark to light. A step
+ * sets its ground (--step), its gloss (--sheen, --edge) and its own text
+ * colours; every pairing reads at 4.5 : 1 or better.
+ */
+[data-step='1'] {
+  --lit: var(--ice);
+  --step: var(--night);
+  --sheen: 9%;
+  --edge: 0.28;
+}
+
+[data-step='2'] {
+  --lit: var(--ice);
+  --step: var(--deep);
+  --sheen: 8%;
+  --edge: 0.28;
+}
+
+[data-step='3'] {
+  --step: var(--slate);
+  --sheen: 7%;
+  --edge: 0.32;
+  --fg-2: var(--frost-2);
+  --line-2: rgba(220, 227, 239, 0.36);
+}
+
+[data-step='4'] {
+  --step: var(--steel);
+  --sheen: 5%;
+  --edge: 0.4;
+  --bg: var(--night);
+  --fg: #ffffff;
+  --fg-2: #ffffff;
+  --line-2: rgba(255, 255, 255, 0.5);
+}
+
+[data-step='5'],
+[data-step='6'] {
+  --bg: var(--ice);
+  --fg: var(--night);
+  --fg-2: var(--deep);
+  --line-2: rgba(17, 21, 34, 0.42);
+}
+
+[data-step='5'] {
+  --step: var(--mist);
+  --sheen: 16%;
+  --edge: 0.6;
+}
+
+[data-step='6'] {
+  --step: var(--ice);
+  --sheen: 56%;
+  --edge: 1;
+}
+
+/* holds the screen while a page's code is on its way */
+.page-wait {
+  min-height: 100svh;
+}
+
+/* -------------------------------------------------------------- skeletons
+ * What a picture's frame shows until the picture arrives (components/Img).
+ * The tones are see-through, so they sit on either ground.
+ */
+[data-skeleton] {
+  background-image: linear-gradient(
+    100deg,
+    rgba(152, 169, 196, 0.18) 30%,
+    rgba(152, 169, 196, 0.36) 48%,
+    rgba(152, 169, 196, 0.18) 66%
+  );
+  background-size: 240% 100%;
+  background-position: 120% 0;
+}
+
+/* ten steps a second is enough for a slow sheen, and each step has to be painted */
+[data-skeleton][data-sheen] {
+  animation: sheen 1.8s steps(18) infinite;
+}
+
+@keyframes sheen {
+  to {
+    background-position: -120% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-skeleton][data-sheen] {
+    animation: none;
+  }
+}
+
+/* -------------------------------------------------------------- smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* -------------------------------------------------------------- utilities */
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 1000;
+  padding: 12px 18px;
+  border-radius: var(--r-pill);
+  background: var(--lit);
+  color: var(--on-lit);
+  font-weight: 500;
+  transform: translateY(-160%);
+  transition: transform var(--d-1) var(--ease-out);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* The custom cursor owns the pointer on fine pointers only. */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+
+html.has-cursor input,
+html.has-cursor textarea,
+
+html.has-cursor [contenteditable] {
+  cursor: text !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+}

@@ -8,7 +8,7 @@ import { createContext, useContext, useId, type ReactNode } from 'react';
  * Everything is inline SVG â€” the site takes no raster assets.
  */
 
-export type Face = 'serif' | 'sans' | 'montserrat' | 'lato';
+export type Face = 'serif' | 'sans' | 'montserrat' | 'lato' | 'caps' | 'hind' | 'general';
 
 export type Palette = {
   /** Headlines and primary CTAs. */
@@ -32,11 +32,14 @@ export type Palette = {
   ui: Face;
 };
 
-const FACE: Record<Face, string> = {
+export const FACE: Record<Face, string> = {
   serif: "'Playfair Display',serif",
   sans: "'Poppins',sans-serif",
   montserrat: "'Montserrat',sans-serif",
   lato: "'Lato',sans-serif",
+  caps: "'Cinzel',serif",
+  hind: "'Hind Vadodara',sans-serif",
+  general: "'General Sans',sans-serif",
 };
 
 const FALLBACK: Palette = {
@@ -574,7 +577,7 @@ export function FlowDiagram({
 
 type WireKind = 'phone' | 'desk';
 
-function Wire({
+export function Wire({
   x,
   y,
   w,
@@ -587,7 +590,7 @@ function Wire({
   w: number;
   h: number;
   kind: WireKind;
-  caption: string;
+  caption?: string;
 }) {
   const p = usePalette();
   const grey = (o: number) => `rgba(120,120,120,${o})`;
@@ -654,9 +657,11 @@ function Wire({
             />
           ))}
       <rect x={x + pad} y={y + h - 26} width={w - pad * 2} height={16} rx={8} fill={grey(0.14)} stroke={grey(0.26)} />
-      <T x={x + w / 2} y={y + h + 16} size={8.5} fill={p.body} anchor="middle">
-        {caption}
-      </T>
+      {caption && (
+        <T x={x + w / 2} y={y + h + 16} size={8.5} fill={p.body} anchor="middle">
+          {caption}
+        </T>
+      )}
     </g>
   );
 }

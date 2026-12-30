@@ -1,0 +1,92 @@
+.card {
+  position: relative;
+}
+
+.link {
+  display: grid;
+  gap: var(--s-4);
+  border-radius: var(--r-lg);
+}
+
+.media {
+  position: relative;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--surface-2);
+  /* Safari: keep the rounded clip on transformed children */
+  isolation: isolate;
+  transform: translateZ(0);
+}
+
+.media > * {
+  transition: transform 1100ms var(--ease-out);
+}
+
+.info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-1) var(--s-5);
+  padding: 0 var(--s-1);
+}
+
+.title {
+  font-size: var(--fs-h2);
+  font-weight: 500;
+  line-height: var(--lh-head);
+  letter-spacing: var(--tr-head);
+}
+
+.cat {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--fg-2);
+}
+
+.kind {
+  color: var(--fg);
+}
+
+.kind::after {
+  content: '·';
+  margin-left: var(--s-2);
+  color: var(--fg-3);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link:hover .media > * {
+    transform: scale(1.035);
+  }
+
+  .link:hover .media :global(img) {
+    transition: transform 1100ms var(--ease-out);
+  }
+
+  /* a website card lifts its screens apart a little: depth, not decoration */
+  .link:hover .media [data-part='window'] {
+    --lift: -4%;
+  }
+
+  .link:hover .media [data-part='phone'] {
+    --lift: -7%;
+  }
+}
+
+/* reduced motion: no hover zoom and no lift; the colour change still answers the pointer */
+@media (prefers-reduced-motion: reduce) {
+  .media > *,
+  .link:hover .media > *,
+  .link:hover .media :global(img) {
+    transform: none;
+    transition: none;
+  }
+
+  .link:hover .media [data-part='window'],
+  .link:hover .media [data-part='phone'] {
+    --lift: 0%;
+  }
+}

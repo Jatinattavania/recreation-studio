@@ -1,0 +1,32 @@
+.marquee {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.group {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .group[aria-hidden='true'] {
+    display: none;
+  }
+
+  .group {
+    flex-wrap: wrap;
+  }
+}

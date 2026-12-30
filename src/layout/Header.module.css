@@ -1,0 +1,489 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 800;
+  height: var(--header-h);
+  padding: 0 var(--gutter);
+  display: grid;
+  /* the bar is centred until the buttons need the room, then it gives way */
+  grid-template-columns: 1fr auto minmax(max-content, 1fr);
+  align-items: center;
+  gap: var(--s-4);
+  pointer-events: none;
+  transition: transform 700ms var(--ease-out);
+}
+
+.header > * {
+  pointer-events: auto;
+}
+
+/* the site's highlight sits at the far end of the palette from whatever is
+   under it, so each part of the bar sets it from its own ground */
+.nav[data-tone='light'],
+.actions[data-tone='light'] {
+  --lit: var(--night);
+  --lit-hi: var(--slate);
+  --on-lit: var(--ice);
+}
+
+/* each part reads the ground under it: a before/after hero can put ice
+   under the buttons and night under the logo */
+.brand,
+.nav,
+.actions {
+  /* thick enough that the links keep 4.5 : 1 when a white client picture
+     passes underneath */
+  --bar: linear-gradient(180deg, rgba(54, 68, 98, 0.86), rgba(27, 34, 53, 0.88));
+  --bar-edge: var(--glass-edge), 0 8px 24px rgba(8, 11, 20, 0.24);
+}
+
+.brand[data-tone='light'],
+.nav[data-tone='light'],
+.actions[data-tone='light'] {
+  --bar: linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(237, 241, 247, 0.72));
+  --bar-edge: inset 0 1px 0 #ffffff, inset 0 0 0 1px rgba(83, 102, 132, 0.24), 0 8px 24px rgba(48, 61, 89, 0.12);
+}
+
+.brand,
+.actions {
+  color: var(--ice);
+  transition: color 300ms ease;
+}
+
+.brand[data-tone='light'],
+.actions[data-tone='light'] {
+  color: var(--night);
+}
+
+/* ---------------------------------------------------------------- logo */
+.brand {
+  position: relative;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  border-radius: var(--r-xs);
+}
+
+.lockup {
+  height: 32px;
+  width: auto;
+}
+
+.mark {
+  display: none;
+  height: 40px;
+  width: auto;
+}
+
+.lockup,
+.mark {
+  transition:
+    opacity 300ms ease,
+    transform 500ms var(--ease-out);
+}
+
+.scrolled .lockup,
+.scrolled .mark {
+  opacity: 0;
+  transform: translate3d(0, -8px, 0);
+}
+
+/* the scrolled logo: the mark on a round of glass, legible over any ground */
+.chip {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 48px;
+  height: 48px;
+  margin-top: -24px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-pill);
+  background: var(--bar);
+  box-shadow: var(--bar-edge);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  color: var(--ice);
+  opacity: 0;
+  transform: scale(0.9);
+  transition:
+    opacity 300ms ease,
+    transform 500ms var(--ease-out),
+    background-color 400ms ease,
+    color 400ms ease;
+}
+
+.scrolled .chip {
+  opacity: 1;
+  transform: none;
+}
+
+.brand[data-tone='light'] .chip {
+  color: var(--night);
+}
+
+.chipMark {
+  height: 32px;
+  width: auto;
+}
+
+/* ---------------------------------------------------------------- nav bar */
+.nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 56px;
+  padding: 0 8px;
+  border-radius: var(--r-pill);
+  background: var(--bar);
+  box-shadow: var(--bar-edge);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* the gliding pill (components/Glide): a brighter piece of glass lying in the
+   bar, not a second solid button beside "Start a project" */
+.nav {
+  --glide-ink: var(--frost-2);
+  --glide-ink-hover: #ffffff;
+  --glide-pill: linear-gradient(180deg, color-mix(in srgb, var(--mist) 30%, var(--steel)), var(--steel));
+  --glide-pill-ink: #ffffff;
+}
+
+.nav[data-tone='light'] {
+  --glide-ink: var(--t-light-2);
+  --glide-ink-hover: var(--night);
+  --glide-pill: linear-gradient(180deg, var(--steel), var(--slate));
+  --glide-pill-ink: #ffffff;
+}
+
+.navLink {
+  min-height: 40px;
+  padding: 0 16px;
+}
+
+.navCount {
+  align-self: flex-start;
+  margin-top: 12px;
+  font-size: var(--fs-tick);
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
+
+/* where the visitor is: the logo's play triangle */
+.navMark {
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 4px 0 4px 8px;
+  border-color: transparent transparent transparent currentColor;
+}
+
+/* the page read so far, along the pill's bottom edge */
+.progress {
+  position: absolute;
+  z-index: 2;
+  left: 24px;
+  right: 24px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--lit);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- actions */
+.actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.close {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 8px 0 24px;
+  border-radius: var(--r-pill);
+  background: var(--bar);
+  box-shadow: var(--bar-edge);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  color: inherit;
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  font-weight: 500;
+  transition: transform var(--d-press) var(--ease-out);
+}
+
+.close:active {
+  transform: scale(0.97);
+}
+
+.closeIcon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-pill);
+  background: var(--ice);
+  color: var(--night);
+  transition:
+    transform 520ms var(--ease-out),
+    background-color 400ms ease,
+    color 400ms ease;
+}
+
+.actions[data-tone='light'] .closeIcon {
+  background: var(--night);
+  color: var(--ice);
+}
+
+/* the menu pill: phones only */
+.menuBtn {
+  display: none;
+  align-items: center;
+  gap: 16px;
+  height: 48px;
+  padding: 0 24px 0 24px;
+  border-radius: var(--r-pill);
+  background: var(--ice);
+  color: var(--night);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  font-weight: 500;
+  transition:
+    transform var(--d-press) var(--ease-out),
+    background-color 400ms ease,
+    color 400ms ease;
+}
+
+.menuBtn:active {
+  transform: scale(0.97);
+}
+
+.actions[data-tone='light'] .menuBtn {
+  background: var(--night);
+  color: var(--ice);
+}
+
+/* open, the button dissolves into the sheet that grew out of it (Menu.tsx):
+   same colour, no edge of its own, and nothing else competes with Close */
+.menuBtn[data-open],
+.actions[data-tone='light'] .menuBtn[data-open] {
+  background: transparent;
+  color: inherit;
+}
+
+.header[data-menu] .cta,
+.header[data-menu] .close {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* the logo steps in with the sheet, in line with its links */
+@media (max-width: 560px) {
+  .brand {
+    transition:
+      color 300ms ease,
+      transform 420ms var(--ease-drawer);
+  }
+
+  .header[data-menu] .brand {
+    transform: translate3d(12px, 2px, 0);
+  }
+}
+
+@media (max-width: 560px) and (prefers-reduced-motion: reduce) {
+  .brand {
+    transition: none;
+  }
+}
+
+.menuLabel {
+  display: inline-block;
+  height: 1.2em;
+  overflow: hidden;
+  line-height: 1.2;
+}
+
+.menuRoll {
+  display: flex;
+  flex-direction: column;
+  transition: transform 600ms var(--ease-out);
+}
+
+.menuBtn[data-open] .menuRoll {
+  transform: translateY(-50%);
+}
+
+.dots {
+  position: relative;
+  width: 16px;
+  height: 16px;
+}
+
+.dots i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -3px 0 0 -3px;
+  border-radius: 8px;
+  background: currentColor;
+  transition:
+    transform 600ms var(--ease-out),
+    width 600ms var(--ease-out),
+    height 600ms var(--ease-out),
+    margin 600ms var(--ease-out);
+}
+
+.dots i:first-child {
+  transform: translateX(-4px);
+}
+
+.dots i:last-child {
+  transform: translateX(4px);
+}
+
+.menuBtn[data-open] .dots i {
+  width: 16px;
+  height: 2px;
+  margin: -1px 0 0 -8px;
+}
+
+.menuBtn[data-open] .dots i:first-child {
+  transform: rotate(45deg);
+}
+
+.menuBtn[data-open] .dots i:last-child {
+  transform: rotate(-45deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .close:hover .closeIcon {
+    transform: rotate(90deg);
+  }
+
+  .menuBtn:hover .dots i:first-child {
+    transform: translateX(-4px) scale(1.25);
+  }
+
+  .menuBtn:hover .dots i:last-child {
+    transform: translateX(4px) scale(1.25);
+  }
+
+  .menuBtn[data-open]:hover .dots i:first-child {
+    transform: rotate(135deg);
+  }
+
+  .menuBtn[data-open]:hover .dots i:last-child {
+    transform: rotate(45deg);
+  }
+}
+
+/* tablets: the mark instead of the lockup, a tighter bar, Close as an icon */
+@media (max-width: 1024px) {
+  .lockup {
+    display: none;
+  }
+
+  .mark {
+    display: block;
+  }
+
+  .navLink {
+    padding: 0 12px;
+  }
+
+  .close {
+    padding: 0 8px;
+  }
+
+  .closeLabel {
+    display: none;
+  }
+}
+
+/* phones and small tablets: the bar folds into the menu */
+@media (max-width: 899px) {
+  .header {
+    grid-template-columns: 1fr auto;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .menuBtn {
+    display: inline-flex;
+  }
+
+  .hidden {
+    transform: translate3d(0, -110%, 0);
+  }
+}
+
+@media (max-width: 560px) {
+  .cta {
+    display: none;
+  }
+
+  .menuBtn,
+  .close {
+    height: 48px;
+  }
+
+  .closeIcon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .chip {
+    width: 48px;
+    height: 48px;
+    margin-top: -24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header {
+    transition: none;
+  }
+
+  .hidden {
+    transform: none;
+  }
+
+  .lockup,
+  .mark,
+  .chip {
+    transition: opacity 200ms ease;
+  }
+
+  .scrolled .lockup,
+  .scrolled .mark,
+  .chip {
+    transform: none;
+  }
+
+  .closeIcon {
+    transition: none;
+  }
+}
+
+@media print {
+  .header {
+    display: none;
+  }
+}

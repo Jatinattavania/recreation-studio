@@ -1,0 +1,36 @@
+/* The skeleton itself is painted on the picture's frame: [data-skeleton] in
+   styles/base.css. */
+.img[data-state='wait'] {
+  opacity: 0;
+}
+
+.img[data-state='in'] {
+  animation: focus 640ms var(--ease-out);
+}
+
+/* opacity and scale only: blurring large pictures while the page is moving is
+   what makes a small graphics chip stutter */
+@keyframes focus {
+  from {
+    opacity: 0;
+    scale: 1.02;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .img[data-state='in'] {
+    animation: fade 300ms ease;
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+@media print {
+  .img[data-state] {
+    opacity: 1;
+  }
+}

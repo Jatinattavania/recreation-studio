@@ -1,44 +1,26 @@
-/*
- * The site's only animation: sections ease in as you reach them.
- *
- * The numbers are the middle of two failures. At `0.7s` with delays to `0.4s`
- * the page always felt like it was still arriving; with the animation removed
- * entirely, content snapped in and read as abrupt. `0.55s` with a `0.08s` step
- * is the ordinary, unremarkable amount — you register that something settled,
- * you don't wait for it.
- */
 .reveal {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.55s ease-out, transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transform: translate3d(0, var(--y, 32px), 0);
+  transition:
+    opacity 900ms var(--ease-out) var(--d, 0ms),
+    transform 1100ms var(--ease-out) var(--d, 0ms);
 }
 
-.visible {
+.in {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
-.delay1 {
-  transition-delay: 0.08s;
-}
-.delay2 {
-  transition-delay: 0.16s;
-}
-.delay3 {
-  transition-delay: 0.24s;
-}
-.delay4 {
-  transition-delay: 0.32s;
-}
-
-/*
- * Nothing moves, and nothing is left stranded at `opacity: 0` waiting on an
- * observer that will never visibly resolve.
- */
 @media (prefers-reduced-motion: reduce) {
   .reveal {
-    opacity: 1;
     transform: none;
-    transition: none;
+    transition: opacity 500ms ease var(--d, 0ms);
+  }
+}
+
+@media print {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

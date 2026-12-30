@@ -1,34 +1,26 @@
-import { StudioStage } from '../components/StudioStage';
-import { Cta } from '../sections/Cta';
-import { FeaturedWork } from '../sections/FeaturedWork';
-import { Hero } from '../sections/Hero';
-import { Industries } from '../sections/Industries';
-import { Marquee } from '../sections/Marquee';
-import { StatsBar } from '../sections/StatsBar';
-import { Tech } from '../sections/Tech';
+import { Clients } from './home/Clients';
+import { FilmStrip } from './home/FilmStrip';
+import { Hero } from './home/Hero';
+import { ProcessStrip } from './home/ProcessStrip';
+import { ResumeTeaser } from './home/ResumeTeaser';
+import { ServiceStack } from './home/ServiceStack';
+import { Statement } from './home/Statement';
 
 /*
- * `StudioStage` is a fixed WebGL canvas behind everything — one lit room the
- * whole page scrolls through. Every section below it must stay transparent; an
- * opaque `--bg`/`--bg2` on any of them hides the room and the page goes back to
- * looking like a stack of boxes.
- *
- * `Testimonials` is deliberately not mounted. The section is finished and left
- * in place (`src/sections/Testimonials.tsx` + `src/data/testimonials.ts`) — it
- * comes back the moment real client reviews are collected. Re-import it and
- * drop it between `Industries` and `Tech`.
+ * What we do, who we are and who we've built for, the services (each with its
+ * own work), how a project runs, the films, and the person who leads it all.
+ * The case studies live on /projects, one step away in the nav.
  */
 export function Home() {
   return (
     <>
-      <StudioStage />
       <Hero />
-      <Marquee />
-      <StatsBar />
-      <FeaturedWork />
-      <Industries />
-      <Tech />
-      <Cta />
+      <Statement />
+      <Clients />
+      <ServiceStack />
+      <ProcessStrip />
+      <FilmStrip />
+      <ResumeTeaser />
     </>
   );
 }

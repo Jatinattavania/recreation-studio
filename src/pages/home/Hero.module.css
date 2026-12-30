@@ -1,0 +1,324 @@
+/* The home hero: two full-bleed heroes and a divider (components/BeforeAfter). */
+.hero {
+  position: relative;
+}
+
+.scene {
+  position: relative;
+}
+
+.frame {
+  height: 100svh;
+  min-height: 640px;
+  cursor: pointer;
+}
+
+/* ---------------------------------------------------------------- grounds */
+/* the finished side: a night studio, with the light standing behind the board */
+.groundAfter {
+  background:
+    radial-gradient(64% 72% at 0% 108%, rgba(var(--light), 0.2), transparent 72%),
+    linear-gradient(180deg, var(--night) 0%, var(--deep) 130%);
+}
+
+/* two soft sources that drift past each other: only their transform moves */
+.groundAfter::before,
+.groundAfter::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.groundAfter::before {
+  left: 68%;
+  top: 48%;
+  width: 72vmax;
+  height: 72vmax;
+  margin: -36vmax 0 0 -36vmax;
+  background: radial-gradient(
+    closest-side,
+    rgba(var(--light-core), 0.62),
+    rgba(var(--light), 0.34) 34%,
+    rgba(var(--light), 0.1) 66%,
+    transparent
+  );
+  animation: drift 18s var(--ease-in-out) infinite alternate;
+}
+
+.groundAfter::after {
+  left: 34%;
+  top: -8%;
+  width: 56vmax;
+  height: 56vmax;
+  margin: -28vmax 0 0 -28vmax;
+  background: radial-gradient(closest-side, rgba(var(--light), 0.24), rgba(var(--light), 0.07) 60%, transparent);
+  animation: drift 26s var(--ease-in-out) infinite alternate-reverse;
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(-3%, 2%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(4%, -3%, 0) scale(1.1);
+  }
+}
+
+/* the drawing: paper, ruled on the site's own 8-point grid */
+.groundBefore {
+  background-color: var(--ice);
+  background-image:
+    linear-gradient(rgba(83, 102, 132, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(83, 102, 132, 0.16) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: 50% 50%;
+}
+
+/* ---------------------------------------------------------------- words */
+.words {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--s-6);
+  padding: calc(var(--header-h) + var(--s-5)) var(--gutter) var(--gutter);
+  /* the scene behind takes the pointer; only what can be read or pressed blocks it */
+  pointer-events: none;
+}
+
+.words > * {
+  pointer-events: auto;
+  width: fit-content;
+}
+
+.title {
+  font-size: clamp(56px, min(6.7vw, 12svh), 144px);
+  font-weight: 500;
+  line-height: var(--lh-display);
+  letter-spacing: var(--tr-display);
+}
+
+@supports (width: round(nearest, 9px, 8px)) {
+  .title {
+    font-size: clamp(56px, round(down, min(6.7vw, 12svh), 8px), 144px);
+  }
+}
+
+/* ---------------------------------------------------------------- the glass, in two sheets */
+.sheets {
+  position: relative;
+  max-width: 464px;
+}
+
+.sheets::before {
+  content: '';
+  position: absolute;
+  inset: 16px -16px 16px 32px;
+  border-radius: var(--r-lg);
+  background: var(--glass-1);
+  box-shadow: var(--glass-edge);
+}
+
+.panel {
+  position: relative;
+  display: grid;
+  gap: var(--s-5);
+  padding: var(--s-5);
+  border-radius: var(--r-lg);
+  background: var(--pane);
+  box-shadow: var(--glass-edge-hi), var(--shadow-2);
+  cursor: auto;
+}
+
+.lede {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--fg);
+}
+
+.disciplines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.disciplines li {
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--fg);
+  background: rgba(17, 21, 34, 0.32);
+  box-shadow: inset 0 0 0 1px var(--line-dark-2);
+}
+
+.actions {
+  display: flex;
+  gap: var(--s-3);
+}
+
+.actions > :first-child,
+.actions > :first-child > span {
+  flex: 1;
+  justify-content: center;
+}
+
+.note {
+  max-width: 464px;
+  padding: var(--s-5);
+  border-radius: var(--r-lg);
+  background: var(--glass-2);
+  box-shadow: var(--glass-edge-hi), var(--shadow-paper-1);
+}
+
+.noteText {
+  color: var(--fg-2);
+}
+
+/* ---------------------------------------------------------------- phones */
+.dock,
+.below {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .sheets,
+  .note {
+    max-width: 400px;
+  }
+}
+
+/* no clear ground beside the board here: the ways in dock at the foot of the
+   first screen, over both sides, and the introduction moves under it */
+@media (max-width: 899px) {
+  .words .sheets,
+  .note {
+    display: none;
+  }
+
+  .dock {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-2);
+    position: absolute;
+    z-index: 4;
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: max(16px, env(safe-area-inset-bottom));
+    max-width: 416px;
+    margin: 0 auto;
+    padding: var(--s-2);
+    border-radius: var(--r-pill);
+    color: var(--ice);
+    background: linear-gradient(180deg, rgba(48, 61, 89, 0.78), rgba(30, 38, 59, 0.84));
+    box-shadow: var(--glass-edge-hi), var(--shadow-2);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+    transition:
+      opacity 700ms var(--ease-out) 700ms,
+      transform 900ms var(--ease-out) 700ms;
+  }
+
+  .dock[data-in] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .dock > *,
+  .dock > * > span {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .below {
+    display: grid;
+    gap: var(--s-5);
+    padding: var(--s-7) var(--gutter) 0;
+  }
+
+  .title {
+    font-size: 56px; /* clear of the divider, which rests at 68% */
+  }
+
+  @supports (width: round(nearest, 9px, 8px)) {
+    .title {
+      font-size: clamp(56px, round(down, 8vw, 8px), 80px);
+    }
+  }
+
+  .below .lede {
+    font-size: var(--fs-lead);
+    line-height: var(--lh-lead);
+  }
+}
+
+@media (max-width: 767px) {
+  .frame {
+    min-height: 600px;
+  }
+
+  .title {
+    font-size: clamp(40px, min(7.2svh, 13.4vw), 56px);
+  }
+
+  .groundBefore {
+    background-size: 32px 32px;
+  }
+
+  /* one still source is enough on a small screen */
+  .groundAfter::before {
+    left: 60%;
+    top: 66%;
+    width: 96vmax;
+    height: 96vmax;
+    margin: -48vmax 0 0 -48vmax;
+    animation: none;
+  }
+
+  .groundAfter::after {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  @supports (width: round(nearest, 9px, 8px)) {
+    .title {
+      font-size: clamp(40px, round(down, min(7.2svh, 13.4vw), 8px), 56px);
+    }
+  }
+}
+
+/* short laptops: the panel keeps its words and its buttons */
+@media (max-height: 760px) and (min-width: 900px) {
+  .frame {
+    min-height: 600px;
+  }
+
+  .words {
+    padding-bottom: var(--s-5);
+  }
+
+  .panel {
+    gap: var(--s-4);
+  }
+
+  .disciplines {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .groundAfter::before,
+  .groundAfter::after {
+    animation: none;
+  }
+
+  .dock {
+    transform: none;
+    transition: opacity 300ms ease;
+  }
+}

@@ -1,0 +1,33 @@
+.clients {
+  padding: var(--section-home) 0;
+  display: grid;
+  gap: var(--s-7);
+  border-top: 1px solid var(--line);
+}
+
+.title {
+  padding: 0 var(--gutter);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  font-weight: 400;
+  color: var(--fg-2);
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--f-2);
+  padding-right: var(--f-2);
+  font-size: var(--fs-d3);
+  font-weight: 500;
+  line-height: var(--lh-display);
+  letter-spacing: var(--tr-display);
+  white-space: nowrap;
+}
+
+.sep {
+  width: 0.32em;
+  height: 0.32em;
+  color: var(--steel);
+  flex: none;
+}

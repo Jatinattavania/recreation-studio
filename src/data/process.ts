@@ -1,10 +1,14 @@
+/* Icon and accent names from the v3 site; kept as data, not rendered. */
+type IconName = string;
+type AccentName = string;
+
 export type ProcessStep = {
   num: string;
-  icon: string;
+  icon: IconName;
+  accent: AccentName;
   name: string;
   desc: string;
-  color: string;
-  /** How long this stage usually runs — shown on the step's rail. */
+  /** How long this stage usually runs. */
   duration: string;
   /** What you actually receive at the end of it. */
   deliverables: string[];
@@ -13,37 +17,37 @@ export type ProcessStep = {
 export const processSteps: ProcessStep[] = [
   {
     num: '01',
-    icon: '🔍',
+    icon: 'discover',
+    accent: 'blue',
     name: 'Discover',
-    desc: 'We study your business, competitors, audience, and goals before touching a design tool. Research is the foundation of everything we create.',
-    color: 'var(--orange)',
+    desc: 'Research into the business, competitors and audience — the foundation for every decision that follows.',
     duration: 'Week 1',
     deliverables: ['Brand audit', 'Competitor map', 'Audience profiles', 'Project brief'],
   },
   {
     num: '02',
-    icon: '🗺️',
+    icon: 'strategize',
+    accent: 'purple',
     name: 'Strategize',
-    desc: 'We define the creative direction, messaging architecture, and visual strategy — turning insights into a clear plan for execution.',
-    color: 'var(--pink)',
+    desc: 'Research becomes direction: messaging, visual strategy and a plan, agreed before design begins.',
     duration: 'Week 2',
     deliverables: ['Creative direction', 'Messaging framework', 'Moodboards', 'Sitemap'],
   },
   {
     num: '03',
-    icon: '✏️',
+    icon: 'create',
+    accent: 'pink',
     name: 'Create',
-    desc: 'This is where ideas become visuals. We design, build, and refine with obsessive attention to detail across every deliverable.',
-    color: 'var(--purple)',
+    desc: 'Design and development, refined across structured review rounds — the longest stage, and the one that matters most.',
     duration: 'Weeks 3–6',
     deliverables: ['Design system', 'Full designs', 'Build & animation', 'Review rounds'],
   },
   {
     num: '04',
-    icon: '🚀',
+    icon: 'launch',
+    accent: 'orange',
     name: 'Launch & Grow',
-    desc: 'We hand over production-ready files, guide your team through the launch, and stay available for refinements as your brand evolves.',
-    color: 'var(--blue)',
+    desc: 'Handover, launch support, and continued availability as the brand evolves.',
     duration: 'Week 7 →',
     deliverables: ['Source files', 'Brand guidelines', 'Team handover', 'Ongoing support'],
   },

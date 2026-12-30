@@ -1,0 +1,66 @@
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.canvas,
+.canvas > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+.fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ice);
+}
+
+.fallbackMark {
+  width: auto;
+  height: min(56%, 360px);
+  filter: drop-shadow(0 30px 60px rgba(8, 11, 20, 0.6));
+}
+
+/* a split stage carries a headline on the left, so its logo stands on the divider */
+.fallback[data-split],
+.fallback[data-split] .fallbackPaper {
+  place-items: center;
+  padding: 12% 0 0 33%;
+}
+
+.fallback[data-split] .fallbackMark {
+  height: min(52%, 416px);
+}
+
+/* the same logo in black on the stage's paper, right of the divider (--split) */
+.fallbackPaper {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--night);
+  background: var(--stage-paper, var(--frost));
+  clip-path: inset(0 0 0 var(--split, 50%));
+}
+
+.fallbackPaper .fallbackMark {
+  filter: none;
+}
+
+@media (max-width: 899px) {
+  .fallback[data-split],
+  .fallback[data-split] .fallbackPaper {
+    place-items: end center;
+    padding: 0 0 14% 16%;
+  }
+
+  .fallback[data-split] .fallbackMark {
+    height: min(36%, 336px);
+  }
+}

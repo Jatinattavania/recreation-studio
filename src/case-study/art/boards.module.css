@@ -1,0 +1,465 @@
+/*
+ * The v5 case studies' roadmap, sitemap, journey and wireframe boards. Every colour is
+ * mixed from the client's palette, which `boards.tsx` sets as variables. The
+ * client's accent marks one thing on all of them: where a visit ends.
+ */
+
+.board {
+  --edge: color-mix(in srgb, var(--c-ink) 22%, transparent);
+  --goal: color-mix(in srgb, var(--c-accent) 20%, var(--c-paper));
+  --goal-edge: color-mix(in srgb, var(--c-accent) 62%, var(--c-paper));
+  --box: 42px;
+  display: grid;
+  gap: 28px;
+  font-family: var(--c-ui);
+  color: var(--c-ink);
+}
+
+/* a named box: a group, a stage */
+.name {
+  display: flex;
+  align-items: center;
+  min-height: var(--box);
+  padding: 9px 16px;
+  border-radius: 10px;
+  background: var(--c-ground);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.items {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.items li {
+  display: flex;
+  align-items: center;
+  min-height: var(--box);
+  padding: 8px 14px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: var(--c-paper);
+  font-size: 13px;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+[data-goal] .name {
+  background: var(--c-accent);
+}
+
+[data-goal] .items li {
+  border-color: var(--goal-edge);
+  background: var(--goal);
+}
+
+.note {
+  max-width: 62ch;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--c-body);
+}
+
+/* ------------------------------------------------------------------ sitemap */
+.root {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 10px 22px;
+  border-radius: 12px;
+  background: var(--c-ink);
+  color: var(--c-paper);
+  font-family: var(--c-display);
+  font-size: 17px;
+  line-height: 1.2;
+}
+
+.branch {
+  --top: 8px;
+  --spine: 25px;
+  --tick: 25px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 216px minmax(0, 1fr);
+  column-gap: 28px;
+  align-items: start;
+  padding: var(--top) 0 8px calc(var(--spine) + var(--tick));
+}
+
+.branch:first-child {
+  --top: 24px;
+}
+
+/* the spine down from the home page, and the tick across to each group */
+.branch::before,
+.branch::after,
+.branch .items::before {
+  content: '';
+  position: absolute;
+  border: 0 solid var(--edge);
+}
+
+.branch::before {
+  top: 0;
+  bottom: 0;
+  left: var(--spine);
+  border-left-width: 1px;
+}
+
+.branch:last-child::before {
+  bottom: auto;
+  height: calc(var(--top) + var(--box) / 2);
+}
+
+.branch::after {
+  top: calc(var(--top) + var(--box) / 2);
+  left: var(--spine);
+  width: var(--tick);
+  border-top-width: 1px;
+}
+
+/* and from the group to its pages */
+.branch .items::before {
+  top: calc(var(--box) / 2);
+  right: 100%;
+  width: 28px;
+  border-top-width: 1px;
+}
+
+.branch[data-goal]::after,
+.branch[data-goal] .items::before {
+  border-top-style: dashed;
+}
+
+/* ------------------------------------------------------------------ journey */
+.stages {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: 28px;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.stage .items {
+  flex-direction: column;
+  flex-wrap: nowrap;
+}
+
+.stage .items li {
+  padding-inline: 12px;
+}
+
+.next {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: var(--box);
+  color: var(--c-body);
+}
+
+/* ------------------------------------------------------------------ roadmap */
+.road {
+  --phases: calc(var(--done) + 1);
+  --dot: 15px;
+  display: grid;
+  grid-template-columns: repeat(var(--phases), minmax(0, 1fr));
+  row-gap: 22px;
+}
+
+/* the two brackets: how long the work ran, and what comes after it */
+.span {
+  grid-column: span var(--done);
+  margin-right: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--c-ink);
+  font-family: var(--c-display);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.span[data-planned] {
+  grid-column: span 1;
+  margin-right: 0;
+  border-bottom-style: dashed;
+  border-color: var(--edge);
+  color: var(--c-body);
+}
+
+.phases {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  grid-template-rows: auto 1fr auto;
+}
+
+.phase {
+  position: relative;
+  display: grid;
+  grid-row: 1 / -1;
+  grid-template-rows: subgrid;
+  row-gap: 12px;
+  padding: calc(var(--dot) + 16px) 20px 0 0;
+}
+
+.phase::before,
+.phase::after {
+  content: '';
+  position: absolute;
+}
+
+/* the line, then the stop on it */
+.phase::before {
+  top: calc(var(--dot) / 2 - 1px);
+  left: 0;
+  right: 0;
+  border-top: 2px solid var(--c-ink);
+}
+
+.phase[data-last]::before,
+.phase[data-planned]::before {
+  border-top: 2px dashed var(--edge);
+}
+
+.phase[data-planned]::before {
+  right: 24px;
+}
+
+.phase::after {
+  top: 0;
+  left: 0;
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: var(--c-ink);
+}
+
+.phase[data-last]::after {
+  background: var(--c-accent);
+  box-shadow: 0 0 0 2px var(--c-ink);
+}
+
+.phase[data-planned]::after {
+  border: 2px solid var(--edge);
+  background: var(--c-paper);
+}
+
+.phaseName {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.did {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--c-body);
+}
+
+.out {
+  align-self: stretch;
+  margin-top: 6px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: var(--c-ground);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.host {
+  display: inline-block;
+}
+
+.phase[data-last] .out {
+  background: var(--goal);
+}
+
+.phase[data-planned] .out {
+  border: 1px dashed var(--edge);
+  background: none;
+  font-weight: 500;
+  color: var(--c-body);
+}
+
+/* --------------------------------------------------------------- wireframes */
+.wires {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 36px 28px;
+}
+
+.wire {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+
+.wire svg {
+  display: block;
+  width: 100%;
+}
+
+.wire[data-kind='phone'] svg {
+  max-width: 148px;
+}
+
+.wire figcaption {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--c-body);
+}
+
+/* -------------------------------------------------------------- breakpoints */
+@media (max-width: 1024px) {
+  .branch {
+    grid-template-columns: 184px minmax(0, 1fr);
+  }
+
+  /* five narrow columns become five rows, read downwards */
+  .stages {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 34px;
+  }
+
+  .stage {
+    grid-template-columns: 160px minmax(0, 1fr);
+    column-gap: 20px;
+    align-items: start;
+  }
+
+  .stage .items {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .next {
+    top: 100%;
+    left: 66px;
+    height: 34px;
+    rotate: 90deg;
+  }
+
+  /* the line turns and runs down the page */
+  .road {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 24px;
+  }
+
+  .span,
+  .span[data-planned] {
+    grid-column: 1;
+    margin-right: 0;
+  }
+
+  .span[data-planned] {
+    display: none;
+  }
+
+  .phases {
+    grid-template-rows: none;
+  }
+
+  .phase {
+    grid-row: auto;
+    grid-template-columns: 160px minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: none;
+    column-gap: 20px;
+    align-items: start;
+    padding: 0 0 30px 34px;
+  }
+
+  .phase::before,
+  .phase[data-last]::before,
+  .phase[data-planned]::before {
+    top: 4px;
+    right: auto;
+    bottom: -4px;
+    left: calc(var(--dot) / 2 - 1px);
+    border-top: 0;
+    border-left: 2px solid var(--c-ink);
+  }
+
+  .phase[data-last]::before {
+    border-left: 2px dashed var(--edge);
+  }
+
+  .phase[data-planned] {
+    padding-bottom: 0;
+  }
+
+  .phase[data-planned]::before {
+    display: none;
+  }
+
+  .phase::after {
+    top: 3px;
+  }
+
+  .out {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .board {
+    gap: 24px;
+  }
+
+  .branch {
+    --spine: 14px;
+    --tick: 18px;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 8px;
+    padding-bottom: 12px;
+  }
+
+  .branch .name,
+  .stage .name {
+    justify-self: start;
+  }
+
+  .branch .items::before {
+    display: none;
+  }
+
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .next {
+    left: 8px;
+  }
+
+  .phase {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 10px;
+  }
+
+  .out {
+    justify-self: start;
+  }
+
+  .wires {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+  }
+}

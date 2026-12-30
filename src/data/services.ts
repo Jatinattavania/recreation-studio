@@ -1,105 +1,75 @@
-/**
- * The shape of the thing we actually hand over. Same idea as the works grid's
- * `ratio` — a poster is not a widescreen frame — and the same set the hero's
- * artboards already draw, so the studio speaks one language about format.
- */
-export type Deliverable = 'poster' | 'browser' | 'phone' | 'film' | 'reel';
+/* Icon and accent names from the v3 site; kept as data, not rendered. */
+type IconName = string;
+type AccentName = string;
+
+/** Keys match the studio stations in `three/layout.ts`, in the same order. */
+export type ServiceKey = 'brand' | 'web' | 'uiux' | 'motion' | 'print' | 'social';
 
 export type Service = {
-  icon: string;
-  /** What the stage shows while this service is up. */
-  format: Deliverable;
+  key: ServiceKey;
+  icon: IconName;
+  /** The light the service's station takes on the 3D stage, and its marker colour. */
+  accent: AccentName;
+  name: string;
   /** The claim, in one line, for display type. */
   line: string;
-  /** Accent token for the index, rules and hover border. */
-  accent: string;
-  /** The same hue at glow strength, for the pointer-tracked light. */
-  glow: string;
-  /** …and at wash strength, for the icon tile. */
-  tint: string;
-  name: string;
   desc: string;
   tags: string[];
-  /**
-   * Columns out of 12. The grid is deliberately uneven — six equal boxes is
-   * exactly what this section used to look like. Rows must still total 12:
-   * today 7+5, 5+7, 6+6. Adding a service means re-balancing a row, not
-   * appending to a rigid 3-up.
-   */
-  span: 5 | 6 | 7;
 };
 
 export const services: Service[] = [
   {
-    icon: '🎨',
-    format: 'poster',
-    line: 'A mark they can’t mistake for anyone else.',
-    accent: 'var(--orange)',
-    glow: 'rgba(246,138,30,0.20)',
-    tint: 'rgba(246,138,30,0.10)',
+    key: 'brand',
+    icon: 'brand',
+    accent: 'orange',
     name: 'Brand Identity',
-    desc: 'Logo systems, visual identity, brand guidelines, and messaging architecture — everything a brand needs to be unmistakable.',
+    line: "The visual foundation of how you're recognised.",
+    desc: 'Logo, typography, colour and brand guidelines — designed as a single system, applied consistently across every surface.',
     tags: ['Logo Design', 'Brand Guide', 'Typography', 'Color Systems'],
-    span: 7,
   },
   {
-    icon: '🖥️',
-    format: 'browser',
-    line: 'Built from scratch. Loads fast. Looks like nobody else.',
-    accent: 'var(--pink)',
-    glow: 'rgba(255,38,184,0.20)',
-    tint: 'rgba(255,38,184,0.10)',
+    key: 'web',
+    icon: 'web',
+    accent: 'blue',
     name: 'Web Design & Dev',
-    desc: 'Custom websites built from scratch with Next.js, React, and modern animation — fast, accessible, and visually exceptional.',
+    line: 'Websites built, not assembled.',
+    desc: 'Custom design and development in Next.js and React, with animation considered from the first sketch, not added at the end.',
     tags: ['Next.js', 'React', 'Three.js', 'GSAP'],
-    span: 5,
   },
   {
-    icon: '📱',
-    format: 'phone',
-    line: 'Interfaces designed around what people actually do.',
-    accent: 'var(--purple)',
-    glow: 'rgba(122,60,255,0.20)',
-    tint: 'rgba(122,60,255,0.10)',
+    key: 'uiux',
+    icon: 'uiux',
+    accent: 'purple',
     name: 'UI/UX Design',
-    desc: 'Product interfaces designed around real user behavior — wireframes, prototypes, and design systems that work beautifully.',
+    line: 'Interfaces shaped by how people actually work.',
+    desc: 'Research, wireframes and prototypes inform every interface decision — designed for use, not just for the portfolio shot.',
     tags: ['Figma', 'Prototyping', 'Design Systems'],
-    span: 5,
   },
   {
-    icon: '🎬',
-    format: 'film',
-    line: 'Say it in six seconds. Be remembered for six years.',
-    accent: 'var(--blue)',
-    glow: 'rgba(46,123,255,0.20)',
-    tint: 'rgba(46,123,255,0.10)',
+    key: 'motion',
+    icon: 'motion',
+    accent: 'pink',
     name: 'Motion & Video',
-    desc: 'Brand films, animated logos, explainers, and social reels that communicate your message in seconds and stay memorable for years.',
+    line: 'Motion with a point to make.',
+    desc: 'Animated identities, brand films and social content, edited with intent — built to communicate quickly and clearly.',
     tags: ['After Effects', 'Premiere Pro', 'Motion Graphics'],
-    span: 7,
   },
   {
-    icon: '📦',
-    format: 'poster',
-    line: 'The one touchpoint they hold in their hands.',
-    accent: 'var(--yellow)',
-    glow: 'rgba(255,193,7,0.18)',
-    tint: 'rgba(255,193,7,0.10)',
+    key: 'print',
+    icon: 'print',
+    accent: 'yellow',
     name: 'Packaging & Print',
-    desc: 'Physical brand touchpoints — packaging, stationery, signage, and collateral — designed to create impact at first sight.',
+    line: 'Where the brand becomes physical.',
+    desc: 'Packaging, stationery, signage and print — designed for weight, texture and finish, not just colour on a screen.',
     tags: ['Packaging', 'Stationery', 'Signage'],
-    span: 6,
   },
   {
-    icon: '📣',
-    format: 'reel',
-    line: 'Made to be stopped on, not scrolled past.',
-    accent: 'var(--pink)',
-    glow: 'rgba(255,38,184,0.18)',
-    tint: 'rgba(255,38,184,0.09)',
+    key: 'social',
+    icon: 'social',
+    accent: 'pink',
     name: 'Social Media Creative',
-    desc: 'Platform-specific creative strategy, post design, reels, and campaigns that grow audiences and convert followers into customers.',
+    line: 'Content built for the feed it lives in.',
+    desc: 'Platform-specific strategy and design — post systems, reels and campaigns shaped around how each platform actually performs.',
     tags: ['Instagram', 'LinkedIn', 'Campaigns'],
-    span: 6,
   },
 ];

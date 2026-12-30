@@ -1,0 +1,56 @@
+.statement {
+  padding: var(--section-home) var(--gutter);
+  display: grid;
+  gap: var(--s-8);
+}
+
+.text {
+  max-width: 24ch;
+  font-size: var(--fs-d2);
+  font-weight: 500;
+  line-height: var(--lh-display);
+  letter-spacing: -0.04em;
+  text-wrap: pretty;
+}
+
+/* `pretty` + a wide measure keeps lines long; the ch measure keeps them few */
+@media (min-width: 900px) {
+  .text {
+    max-width: 22ch;
+  }
+}
+
+.text [data-w] {
+  color: var(--fg);
+  opacity: 0.2;
+  transition: opacity 420ms var(--ease-out);
+}
+
+.text [data-w][data-on] {
+  opacity: 1;
+}
+
+.key {
+  font-style: normal;
+}
+
+.text .key[data-on] {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--lit);
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.1em;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-5);
+  align-items: center;
+}
+
+@media print {
+  .text [data-w] {
+    opacity: 1;
+  }
+}

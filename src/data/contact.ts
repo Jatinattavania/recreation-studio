@@ -35,3 +35,37 @@ export const FORM_ENDPOINT = 'https://formsubmit.co/ajax/b0100c37aaba31ba8db7f96
  * scrapers would otherwise find it. Regenerate it from FormSubmit if it ever
  * needs rotating; nothing else in the code depends on its value.
  */
+
+/**
+ * The studio's Google Calendar booking page.
+ *
+ * **This has to be created once, by hand, and pasted in below.** Nothing in the
+ * code can generate it: a booking page has to read a real calendar's free/busy
+ * data, and this site is static — there is no server here to hold Google
+ * credentials, and putting them in the bundle would publish them.
+ *
+ * To make one:
+ *
+ * 1. Open Google Calendar → **Create** → **Appointment schedule**.
+ * 2. Set the slot length (30 minutes suits a first call), the hours you're
+ *    willing to take calls, and how much notice you need.
+ * 3. Under "Booked appointment settings", add Google Meet so every booking
+ *    carries a video link, and turn on email confirmations.
+ * 4. Save, then **Share** → copy the public booking link. It looks like
+ *    `https://calendar.app.google/XXXXXXXXXXXX`.
+ * 5. Paste it below.
+ *
+ * Google emails the studio whenever somebody books, and the booking lands
+ * straight in the calendar. That mail carries the *appointment*; the brief mail
+ * from the form carries the *project*. The form marks "Wants a call: Yes" so
+ * the two can be matched on the name and address they share.
+ *
+ * Leave it empty and every part of the booking flow simply doesn't render —
+ * the form still works exactly as it does now.
+ *
+ * Calendly and Cal.com links work here unchanged if you'd rather use those.
+ */
+export const BOOKING_URL = '';
+
+/** How long a first call runs, shown wherever the booking is offered. */
+export const BOOKING_LENGTH = '30 minutes';

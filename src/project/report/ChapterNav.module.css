@@ -1,0 +1,190 @@
+/* wide screens read the contents rail beside the chapters instead */
+.wrap {
+  position: fixed;
+  left: 50%;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  z-index: 60;
+  display: none;
+  justify-items: center;
+  gap: var(--s-2);
+  transform: translate(-50%, calc(100% + 32px));
+  transition: transform 600ms var(--ease-out);
+  pointer-events: none;
+}
+
+/* the theme attribute paints a ground in base.css, which loads after this file:
+   match it with the attribute too, or black corners show behind the pill */
+.wrap[data-theme] {
+  background: none;
+}
+
+.wrap[data-shown] {
+  transform: translate(-50%, 0);
+}
+
+.wrap[data-shown] > * {
+  pointer-events: auto;
+}
+
+.pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-width: 280px;
+  max-width: min(92vw, 440px);
+  height: 56px;
+  padding: 0 8px 0 24px;
+  border-radius: var(--r-pill);
+  background: var(--deep);
+  color: var(--ice);
+  box-shadow:
+    inset 0 0 0 1px rgba(220, 227, 239, 0.1),
+    0 18px 48px rgba(8, 11, 20, 0.35);
+  overflow: hidden;
+  transition: transform var(--d-press) var(--ease-out);
+}
+
+.pill:active {
+  transform: scale(0.97);
+}
+
+.count {
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.count span {
+  color: var(--t-dark-3);
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--slate);
+}
+
+.track {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 0;
+  height: 2px;
+  background: rgba(220, 227, 239, 0.08);
+}
+
+.bar {
+  position: absolute;
+  inset: 0;
+  background: var(--lit);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+.panel {
+  width: min(92vw, 440px);
+  max-height: min(60svh, 520px);
+  overflow-y: auto;
+  padding: var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--deep);
+  color: var(--ice);
+  box-shadow:
+    inset 0 0 0 1px rgba(220, 227, 239, 0.1),
+    0 24px 64px rgba(8, 11, 20, 0.45);
+  transform-origin: 50% 100%;
+  animation: panelIn 260ms var(--ease-out);
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.panelTitle {
+  padding: var(--s-1) var(--s-2) var(--s-3);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--t-dark-3);
+}
+
+.panel button {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-3);
+  width: 100%;
+  min-height: 48px;
+  padding: 8px var(--s-2);
+  border-radius: var(--r-xs);
+  text-align: left;
+  font-size: var(--fs-body);
+  color: var(--t-dark-2);
+  transition:
+    background-color var(--d-1) ease,
+    color var(--d-1) ease;
+}
+
+.panel button span {
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--t-dark-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.panel button[aria-current='true'] {
+  color: var(--ice);
+}
+
+.panel button[aria-current='true'] span {
+  color: var(--lit);
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .panel button:hover {
+    background: var(--deep);
+    color: var(--ice);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrap {
+    transition: none;
+  }
+
+  .panel {
+    animation: none;
+  }
+}
+
+@media print {
+  .wrap {
+    display: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .wrap {
+    display: grid;
+  }
+}

@@ -1,0 +1,19 @@
+.wire {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font);
+}
+
+/* lines keep their weight however small the window gets */
+.wire :is(rect, path, circle)[stroke] {
+  stroke-width: 1.25px;
+  vector-effect: non-scaling-stroke;
+}
+
+/* the labels would be too small to read on a phone */
+@media (max-width: 767px) {
+  .note {
+    display: none;
+  }
+}

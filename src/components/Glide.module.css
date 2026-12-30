@@ -1,0 +1,105 @@
+/*
+ * The gliding pill. Both edges are registered lengths, so each one can take
+ * its own time: the edge in front moves first and the other catches up.
+ */
+@property --gl {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --gr {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+.row {
+  --glide-gap: 2px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--glide-gap);
+  width: max-content;
+}
+
+.item {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: var(--glide-ink, var(--fg-2));
+  transition:
+    color 200ms ease,
+    transform var(--d-press) var(--ease-out);
+}
+
+.item:active {
+  transform: scale(0.97);
+}
+
+.item:focus-visible {
+  outline-offset: -2px;
+  border-radius: var(--r-pill);
+}
+
+/* the second copy of the row, clipped to one item */
+.pill {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--glide-gap);
+  background: var(--glide-pill, var(--invert-bg));
+  clip-path: inset(0 var(--gr) 0 var(--gl) round 999px);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    --gl 420ms var(--ease-out),
+    --gr 420ms var(--ease-out),
+    opacity 180ms ease,
+    background-color 400ms ease;
+}
+
+.pill[data-dir='right'] {
+  transition-duration: 620ms, 360ms, 180ms, 400ms;
+}
+
+.pill[data-dir='left'] {
+  transition-duration: 360ms, 620ms, 180ms, 400ms;
+}
+
+.pill[data-dir='none'] {
+  transition-duration: 0ms, 0ms, 180ms, 400ms;
+}
+
+.pill .item {
+  color: var(--glide-pill-ink, var(--invert-fg));
+  transition: color 400ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .item:hover {
+    color: var(--glide-ink-hover, var(--fg));
+  }
+
+  .pill .item:hover {
+    color: var(--glide-pill-ink, var(--invert-fg));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill,
+  .pill[data-dir] {
+    transition: opacity 180ms ease;
+  }
+}

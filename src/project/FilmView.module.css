@@ -1,0 +1,116 @@
+.doc {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(-1 * var(--r-xl));
+  border-radius: var(--r-xl) var(--r-xl) 0 0;
+  padding-bottom: var(--section);
+}
+
+.theatre {
+  display: grid;
+  place-items: center;
+  padding: var(--f-5) var(--gutter) 0;
+}
+
+/* ------------------------------------------------------------------ details */
+.details {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--s-6) var(--s-8);
+  align-items: end;
+  padding: var(--f-6) var(--gutter) 0;
+}
+
+.statement {
+  font-size: var(--fs-d3);
+  font-weight: 500;
+  line-height: var(--lh-display);
+  letter-spacing: -0.04em;
+  max-width: 18ch;
+  text-wrap: balance;
+}
+
+.brief {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-5);
+}
+
+.brief > div {
+  display: grid;
+  gap: 8px;
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--line-2);
+}
+
+.brief dt {
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--fg-3);
+}
+
+.brief dd {
+  font-weight: 500;
+}
+
+.source {
+  grid-column: 2;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ------------------------------------------------------------------ more */
+.more {
+  display: grid;
+  gap: var(--f-3);
+  padding: var(--section) var(--gutter) 0;
+}
+
+.moreTitle {
+  font-size: var(--fs-d3);
+  font-weight: 500;
+  line-height: var(--lh-display);
+  letter-spacing: -0.04em;
+}
+
+.moreGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--f-1);
+}
+
+@media (max-width: 899px) {
+  .details {
+    grid-template-columns: 1fr;
+  }
+
+  .source {
+    grid-column: 1;
+  }
+
+  .moreGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .moreGrid > :last-child {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .moreGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .moreGrid > :last-child {
+    display: block;
+  }
+}
+

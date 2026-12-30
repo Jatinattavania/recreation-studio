@@ -1,0 +1,43 @@
+.split {
+  --i: 0;
+}
+
+.w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* room for ascenders and descenders inside the mask */
+  padding: 0.08em 0.02em 0.12em;
+  margin: -0.08em -0.02em -0.12em;
+}
+
+.wi {
+  display: inline-block;
+  transform: translate3d(0, 112%, 0);
+  transition: transform 1100ms var(--ease-out);
+  transition-delay: calc(var(--d, 0ms) + var(--i) * 95ms);
+}
+
+.in .wi {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wi {
+    transform: none;
+    opacity: 0;
+    transition: opacity 500ms ease;
+    transition-delay: var(--d, 0ms);
+  }
+
+  .in .wi {
+    opacity: 1;
+  }
+}
+
+@media print {
+  .wi {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

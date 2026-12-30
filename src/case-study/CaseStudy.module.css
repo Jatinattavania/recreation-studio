@@ -13,6 +13,7 @@
  */
 .root {
   --ink: #1a1a1a;
+  --focus: var(--ink);
   --ink2: #505050;
   --ink3: #8a8a8a;
   --line: #ececec;
@@ -115,7 +116,7 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 20px;
-  font-size: 10.5px;
+  font-size: 10px;
   color: var(--ink3);
   flex: none;
 }
@@ -173,7 +174,7 @@
 }
 
 .titleSub {
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--ink3);
   max-width: 46ch;
 }
@@ -219,6 +220,13 @@
   overflow-y: auto;
   overflow-x: hidden;
   overscroll-behavior: contain;
+  /*
+   * Same reason as the shared overlay shell: `overflow` does not create a
+   * stacking context, so without this a sticky child carrying a z-index paints
+   * over the ✕ that sits beside the window. See the note in
+   * src/works/Overlay.module.css.
+   */
+  isolation: isolate;
   background: var(--shell);
   box-shadow: 0 40px 120px rgba(0, 0, 0, 0.55);
   animation: rise 0.32s cubic-bezier(0.2, 0.7, 0.3, 1);
@@ -304,7 +312,7 @@
 }
 
 .copy {
-  font-size: 11.5px;
+  font-size: 11px;
   line-height: 1.75;
   color: var(--ink2);
 }
@@ -323,7 +331,7 @@
 .list li {
   position: relative;
   padding-left: 14px;
-  font-size: 11.5px;
+  font-size: 11px;
   line-height: 1.65;
   color: var(--ink2);
 }
@@ -406,7 +414,7 @@
 }
 
 .metaV {
-  font-size: 10.5px;
+  font-size: 10px;
   color: var(--ink3);
 }
 
@@ -477,7 +485,7 @@
 .liveUrl {
   display: inline-block;
   margin-top: 8px;
-  font-size: 10.5px;
+  font-size: 10px;
   color: var(--accent-ink);
   text-decoration: none;
   border-bottom: 1px solid currentColor;
@@ -525,7 +533,8 @@
   inset: 0;
 }
 
-.quoteArt svg {
+.quoteArt svg,
+.quoteArt .shot {
   width: 100%;
   height: 100%;
   display: block;
@@ -548,7 +557,8 @@
   inset: 0;
 }
 
-.stageArt svg {
+.stageArt svg,
+.stageArt .shot {
   width: 100%;
   height: 100%;
   display: block;
@@ -693,7 +703,7 @@
 }
 
 .personaCellV {
-  font-size: 10.5px;
+  font-size: 10px;
   line-height: 1.5;
   color: var(--ink2);
 }
@@ -714,7 +724,8 @@
  * flex-sized parent, so the ceiling has to be in viewport units — the viewBox
  * then letterboxes inside it instead of forcing the slide to grow.
  */
-.art svg {
+.art svg,
+.art .shot {
   width: 100%;
   height: auto;
   max-width: 100%;
@@ -833,7 +844,7 @@
 
 .typeName {
   font-family: var(--font-head);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
 }
 
@@ -934,7 +945,7 @@
 .deliveryLabel {
   font-family: var(--font-head);
   font-weight: 600;
-  font-size: 12.5px;
+  font-size: 12px;
 }
 
 .deliverySub {
@@ -1009,7 +1020,7 @@
 /* The live site's CTAs are near-black, not brand pink — these match. */
 .linkPrimary,
 .linkGhost {
-  font-size: 11.5px;
+  font-size: 11px;
   padding: 12px 26px;
   border-radius: 999px;
   text-decoration: none;
@@ -1083,7 +1094,8 @@
   line-height: 0;
 }
 
-.browserBody svg {
+.browserBody svg,
+.browserBody img {
   width: 100%;
   height: auto;
   display: block;
@@ -1116,7 +1128,8 @@
   line-height: 0;
 }
 
-.phoneScreen svg {
+.phoneScreen svg,
+.phoneScreen img {
   width: 100%;
   height: auto;
   display: block;
@@ -1136,7 +1149,7 @@
 
 .phoneCaption {
   margin-top: 10px;
-  font-size: 9.5px;
+  font-size: 9px;
   color: var(--ink3);
   text-align: center;
 }
@@ -1199,7 +1212,7 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .overview,
   .panels,
   .stats {
@@ -1416,7 +1429,7 @@
 }
 
 .monoMark {
-  font-size: 9.5px;
+  font-size: 9px;
   letter-spacing: 0.34em;
   text-transform: uppercase;
   color: var(--ink3);
@@ -1454,7 +1467,7 @@
   gap: 20px;
   padding-top: 14px;
   border-top: 1px solid var(--line);
-  font-size: 9.5px;
+  font-size: 9px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink3);
@@ -1497,7 +1510,7 @@
   gap: 20px;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--line);
-  font-size: 9.5px;
+  font-size: 9px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--ink3);
@@ -1634,7 +1647,7 @@
   padding: 7px 9px;
   border-right: 1px solid var(--line);
   background: var(--paper2);
-  font-size: 8.5px;
+  font-size: 8px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--ink3);
@@ -1652,7 +1665,7 @@
 
 .specValSmall {
   padding: 7px 10px;
-  font-size: 10.5px;
+  font-size: 10px;
   line-height: 1.5;
   color: var(--ink2);
 }
@@ -1788,7 +1801,7 @@
   padding: 0;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 899px) {
   /* Both split layouts stack: a 232px sidebar beside a diagram is unreadable
      on a phone, so the title column becomes a header band. */
   .fmtDossier,
@@ -2445,7 +2458,7 @@
   gap: 34px;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 899px) {
   .fmtDossier .overview,
   .fmtDossier .overviewCol:last-child,
   .fmtDossier .bentoCard,
@@ -2791,4 +2804,170 @@
 .fmtEditorial:has(.audienceWrap) .edTitleCol,
 .fmtEditorial:has(.stage) .edTitleCol {
   background-color: var(--paper);
+}
+
+/* ---- real screenshots ---------------------------------------------------- */
+
+/*
+ * Captures of the live sites, mounted in the same frames the drawn screens
+ * used. `.shot` fills its frame the way an SVG did; the caps above apply to
+ * both, so a screenshot can't outgrow a slide any more than a diagram can.
+ */
+.shot {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/*
+ * A full-page capture is many screens tall. Shown whole it becomes an
+ * unreadable strip, so it is cropped to the top of the page — the frame then
+ * reads as a viewport onto the real site rather than a contact sheet of it.
+ */
+.shotCrop {
+  width: 100%;
+  height: clamp(280px, calc(var(--slide-h) - 300px), 560px);
+  object-fit: cover;
+  object-position: 50% 0;
+  display: block;
+}
+
+/* ---- dense screenshot compositions --------------------------------------- */
+
+/*
+ * Two captures, overlapped.
+ *
+ * A screenshot's height follows its width, so one 2:1 capture centred in a
+ * full-height slide fills about half of it — and on the `spec` sheet, whose
+ * ground is a printed grid, that emptiness is visible rather than merely quiet.
+ * Stacking a second capture below and to the right fills the frame with more of
+ * the real product instead of more white.
+ */
+.shotStack {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  /* room for the front capture to hang below the back one */
+  padding-bottom: 26%;
+}
+
+.shotStackBack {
+  width: 84%;
+}
+
+.shotStackFront {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 62%;
+  /* lifted off the sheet so the overlap reads as depth, not as a mistake */
+  box-shadow: 0 34px 70px rgba(11, 11, 12, 0.26);
+  border-radius: 10px;
+}
+
+/*
+ * Desktop and phones in one frame. The split is the honest picture of a site
+ * whose traffic is split, and it fills the slide's height the way a lone
+ * browser frame cannot.
+ */
+.deviceMix {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(16px, 2.4vw, 34px);
+  width: 100%;
+}
+
+.deviceMixMain {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+@media (max-width: 899px) {
+  .deviceMix {
+    flex-direction: column;
+    align-items: center;
+  }
+  .shotStack {
+    padding-bottom: 30%;
+  }
+}
+
+/* ---- the next study ------------------------------------------------------ */
+
+/*
+ * A final full-height frame carrying the study that follows, so the deck does
+ * not simply stop. It is a slide rather than a strip appended below the last
+ * one — in this format everything is a page, and one thing that isn't would
+ * read as a mistake.
+ */
+.nextSlide {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  min-height: var(--slide-h);
+  padding: clamp(32px, 6vw, 92px);
+  border-top: 1px solid var(--line);
+  background: var(--paper2, var(--cream));
+  text-decoration: none;
+  cursor: none;
+  transition: background 0.3s ease;
+}
+
+.nextSlide:hover {
+  background: var(--cream);
+}
+
+.nextKicker {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-ink, var(--accent));
+  margin-bottom: 20px;
+}
+
+.nextTitle {
+  display: block;
+  font-family: var(--font-head);
+  font-size: clamp(30px, 5vw, 62px);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+
+.nextSub {
+  display: block;
+  font-family: var(--font-body);
+  font-size: clamp(14px, 1.4vw, 16px);
+  line-height: 1.75;
+  color: var(--ink2);
+  max-width: 54ch;
+}
+
+.nextArrow {
+  display: block;
+  margin-top: 34px;
+  font-size: 30px;
+  color: var(--accent-ink, var(--accent));
+  transition: transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.nextSlide:hover .nextArrow {
+  transform: translateX(10px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .window {
+    animation: none;
+  }
+
+  .close:hover {
+    transform: none;
+  }
 }

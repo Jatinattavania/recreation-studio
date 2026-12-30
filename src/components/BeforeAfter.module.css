@@ -1,0 +1,176 @@
+/*
+ * Two designs in one frame. The grounds sit at the back, then anything drawn
+ * for both sides, then each side's words, then the divider. BeforeAfter.tsx
+ * writes the clip on each side and the divider's position as it moves.
+ */
+.frame {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.ground,
+.stage,
+.side {
+  position: absolute;
+  inset: 0;
+}
+
+/* a side only sets its text colours here: its ground is a layer of its own
+   (the attribute outranks base.css, which paints one for every theme) */
+.side[data-theme] {
+  background: none;
+}
+
+.handle {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 56px;
+  margin-left: -28px;
+  cursor: ew-resize;
+  /* a sideways drag is ours; an up or down swipe still scrolls the page */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.handle:focus-visible {
+  outline: none;
+}
+
+/* nothing to hold until the page is the visitor's */
+.handle[data-idle] {
+  visibility: hidden;
+}
+
+.line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ice);
+  /* a beam of light: it spills onto the finished side and sharpens on the paper */
+  box-shadow:
+    1px 0 0 rgba(83, 102, 132, 0.5),
+    -8px 0 24px rgba(var(--light-core), 0.55),
+    0 0 96px 16px rgba(var(--light), 0.28);
+}
+
+.grip {
+  position: absolute;
+  top: var(--grip, 50%);
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border-radius: 50%;
+  /* the middle of the palette, so it stands out from night and ice alike */
+  background: linear-gradient(180deg, color-mix(in srgb, var(--mist) 36%, var(--steel)), var(--steel) 56%);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 0 0 4px rgba(220, 227, 239, 0.28),
+    0 8px 32px rgba(8, 11, 20, 0.4);
+  transform: translate3d(var(--keep, 0px), 0, 0);
+  transition: scale 260ms var(--ease-out);
+}
+
+.handle[data-drag] .grip {
+  scale: 0.92;
+}
+
+.handle:focus-visible .grip {
+  outline: 2px solid var(--ice);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px var(--night);
+}
+
+/* a word on each side of the grip, said in that side's own ink */
+.tag {
+  position: absolute;
+  top: var(--grip, 50%);
+  translate: 0 -50%;
+  padding: 8px 16px;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  line-height: var(--lh-small);
+  white-space: nowrap;
+  transition: opacity 200ms ease;
+}
+
+.tag[data-side='after'] {
+  right: calc(50% + 40px);
+}
+
+.tag[data-side='before'] {
+  left: calc(50% + 40px);
+}
+
+.tag[data-tone='dark'] {
+  background: linear-gradient(180deg, var(--slate), var(--deep));
+  color: var(--ice);
+  box-shadow:
+    inset 0 1px 0 rgba(220, 227, 239, 0.3),
+    0 2px 8px rgba(8, 11, 20, 0.4);
+}
+
+.tag[data-tone='light'] {
+  background: linear-gradient(180deg, #ffffff, var(--frost));
+  color: var(--night);
+  box-shadow: 0 2px 8px rgba(48, 61, 89, 0.24);
+}
+
+/* at either end one design fills the frame, and there is nothing to tell apart */
+.handle[data-near='left'] .tag,
+.handle[data-near='right'] .tag {
+  opacity: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .handle:hover:not([data-drag]) .grip {
+    scale: 1.06;
+  }
+}
+
+@media (max-width: 767px) {
+  .tag[data-side='after'] {
+    right: calc(50% + 32px);
+  }
+
+  .tag[data-side='before'] {
+    left: calc(50% + 32px);
+  }
+
+  .grip {
+    width: 48px;
+    height: 48px;
+    margin: -24px 0 0 -24px;
+  }
+
+  .tag {
+    font-size: var(--fs-small);
+    line-height: var(--lh-small);
+    padding: 8px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grip,
+  .tag {
+    transition: none;
+  }
+}
+
+@media print {
+  .handle {
+    display: none;
+  }
+}

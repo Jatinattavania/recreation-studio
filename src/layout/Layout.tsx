@@ -1,34 +1,76 @@
-import { Outlet } from 'react-router-dom';
-import { CustomCursor } from './CustomCursor';
-import { Nav } from './Nav';
-import { PageMeta } from './PageMeta';
-import { ScrollToTop } from './ScrollToTop';
+import { Suspense, useCallback, useEffect, useState } from 'react';
+import { Outlet, useLocation } from 'react-router-dom';
+import { markSceneReady } from '../lib/ready';
+import { REGROUND } from '../lib/events';
+import { refreshScroll, startSmoothScroll } from '../motion/scroll';
+import { Cursor } from './Cursor';
 import { Footer } from './Footer';
+import { Header } from './Header';
+import { Menu } from './Menu';
+import { PageError } from './PageError';
+import { PageMeta } from './PageMeta';
+import { Preloader } from './Preloader';
+import { useSetPageReady } from './transition';
 
-/**
- * There is deliberately no intro splash and no route-change animation.
- *
- * Both existed and both were removed: a splash only ever stands between the
- * visitor and a page that has already rendered, and a page-level transition
- * fights the section fades that are already running underneath it. What's left
- * is an ordinary site — it loads, and sections ease in as you reach them.
- *
- * `ScrollToTop` and `PageMeta` render nothing. `PageMeta` has to stay above
- * `<Outlet />` so its effect runs before an overlay's, letting a case study's
- * own title win while it's open — see the note in that file.
- */
-export function Layout() {
+/** Mounts with a page, once its code is here: the header reads the new ground
+    under it, and the scroll positions are measured against the real page. */
+function Arrived() {
+  useEffect(() => {
+    refreshScroll();
+    window.dispatchEvent(new Event(REGROUND));
+  }, []);
+  return null;
+}
+
+export function Layout({ intro }: { intro: boolean }) {
+  const [menu, setMenu] = useState<{ open: boolean; instant: boolean; tone: 'dark' | 'light' }>({
+    open: false,
+    instant: false,
+    tone: 'light',
+  });
+  const { pathname } = useLocation();
+  const setReady = useSetPageReady();
+
+  useEffect(() => {
+    startSmoothScroll();
+    if (pathname !== '/') markSceneReady();
+    // first mount only
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const closeMenu = useCallback(() => setMenu((m) => (m.open ? { ...m, open: false } : m)), []);
+
+  useEffect(closeMenu, [pathname, closeMenu]);
+
   return (
     <>
-      <ScrollToTop />
-      <PageMeta />
-
-      <CustomCursor />
-      <Nav />
-      <main>
-        <Outlet />
+      <a
+        className="skip-link"
+        href="#main"
+        onClick={(e) => {
+          e.preventDefault();
+          document.getElementById('main')?.focus();
+        }}
+      >
+        Skip to content
+      </a>
+      <Header
+        menuOpen={menu.open}
+        onMenu={(tone, instant) => setMenu((m) => (m.open ? { ...m, open: false, instant } : { open: true, instant, tone }))}
+      />
+      <Menu {...menu} onClose={closeMenu} />
+      <main id="main" tabIndex={-1}>
+        <PageError key={pathname}>
+          <Suspense fallback={<div className="page-wait" data-theme="dark" />}>
+            <Outlet />
+            <Arrived key={pathname} />
+          </Suspense>
+        </PageError>
       </main>
-      <Footer />
+      <Footer compact={pathname === '/contact'} />
+      <Cursor />
+      <Preloader show={intro} home={pathname === '/'} onLift={() => setReady(true)} />
+      <PageMeta />
     </>
   );
 }

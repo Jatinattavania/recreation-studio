@@ -21,15 +21,25 @@ type ProjectCard = {
   title: string;
   sub: string;
   bg: string;
-  thumb: ReactNode;
-  span: Span;
-  ratio: Ratio;
+  thumb?: ReactNode;
+  span?: Span;
+  ratio?: Ratio;
+  /** Solid client colour the cover sits on (case studies). */
+  ground?: string;
+  /** The picture on the project's card and at the top of its page. */
+  cover?: { src: string; w: number; h: number; alt: string };
+  /** The same site on a phone, set beside the cover on the card (case studies). */
+  phone?: { src: string; w: number; h: number; alt: string };
+  /** The poster shows characters the studio doesn't own: draw a title card instead. */
+  typographicPoster?: boolean;
 };
 
 /** A project whose card links to a full case-study document at /projects/:slug. */
 export type CaseStudyProject = ProjectCard & {
   kind: 'case-study';
   slug: string;
+  /** The other half of its before/after hero: what the site had to fix, in a few words. */
+  before: string;
 };
 
 /** One image in a gallery. `w`/`h` are the file's real pixel size — they set the
@@ -100,6 +110,13 @@ export type ReelProject = ProjectCard & {
   video: ReelSource;
   /** Path inside `public/`, no leading slash. */
   poster: string;
+  /**
+   * For a film cut vertical (9:16): its still cropped to the reel alone, with
+   * its size. Behance's stills of vertical films carry black bars on both
+   * sides; where this is set, cards and the page top stand the reel up in its
+   * own frame instead.
+   */
+  posterVertical?: { src: string; w: number; h: number };
   /** 3–6 s muted loop played on card hover. Optional but strongly recommended. */
   preview?: string;
   /** What you actually did — 'Editor', 'Colour', 'Sound'. */

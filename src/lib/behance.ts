@@ -15,7 +15,11 @@
  * once and stored on the project, next to the page URL that the link-out uses.
  */
 
-/** The bare Adobe player for a Behance-hosted video. */
-export function ccvPlayerUrl(player: string) {
-  return `https://www-ccv.adobe.io/v1/player/ccv/${player}/embed?api_key=behance1&bgcolor=%23000000&autoplay=1`;
+/**
+ * The bare Adobe player for a Behance-hosted video. With `start` it plays by
+ * itself as soon as it can; the player only understands the word "true" there
+ * (it ignores `autoplay=1` and waits for a second click).
+ */
+export function ccvPlayerUrl(player: string, start: boolean) {
+  return `https://www-ccv.adobe.io/v1/player/ccv/${player}/embed?api_key=behance1&bgcolor=%23000000${start ? '&autoplay=true' : ''}`;
 }

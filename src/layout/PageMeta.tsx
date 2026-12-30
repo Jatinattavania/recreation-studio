@@ -1,30 +1,32 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { notFoundMeta, pageMeta } from '../data/pageMeta';
-import { pageKey } from '../lib/pageKey';
+import { projects } from '../data/projects';
 
-/**
- * Sets the browser-tab title and meta description per route.
- *
- * Renders nothing. It's a plain effect rather than a library because the site
- * has six routes and no other need for a head manager.
- *
- * **Ordering matters with the overlays.** `useOverlay` captures whatever title
- * is current when a case study opens and restores it on close. This component
- * sits above `<Outlet />` in the tree, so on `/projects → /projects/:slug` its effect
- * runs first and the overlay's runs second — the overlay wins while it's open,
- * and restores to the correct page title afterwards. Move it below the Outlet
- * and a project window would show "Projects" in the tab instead of its own name.
- */
+const ORIGIN = 'https://jatinattavania.github.io/recreation-studio';
+
+/** Per-route title, description and canonical link; project pages use the project's own. */
 export function PageMeta() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const meta = pageMeta[pageKey(pathname)] ?? notFoundMeta;
+    const path = pathname.replace(/\/+$/, '') || '/';
+    let meta = pageMeta[path];
+    if (!meta && path.startsWith('/projects/')) {
+      const p = projects.find((q) => `/projects/${q.slug}` === path);
+      if (p) meta = { title: `${p.title} — ReCreation Studio`, description: p.sub };
+    }
+    meta = meta ?? notFoundMeta;
     document.title = meta.title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', meta.description);
 
-    const tag = document.querySelector('meta[name="description"]');
-    if (tag) tag.setAttribute('content', meta.description);
+    let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!link) {
+      link = document.createElement('link');
+      link.rel = 'canonical';
+      document.head.appendChild(link);
+    }
+    link.href = ORIGIN + (path === '/' ? '/' : path);
   }, [pathname]);
 
   return null;

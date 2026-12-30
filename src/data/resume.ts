@@ -1,3 +1,9 @@
+import { STUDIO_EMAIL } from './contact';
+
+/* The résumé's own address. The claude.ai preview build swaps in the studio
+   address here, at build time, so a personal address never ships inside it. */
+const EMAIL = import.meta.env.VITE_TARGET === 'artifact' ? STUDIO_EMAIL : 'jatinattavania@gmail.com';
+
 /**
  * The résumé, as data.
  *
@@ -35,11 +41,65 @@ export const resumeProfile = {
   title: 'UI/UX Designer & Project Lead',
   summary:
     'UI/UX designer with four years across product, web and brand. Leads the design side of client engagements from first brief through to launch — directing a small team, presenting to stakeholders and owning delivery timelines. Works fluently across research, interface design and the full Adobe suite.',
+  /* `label` is the address as the printed résumé sets it; `name` is the short
+     form the /resume page puts on a button. Email stays first — the page makes
+     it the primary action. */
   links: [
-    { label: 'jatinattavania@gmail.com', href: 'mailto:jatinattavania@gmail.com' },
-    { label: 'linkedin.com/in/jatinattavania', href: 'https://linkedin.com/in/jatinattavania' },
-    { label: 'behance.net/jatinattavania1', href: 'https://behance.net/jatinattavania1' },
+    { name: 'Email', label: EMAIL, href: `mailto:${EMAIL}` },
+    {
+      name: 'LinkedIn',
+      label: 'linkedin.com/in/jatinattavania',
+      href: 'https://linkedin.com/in/jatinattavania',
+    },
+    { name: 'Behance', label: 'behance.net/jatinattavania1', href: 'https://behance.net/jatinattavania1' },
   ],
+};
+
+/**
+ * The status on `/resume`. A claim about right now, so it's one switch: set
+ * `open` to false when booked up and the line disappears rather than saying
+ * something untrue.
+ */
+export const resumeAvailability = {
+  open: true,
+  label: 'Available for new projects',
+};
+
+/**
+ * The words around the résumé on `/resume`, which is set as an issue of a
+ * magazine — cover, editor's letter, a chapter per role, back cover. The
+ * claims themselves all come from the profile and roles below; these are the
+ * labels and the framing.
+ */
+export const resumePage = {
+  masthead: 'The Résumé Issue',
+  volume: 'Vol. 01 — 2026',
+  /* The clock shows the *reader's* time, wherever they open the page — the
+     footer already carries the studio's. */
+  clockLabel: 'Your time',
+  coverLines: {
+    years: 'years across product, web & brand',
+    now: 'Now',
+    clients: (countries: string) => `named clients in ${countries} countries`,
+  },
+  readCue: 'Read the issue',
+  letterLabel: "Editor's letter",
+  contentsLabel: 'In this issue',
+  caseStudyCta: 'Read the case study',
+  toolkitTitle: 'The',
+  toolkitAccent: 'toolkit',
+  educationLabel: 'Education',
+  backTitle: "Let's make the",
+  backAccent: 'next one',
+  backTitleEnd: 'together.',
+  emailCta: 'Email me',
+  contactCta: 'Start a project',
+  printLabel: 'Printable version',
+};
+
+/** The words around the résumé where other pages point to it (home, About). */
+export const resumeTeaser = {
+  lede: 'ReCreation Studio is led by Jatin Attavania, a UI/UX designer and project lead with four years across product, web and brand. The résumé sets out every role, client and tool, and links each client to its case study.',
 };
 
 /*

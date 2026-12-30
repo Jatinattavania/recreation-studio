@@ -1,52 +1,96 @@
-import type { CSSProperties, ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { useRef, type MouseEventHandler, type ReactNode } from 'react';
+import { TLink } from '../layout/transition';
+import { useMagnetic } from '../motion/hooks';
+import { Icon, type IconName } from './Icon';
 import styles from './Button.module.css';
 
-type CommonProps = {
-  variant?: 'primary' | 'outline';
-  children: ReactNode;
-  className?: string;
-  style?: CSSProperties;
-  'data-cursor'?: string;
-};
-
-type ButtonAsLink = CommonProps & { to: string; href?: never; onClick?: never };
-type ButtonAsAnchor = CommonProps & { href: string; to?: never; onClick?: never };
-type ButtonAsButton = CommonProps & {
-  to?: never;
-  href?: never;
-  onClick?: () => void;
+type Props = {
+  children: string;
+  variant?: 'primary' | 'secondary' | 'invert' | 'ghost';
+  size?: 'md' | 'lg';
+  icon?: IconName | null;
+  to?: string;
+  href?: string;
+  external?: boolean;
   type?: 'button' | 'submit';
   disabled?: boolean;
+  onClick?: MouseEventHandler<HTMLElement>;
+  onPointerEnter?: () => void;
+  className?: string;
+  magnetic?: boolean;
+  cursor?: string;
+  ariaLabel?: string;
+  after?: ReactNode;
 };
 
-type ButtonProps = ButtonAsLink | ButtonAsAnchor | ButtonAsButton;
+/**
+ * The pill button. Its label rolls to a second copy and its arrow slides
+ * through on hover; it presses to 0.97. One primary per view.
+ */
+export function Button({
+  children,
+  variant = 'primary',
+  size = 'md',
+  icon = 'arrow-right',
+  to,
+  href,
+  external,
+  type = 'button',
+  disabled,
+  onClick,
+  onPointerEnter,
+  className,
+  magnetic,
+  cursor,
+  ariaLabel,
+  after,
+}: Props) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useMagnetic(ref, magnetic ? 0.25 : 0);
 
-export function Button({ variant = 'primary', className, children, ...rest }: ButtonProps) {
-  const cls = `${styles[variant]} ${className ?? ''}`.trim();
+  const cls = [styles.button, styles[variant], styles[size], className].filter(Boolean).join(' ');
+  const inner = (
+    <span ref={ref} className={styles.inner}>
+      <span className={styles.label}>
+        <span className={styles.roll} data-text={children}>
+          {children}
+        </span>
+      </span>
+      {icon && (
+        <span className={styles.icon} aria-hidden="true">
+          <Icon name={icon} size={18} className={styles.iconA} />
+          <Icon name={icon} size={18} className={styles.iconB} />
+        </span>
+      )}
+      {after}
+    </span>
+  );
 
-  if ('to' in rest && rest.to) {
-    const { to, ...linkRest } = rest as ButtonAsLink;
+  const common = {
+    className: cls,
+    onClick,
+    onPointerEnter,
+    'data-cursor': cursor,
+    'aria-label': ariaLabel,
+  };
+
+  if (to) {
     return (
-      <Link to={to} className={cls} {...linkRest}>
-        {children}
-      </Link>
+      <TLink to={to} {...common}>
+        {inner}
+      </TLink>
     );
   }
-
-  if ('href' in rest && rest.href) {
-    const { href, ...anchorRest } = rest as ButtonAsAnchor;
+  if (href) {
     return (
-      <a href={href} className={cls} {...anchorRest}>
-        {children}
+      <a href={href} {...common} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+        {inner}
       </a>
     );
   }
-
-  const { onClick, type = 'button', disabled, ...buttonRest } = rest as ButtonAsButton;
   return (
-    <button type={type} onClick={onClick} disabled={disabled} className={cls} {...buttonRest}>
-      {children}
+    <button type={type} disabled={disabled} {...common}>
+      {inner}
     </button>
   );
 }

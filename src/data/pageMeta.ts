@@ -4,7 +4,8 @@
  * Every page used to inherit the one title baked into `index.html`, so three
  * open tabs of this site were indistinguishable. Titles lead with the page and
  * end with the studio, because a tab strip truncates from the right — putting
- * the brand first makes every tab read "ReCreation Stud…".
+ * the brand first makes every tab read "ReCreation Stud…". Home is the one
+ * exception: it leads with the name, because that tab *is* the brand.
  *
  * The description is what a search result shows under the title; it is not
  * used for social cards, which are set once in `index.html`.
@@ -15,39 +16,43 @@ const SUFFIX = 'ReCreation Studio';
 
 export const pageMeta: Record<string, PageMeta> = {
   '/': {
-    title: `${SUFFIX} — Branding · Design · Web · UI/UX · Video`,
+    title: `${SUFFIX} — Brands, websites & films`,
     description:
-      'A creative studio building every brand, website and visual experience from scratch. No templates.',
+      'A designer-led studio for brand identity, websites and film. Four years and 80+ projects for clients in the UAE, the USA and Australia, every one made from scratch.',
   },
   '/services': {
     title: `Services — ${SUFFIX}`,
     description:
-      'Brand identity, web design and development, UI/UX, motion and video, packaging and print, and social creative.',
+      'Brand identity, web design and development, UI/UX, motion and video, packaging and print, and social media creative.',
   },
   '/projects': {
-    title: `Projects — ${SUFFIX}`,
+    title: `Work — ${SUFFIX}`,
     description:
-      'Selected client work with a full case study behind each project — Unicorn Medi Spa, ASAS Capital, Krypton Global RE, Amblitz Design, Not Gone Yet and NiHTEK.',
+      'Websites, identities, print and film for clients in the UAE, the USA and Australia, including Unicorn Medi Spa, ASAS Capital and Krypton Global RE.',
   },
   '/process': {
     title: `Process — ${SUFFIX}`,
     description:
-      'Discover, strategise, create, launch — a transparent four-stage process with named deliverables at every step.',
+      'A four-stage process — discover, strategize, create, launch — with a defined outcome at every stage.',
   },
   '/about': {
     title: `About — ${SUFFIX}`,
+    description: 'Why the studio exists, how it works, and who leads every project.',
+  },
+  '/resume': {
+    title: `Résumé — ${SUFFIX}`,
     description:
-      'Why the studio exists, how it works, and the designer behind it. Résumé included.',
+      'Jatin Attavania — UI/UX designer and project lead. Four years across product, web and brand, with client work in the UAE, the USA and Australia.',
   },
   '/contact': {
     title: `Contact — ${SUFFIX}`,
     description:
-      'Tell us about your project. A creative director reads every brief personally and replies within 24 hours.',
+      'Get in touch to discuss a project. A creative director responds personally within 24 hours.',
   },
 };
 
 /** Anything unrouted — the 404. */
 export const notFoundMeta: PageMeta = {
-  title: `Page not found — ${SUFFIX}`,
-  description: 'That address does not match anything in the studio.',
+  title: `Page Not Found — ${SUFFIX}`,
+  description: "The page you're looking for doesn't exist.",
 };

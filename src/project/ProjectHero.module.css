@@ -1,0 +1,174 @@
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.text {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--s-4);
+  padding: calc(var(--header-h) + clamp(12px, 3vh, 40px)) var(--gutter) 0;
+  will-change: transform, opacity;
+}
+
+/* films and boards: keep the type on a darkened top edge */
+.hero[data-kind='reel'] .text,
+.hero[data-kind='gallery'] .text {
+  text-shadow: 0 1px 24px rgba(8, 11, 20, 0.35);
+}
+
+.crumbs nav {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--fg);
+  opacity: 0.78;
+}
+
+.crumbs a {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--s-3) var(--s-7);
+}
+
+.title {
+  font-size: var(--fs-d1);
+  font-weight: 500;
+  line-height: var(--lh-display);
+  letter-spacing: var(--tr-display);
+  max-width: 12ch;
+}
+
+.sub {
+  max-width: 30ch;
+  padding-bottom: 0.6em;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  color: var(--fg);
+  opacity: 0.86;
+}
+
+/* ------------------------------------------------------- a case study's two heroes */
+/* the grip hangs in the clear band between the words and the window */
+.compare {
+  --grip: max(40%, 342px);
+  height: 100%;
+}
+
+/* the finished side keeps its words left of where the divider rests */
+.hero[data-kind='case-study'] .row {
+  display: grid;
+  justify-items: start;
+}
+
+.hero[data-kind='case-study'] .title {
+  font-size: var(--fs-d1);
+  line-height: var(--lh-display);
+}
+
+.hero[data-kind='case-study'] .sub {
+  max-width: 44ch;
+  padding-bottom: 0;
+}
+
+/* the drawing's paper, as on the home hero */
+.paper {
+  background-color: var(--frost);
+  background-image:
+    linear-gradient(rgba(17, 21, 34, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 21, 34, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: 50% 50%;
+}
+
+/* the other side's words stand to the right of the divider */
+.brief {
+  gap: var(--s-3);
+  width: fit-content;
+  max-width: calc(34.5vw - var(--s-4));
+  margin-left: 65.5%;
+  padding-left: var(--s-6);
+}
+
+.briefTitle {
+  font-size: var(--fs-h1);
+  font-weight: 500;
+  line-height: var(--lh-head);
+  letter-spacing: var(--tr-head);
+  text-wrap: balance;
+}
+
+.briefNote {
+  max-width: 26ch;
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--fg-2);
+}
+
+@media (max-width: 767px) {
+  .hero[data-kind='case-study'] .title {
+    max-width: 56vw;
+    font-size: var(--fs-d2);
+    line-height: var(--lh-display);
+  }
+
+  .hero[data-kind='case-study'] .sub {
+    max-width: 54vw;
+    font-size: var(--fs-small);
+    line-height: var(--lh-small);
+  }
+
+  .compare {
+    --grip: max(42.5%, 330px);
+  }
+
+  .paper {
+    background-size: 32px 32px;
+  }
+
+  .brief {
+    max-width: 36vw;
+    margin-left: 64%;
+    padding: calc(var(--header-h) + clamp(12px, 3vh, 40px)) var(--s-4) 0 var(--s-4);
+  }
+
+  .briefTitle {
+    font-size: var(--fs-h3);
+    line-height: var(--lh-head);
+  }
+
+  .briefNote {
+    font-size: var(--fs-small);
+    line-height: var(--lh-small);
+  }
+
+  .title {
+    max-width: none;
+  }
+
+  .sub {
+    padding-bottom: 0;
+  }
+}

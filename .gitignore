@@ -1,3 +1,26 @@
+# Installed and built
 node_modules/
-.env
 dist/
+dist-artifact/
+
+# Stays on the studio's computer: this repository is public
+*.local.ts
+/.claude/
+/.impeccable/
+/archive/
+/brand/
+/docs/
+/prototype/
+/CLAUDE.md
+/DESIGN.md
+/PRODUCT.md
+/site-changes.md
+/og.png
+
+# Notes on where each picture came from
+public/**/*.webp.json
+
+# Posters with characters the studio doesn't own; the site shows title cards
+public/work/reels/anime-reel.webp
+public/work/reels/beauty-of-anime.webp
+public/work/reels/short-anime-movie.webp

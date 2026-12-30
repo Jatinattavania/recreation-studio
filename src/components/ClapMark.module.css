@@ -1,0 +1,50 @@
+.mark {
+  display: block;
+  overflow: visible;
+}
+
+.light {
+  fill: currentColor;
+}
+
+.tri {
+  fill: var(--lit);
+}
+
+.arm {
+  transform: rotate(0deg);
+  transition: transform 520ms var(--ease-out);
+}
+
+.shut .arm {
+  transform: rotate(var(--arm));
+  transition-duration: 160ms;
+}
+
+/* One strike: the arm accelerates shut, holds a beat, and settles open. */
+.clap {
+  animation: clap 820ms both;
+}
+
+@keyframes clap {
+  0% {
+    transform: rotate(0deg);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.4);
+  }
+  20% {
+    transform: rotate(var(--arm));
+  }
+  38% {
+    transform: rotate(var(--arm));
+    animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clap {
+    animation: none;
+  }
+}

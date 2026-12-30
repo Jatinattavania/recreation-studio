@@ -1,0 +1,140 @@
+.button {
+  position: relative;
+  display: inline-block;
+  width: 240px;
+  height: 64px;
+  border-radius: var(--r-pill);
+  color: var(--on-lit);
+  font-size: var(--fs-body);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  transition: transform var(--d-press) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.button[data-state='idle']:active {
+  transform: scale(0.97);
+}
+
+.button[aria-disabled] {
+  cursor: default;
+}
+
+/* the one shape: a pill, then a line, then a round */
+.shell {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--lit) 20%, transparent);
+  clip-path: inset(0 0 0 0 round 32px);
+  transition: clip-path 420ms var(--ease-in-out);
+}
+
+.button[data-state='busy'] .shell {
+  clip-path: inset(28px 0 28px 0 round 4px);
+}
+
+.button[data-state='done'] .shell {
+  clip-path: inset(0 calc(50% - 32px) 0 calc(50% - 32px) round 32px);
+  transition-duration: 520ms;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  background: var(--lit);
+  transform-origin: 0 50%;
+  transition:
+    transform 300ms var(--ease-out),
+    background-color var(--d-1) ease;
+}
+
+.button[data-state='busy'] .fill {
+  animation: load 6s var(--ease-out) both;
+}
+
+@keyframes load {
+  from {
+    transform: scaleX(0.04);
+  }
+  to {
+    transform: scaleX(0.9);
+  }
+}
+
+.label {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition: opacity 160ms ease 200ms;
+}
+
+.button:not([data-state='idle']) .label {
+  opacity: 0;
+  transition-delay: 0ms;
+}
+
+.tick {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin: -12px 0 0 -12px;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+
+.button[data-state='done'] .tick {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 360ms var(--ease-out) 240ms;
+}
+
+/* the words that stand in for the shape under reduced motion */
+.still {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button[data-state='idle']:hover .fill {
+    background: var(--lit-hi);
+  }
+}
+
+@media (max-width: 560px) {
+  .button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button[data-state] .shell {
+    clip-path: inset(0 0 0 0 round 32px);
+    transition: none;
+  }
+
+  .button[data-state] .fill {
+    animation: none;
+    transition: none;
+  }
+
+  .tick {
+    display: none;
+  }
+
+  .button:not([data-state='idle']) .still {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+  }
+}

@@ -1,0 +1,94 @@
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  align-items: end;
+  gap: var(--s-6) var(--s-7);
+  padding: calc(var(--header-h) + clamp(48px, 10vh, 112px)) var(--gutter) var(--f-5);
+  /* the light stands behind the glass, and is gone before the section ends */
+  background-image:
+    radial-gradient(44vw 264px at 82% 56%, rgba(var(--light), 0.42), rgba(var(--light), 0.12) 48%, transparent 76%),
+    radial-gradient(40vw 240px at 6% 40%, rgba(var(--light), 0.12), transparent 72%);
+}
+
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+  min-width: 0;
+}
+
+/* as large as leaves the longest name ("Services", four ems) clear of the glass */
+.title {
+  font-size: min(var(--fs-giant), (100vw - 2 * var(--gutter) - 448px) / 4.1);
+  font-weight: 500;
+  line-height: var(--lh-giant);
+  letter-spacing: -0.055em;
+  margin-left: -0.04em;
+}
+
+.count {
+  padding-top: 0.6em;
+  font-size: var(--fs-h1);
+  line-height: var(--lh-head);
+  font-weight: 500;
+  letter-spacing: var(--tr-head);
+  color: var(--fg-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.side {
+  position: relative;
+}
+
+/* two sheets: one behind, set off to the side, and the one that is read */
+.side::before {
+  content: '';
+  position: absolute;
+  inset: 16px -16px 16px 16px;
+  border-radius: var(--r-lg);
+  background: var(--glass-1);
+  box-shadow: var(--glass-edge);
+}
+
+.panel {
+  position: relative;
+  display: grid;
+  gap: var(--s-5);
+  padding: var(--s-5);
+  border-radius: var(--r-lg);
+  background: var(--pane);
+  box-shadow: var(--glass-edge-hi), var(--shadow-2);
+}
+
+.lede {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  color: var(--fg);
+}
+
+@media (max-width: 1024px) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    background-image: radial-gradient(
+      80vw 240px at 76% 60%,
+      rgba(var(--light), 0.4),
+      rgba(var(--light), 0.12) 48%,
+      transparent 76%
+    );
+  }
+
+  .title {
+    font-size: var(--fs-giant);
+  }
+
+  .side {
+    max-width: 576px;
+  }
+}
+
+@media (max-width: 767px) {
+  .side::before {
+    inset: 16px 8px -8px;
+  }
+}

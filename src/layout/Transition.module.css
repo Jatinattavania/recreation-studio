@@ -1,0 +1,37 @@
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(48vmax 32vmax at 50% 50%, rgba(var(--light), 0.3), transparent 72%),
+    var(--night);
+  color: var(--ice);
+  transform: translate3d(0, 100%, 0);
+  visibility: hidden;
+  will-change: transform;
+}
+
+.curtainMark {
+  width: clamp(56px, 6vw, 80px);
+  height: auto;
+}
+
+.expand {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  overflow: hidden;
+  transition: opacity 420ms var(--ease-out);
+}
+
+.expandInner {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+}
+
+.expandOut {
+  opacity: 0;
+}
